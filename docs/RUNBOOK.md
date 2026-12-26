@@ -39,7 +39,7 @@ This file lists only commands that exist today. Missing ones are in the last tab
 
 ## One-time setup
 
-1. Install Python 3.13 (3.13.18 is the newest 3.13 release on Dec 26, 2026).
+1. Install Python 3.13 (3.13.17 is the newest 3.13 release with a Windows installer on Dec 26, 2026).
 2. Create the environment: `py -3.13 -m venv --clear .venv`. This also replaces an old `.venv`.
 3. Install the libraries: `.venv\Scripts\python.exe -m pip install -r requirements.txt`. It installs the exact versions.
 4. Check that `models/hand_landmarker.task` exists. If not, the README has the download link.
