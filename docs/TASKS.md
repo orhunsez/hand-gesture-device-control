@@ -73,15 +73,15 @@ This area builds the swipe classifier and puts the report together. The live dem
 | 1.2 | Recording tool, label lists and data format | – | Done | main.py records labelled clips (finished Nov 21, 2026). |
 | 1.3 | Normalisation, smoothing, data validation and data loader | – | Done | Their test files pass (finished Nov 21, 2026). |
 | 1.4 | First static classifier on one hand | – | Done | The pilot result is saved in `docs/results/` (finished Nov 21, 2026). |
-| 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | Not started | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
-| 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Not started | After a fresh install on Python 3.10, all ten test files end with "All checks passed." |
-| 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Not started | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
-| 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Not started | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
-| 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Not started | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
-| 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | Not started | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
-| 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
-| 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |
-| 1.14 | Slides 2 and 3 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.25 minutes. |
+| 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | Not started | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
+| 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Not started | After a fresh install on Python 3.10, all ten test files end with "All checks passed." |
+| 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Not started | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
+| 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Not started | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
+| 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Not started | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
+| 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | Not started | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
+| 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
+| 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |
+| 1.14 | Slides 2 and 3 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.25 minutes. |
 
 ### 1.6 Exact library versions
 
@@ -130,16 +130,16 @@ As the lead, Orhun keeps the dates, merges the pull requests and freezes the cod
 | 2.1 | First prototype with skin colour and contours | – | Done | `classical_baseline/` runs (finished Oct 28, 2026). |
 | 2.2 | Rotation-independent features, rule baseline and first E1 run | – | Done | The pilot result is saved in `docs/results/` (finished Nov 23, 2026). |
 | 2.3 | Calibration and false-trigger prevention on recorded clips | – | Done | `recognition/calibration.py` and `runtime/trigger_gate.py` run on clips (finished Nov 23, 2026). |
-| 2.4 | Fix the thumb rule (change 1) | Dec 27, 2026 | Not started | In test 1 of `evaluation/evaluate_static.py`, the "rules" row shows no wrong answers, and `tests/test_static_classifiers.py` passes. |
-| 2.5 | Safety check: two classifiers must agree (change 2) | Dec 27, 2026 | Not started | A new check in `tests/test_live_pipeline.py` shows that a frame on which the two disagree gives "no gesture". |
-| 2.6 | Evaluation for several people and for blocks A to D | Dec 28, 2026 | In progress | One command prints the share of clips right for every method, with each person left out in turn, and compares block A with B, C and D. On today's clips the rules get 138 of 138. |
-| 2.7 | Live demo, first version (change 4) | Dec 29, 2026 | Not started | `runtime/live_demo.py` opens the camera and shows the three levels, using today's swipe finder. |
-| 2.8 | Brighten dark pictures (change 5) | Dec 30, 2026, 12:00 | Not started | On a dark video of Orhun's own hand, the script prints in how many frames MediaPipe finds the hand with and without brightening. |
-| 2.9 | Live demo, final version with swipe classifier and timer | Dec 30, 2026, 20:00 | Not started | It survives two minutes of normal hand movement without a false command, and prints the median time for MediaPipe and for the whole frame. |
-| 2.10 | Draft report Section 5, Experiments and results | Jan 2, 2027, 12:00 | Not started | Every number in `docs/report/05_experiments.md` matches a row in the run log. |
-| 2.11 | Film a backup video of the demo | Jan 6, 2027, 12:00 | Not started | A video of at most 90 seconds shows all seven gestures and plays without internet. |
-| 2.12 | Slides 6 and 7 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.5 minutes. |
-| 2.13 | Merge everything and freeze the code (was task 1.10) | Dec 30, 2026 | Not started | Every pull request is merged or listed as cut in `docs/STATUS.md`, and all test files pass on main. |
+| 2.4 | Fix the thumb rule (change 1) | Dec 27, 2026 | Not started | In test 1 of `evaluation/evaluate_static.py`, the "rules" row shows no wrong answers, and `tests/test_static_classifiers.py` passes. |
+| 2.5 | Safety check: two classifiers must agree (change 2) | Dec 27, 2026 | Not started | A new check in `tests/test_live_pipeline.py` shows that a frame on which the two disagree gives "no gesture". |
+| 2.6 | Evaluation for several people and for blocks A to D | Dec 28, 2026 | In progress | One command prints the share of clips right for every method, with each person left out in turn, and compares block A with B, C and D. On today's clips the rules get 138 of 138. |
+| 2.7 | Live demo, first version (change 4) | Dec 29, 2026 | Not started | `runtime/live_demo.py` opens the camera and shows the three levels, using today's swipe finder. |
+| 2.8 | Brighten dark pictures (change 5) | Dec 30, 2026, 12:00 | Not started | On a dark video of Orhun's own hand, the script prints in how many frames MediaPipe finds the hand with and without brightening. |
+| 2.9 | Live demo, final version with swipe classifier and timer | Dec 30, 2026, 20:00 | Not started | It survives two minutes of normal hand movement without a false command, and prints the median time for MediaPipe and for the whole frame. |
+| 2.10 | Draft report Section 5, Experiments and results | Jan 2, 2027, 12:00 | Not started | Every number in `docs/report/05_experiments.md` matches a row in the run log. |
+| 2.11 | Film a backup video of the demo | Jan 6, 2027, 12:00 | Not started | A video of at most 90 seconds shows all seven gestures and plays without internet. |
+| 2.12 | Slides 6 and 7 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.5 minutes. |
+| 2.13 | Merge everything and freeze the code (was task 1.10) | Dec 30, 2026 | Not started | Every pull request is merged or listed as cut in `docs/STATUS.md`, and all test files pass on main. |
 
 ### 2.4 Thumb rule (change 1)
 
@@ -215,16 +215,16 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 |---|---|---|---|---|
 | 3.1 | Recording protocol with four blocks | – | Done | It is written in Section 3.3 of the progress report (finished Nov 27, 2026). |
 | 3.2 | Swipe segmentation on recorded clips | – | Done | `tests/test_segmentation.py` passes (finished Nov 25, 2026). |
-| 3.3 | Recording calendar | Dec 27, 2026, 12:00 | Not started | Every participant has a user id, a time slot, a block order and a number of clips per gesture. |
-| 3.4 | First recordings: two people, all four blocks | Dec 28, 2026 | Not started | For both people `data_tools/validate_dataset.py` lists clips of all eight labels and no new ERROR line, and the condition table shows all four blocks. |
-| 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | Not started | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/train_static.py` prints precision next to recall. |
-| 3.6 | Let Otsu pick the swipe threshold (change 7) | Dec 29, 2026 | Not started | `evaluation/evaluate_thresholds.py` prints Otsu's threshold and the swipes found with it and with 1.0. |
-| 3.7 | All recordings | Dec 30, 2026, 18:00 | In progress | Every participant has all four blocks with all eight labels, u03 to u06 have new arm swipes, and the validator shows no new ERROR line. |
-| 3.8 | Draft report Section 3, Dataset | Dec 31, 2026 | Not started | The clip table in `docs/report/03_dataset.md` matches the output of the validator. |
-| 3.9 | Draft report Section 8 and the AI declaration | Jan 2, 2027, 12:00 | Not started | Each of the four members has confirmed their own entry. |
-| 3.10 | Deck skeleton | Jan 5, 2027, 12:00 | Not started | The deck file has nine titled slides, each with its owner's name. |
-| 3.11 | Slides 4 and 5 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 1.75 minutes. |
-| 3.12 | Freeze the deck | Jan 6, 2027 | Not started | The final file and the backup video are on two computers, and nobody edits them after this time. |
+| 3.3 | Recording calendar | Dec 27, 2026, 12:00 | Not started | Every participant has a user id, a time slot, a block order and a number of clips per gesture. |
+| 3.4 | First recordings: two people, all four blocks | Dec 28, 2026 | Not started | For both people `data_tools/validate_dataset.py` lists clips of all eight labels and no new ERROR line, and the condition table shows all four blocks. |
+| 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | Not started | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/train_static.py` prints precision next to recall. |
+| 3.6 | Let Otsu pick the swipe threshold (change 7) | Dec 29, 2026 | Not started | `evaluation/evaluate_thresholds.py` prints Otsu's threshold and the swipes found with it and with 1.0. |
+| 3.7 | All recordings | Dec 30, 2026, 18:00 | In progress | Every participant has all four blocks with all eight labels, u03 to u06 have new arm swipes, and the validator shows no new ERROR line. |
+| 3.8 | Draft report Section 3, Dataset | Dec 31, 2026 | Not started | The clip table in `docs/report/03_dataset.md` matches the output of the validator. |
+| 3.9 | Draft report Section 8 and the AI declaration | Jan 2, 2027, 12:00 | Not started | Each of the four members has confirmed their own entry. |
+| 3.10 | Deck skeleton | Jan 5, 2027, 12:00 | Not started | The deck file has nine titled slides, each with its owner's name. |
+| 3.11 | Slides 4 and 5 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 1.75 minutes. |
+| 3.12 | Freeze the deck | Jan 6, 2027 | Not started | The final file and the backup video are on two computers, and nobody edits them after this time. |
 
 ### 3.3, 3.4 and 3.7 Recordings
 
@@ -273,16 +273,16 @@ This area makes the numbers official and leads the text of the report. After the
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
 | 4.1 | Literature review | – | Done | Section 2 of the progress report is written (finished Nov 23, 2026). |
-| 4.2 | Find out the background of u03 to u06 and the hand of u04 | Dec 27, 2026, 12:00 | Not started | `docs/STATUS.md` states both answers, and names what must be corrected: the labels in the files or the text of the report. |
-| 4.3 | References complete | Dec 27, 2026 | Not started | Every entry in `docs/report/references.md` has been opened, is cited in the text, and has a working link. |
-| 4.4 | Draft report Sections 1 and 2 and the table "Course methods in our system" | Dec 28, 2026 | Not started | Both files have no gap left on their list, and each table row names a method, a place in the code and a lecture slide. |
-| 4.5 | Template matching with the ratio test (change 10) | Dec 29, 2026 | Not started | `recognition/train_static.py` prints a row for template matching next to the SVM. |
-| 4.6 | Small-sample run | Dec 30, 2026, 12:00 | Not started | Every command in `docs/RUNBOOK.md` ran on the clips of the first two people, and each check passed or has a named person who fixes it. |
-| 4.7 | Full runs, part 1: E1, E2 and E5 | Dec 31, 2026 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
-| 4.8 | Full runs, part 2: E3, E4, E6, E7, E8 and E9 | Jan 1, 2027, 18:00 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
-| 4.9 | Draft the abstract and report Sections 6 and 7 | Jan 2, 2027, 20:00 | Not started | Every number in the three files also stands in Section 5. |
-| 4.10 | Slides 1, 8 and 9 with speaker notes | Jan 6, 2027, 14:00 | Not started | The three slides are in the deck and the notes read aloud in 2.5 minutes. |
-| 4.11 | Number check of the deck | Jan 6, 2027, 18:00 | Not started | Every number on a slide is ticked off against the report handed in on Jan 4. |
+| 4.2 | Find out the background of u03 to u06 and the hand of u04 | Dec 27, 2026, 12:00 | Not started | `docs/STATUS.md` states both answers, and names what must be corrected: the labels in the files or the text of the report. |
+| 4.3 | References complete | Dec 27, 2026 | Not started | Every entry in `docs/report/references.md` has been opened, is cited in the text, and has a working link. |
+| 4.4 | Draft report Sections 1 and 2 and the table "Course methods in our system" | Dec 28, 2026 | Not started | Both files have no gap left on their list, and each table row names a method, a place in the code and a lecture slide. |
+| 4.5 | Template matching with the ratio test (change 10) | Dec 29, 2026 | Not started | `recognition/train_static.py` prints a row for template matching next to the SVM. |
+| 4.6 | Small-sample run | Dec 30, 2026, 12:00 | Not started | Every command in `docs/RUNBOOK.md` ran on the clips of the first two people, and each check passed or has a named person who fixes it. |
+| 4.7 | Full runs, part 1: E1, E2 and E5 | Dec 31, 2026 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
+| 4.8 | Full runs, part 2: E3, E4, E6, E7, E8 and E9 | Jan 1, 2027, 18:00 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
+| 4.9 | Draft the abstract and report Sections 6 and 7 | Jan 2, 2027, 20:00 | Not started | Every number in the three files also stands in Section 5. |
+| 4.10 | Slides 1, 8 and 9 with speaker notes | Jan 6, 2027, 14:00 | Not started | The three slides are in the deck and the notes read aloud in 2.5 minutes. |
+| 4.11 | Number check of the deck | Jan 6, 2027, 18:00 | Not started | Every number on a slide is ticked off against the report handed in on Jan 4. |
 
 ### 4.2 Two questions about old clips
 

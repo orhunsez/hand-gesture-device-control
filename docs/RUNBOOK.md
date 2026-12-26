@@ -43,6 +43,7 @@ This file lists only commands that exist today. Missing ones are in the last tab
 2. Create the environment: `py -3.10 -m venv .venv`
 3. Install the libraries: `.venv\Scripts\python.exe -m pip install -r requirements.txt`. Exact versions come with task 1.6 (Dec 27, 2026).
 4. Check that `models/hand_landmarker.task` exists. If not, the README has the download link.
+5. Let a plain `git push` work on new branches: `git config push.autoSetupRemote true`
 
 ## Record clips
 
