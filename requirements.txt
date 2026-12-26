@@ -1,4 +1,4 @@
-# Python 3.13 (3.13.18 is the newest 3.13 release on Dec 26, 2026)
+# Python 3.13 (3.13.17 is the newest 3.13 release with a Windows installer on Dec 26, 2026)
 opencv-python==5.1.0.95
 numpy==2.5.5
 pyautogui==0.9.54
