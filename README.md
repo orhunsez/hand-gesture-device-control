@@ -20,10 +20,10 @@ with my next task". It reads [`CLAUDE.md`](CLAUDE.md) by itself, which tells it 
 
 ## Setup
 
-Python 3.10 was used and tested; other versions were not tried. From the project folder:
+Use Python 3.13 (the tests were run with 3.13.11). `requirements.txt` has exact library versions. From the project folder:
 
 ```
-py -3.10 -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
@@ -32,7 +32,7 @@ Windows). The hand model file `models/hand_landmarker.task` must exist. If it is
 missing, download it into `models/` from
 `https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task`.
 
-Note: MediaPipe 1.2.x has no `mp.solutions.hands`; only the Tasks API (`HandLandmarker`)
+Note: MediaPipe 1.5.0 has no `mp.solutions.hands`; only the Tasks API (`HandLandmarker`)
 is available, so older MediaPipe tutorials will not run as written.
 
 ## Record and look at data

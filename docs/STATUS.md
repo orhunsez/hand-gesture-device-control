@@ -41,7 +41,7 @@ One page in simple words. Each owner sends changes to Orhun when a task starts o
 
 | Who | First task | Due |
 |---|---|---|
-| Abidin | 1.5 Decide what the demo controls, and 1.6 write exact library versions | Dec 27, 2026 |
+| Abidin | 1.5 Decide what the demo controls | Dec 27, 2026 |
 | Orhun | 2.4 Fix the thumb rule, and 2.5 make the two classifiers agree | Dec 27, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
 | Murathan | 4.2 Ask about the old clips, then 4.3 complete the references | Dec 27, 2026, 12:00 |

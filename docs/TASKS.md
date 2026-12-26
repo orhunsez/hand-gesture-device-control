@@ -74,7 +74,7 @@ This area builds the swipe classifier and puts the report together. The live dem
 | 1.3 | Normalisation, smoothing, data validation and data loader | – | Done | Their test files pass (finished Nov 21, 2026). |
 | 1.4 | First static classifier on one hand | – | Done | The pilot result is saved in `docs/results/` (finished Nov 21, 2026). |
 | 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | Not started | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
-| 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Not started | After a fresh install on Python 3.10, all ten test files end with "All checks passed." |
+| 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Done | After a fresh install on Python 3.13, all ten test files end with "All checks passed." (finished Dec 26, 2026, by Orhun). |
 | 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Not started | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
 | 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Not started | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
 | 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Not started | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
@@ -86,9 +86,9 @@ This area builds the swipe classifier and puts the report together. The live dem
 ### 1.6 Exact library versions
 
 - **File:** `requirements.txt`
-- **Write:** mediapipe==1.2.3, scikit-learn==1.7.2, numpy==2.2.6, opencv-python==5.1.0.95, pyautogui==0.9.54, for Python 3.10. The first four are the versions of the swipe pilot of Nov 24; the last is the version installed on Orhun's computer.
-- **Why:** `tests/test_calibration.py` fails with scikit-learn 1.9.1. We tried 1.7.2 on Dec 26, and all ten test files pass.
-- **Limits:** The figure scripts in `tools/` also need matplotlib. Add it with the version you use.
+- **Written:** mediapipe==1.5.0, scikit-learn==1.10.0, numpy==2.5.5, opencv-python==5.1.0.95, pyautogui==0.9.54, matplotlib==3.11.2, for Python 3.13. These are the newest stable versions on Dec 26, 2026. Orhun decided this instead of Python 3.10 with older versions.
+- **Why:** Everyone gets the same numbers. `tests/test_calibration.py` failed with scikit-learn 1.9.1, because it searched for a data split that newer versions do not give. The test now builds that split itself.
+- **Limits:** Tested with Python 3.13.11, without a camera. The old clips are from before this change; the pilot of Nov 24 lists mediapipe 1.2.3. Nobody has checked if 1.5.0 gives the same hand points.
 
 ### 1.7 Filter comparison (change 6)
 

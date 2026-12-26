@@ -43,8 +43,8 @@ If files disagree: the Word plan in `docs/` decides owners, dates and scope, and
 
 ## Code
 
-- Windows, Python 3.10. Run everything from the project folder with `.venv\Scripts\python.exe`. If `.venv` is missing, follow "One-time setup" in the runbook.
-- Until task 1.6 is done, `requirements.txt` has no exact versions. `tests/test_calibration.py` fails with scikit-learn 1.9.1 and passes with 1.7.2.
+- Windows, Python 3.13. Run everything from the project folder with `.venv\Scripts\python.exe`. If `.venv` is missing, follow "One-time setup" in the runbook.
+- `requirements.txt` has exact versions, and everyone uses the same ones. Do not upgrade a library on your own. If your `.venv` has another Python or other versions, make it again with "One-time setup" in the runbook.
 - Tests are plain scripts, not pytest. Run all of them before every pull request; each must end with "All checks passed.":
 
   ```
