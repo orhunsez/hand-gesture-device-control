@@ -1,6 +1,6 @@
-"""Measure what the 1-euro filter does to recorded clips (experiment E2) and tune it.
+"""Compare the 1-euro filter with the lecture filters on recorded clips (experiment E2) and tune it.
 
-    .venv\\Scripts\\python.exe evaluate_smoothing.py
+    .venv\\Scripts\\python.exe evaluation/evaluate_smoothing.py
 
 Metrics (all on recorded landmarks, the same clips with and without the filter):
   jitter       RMS of the landmark noise on still-hand clips, in hand sizes. The noise is
@@ -14,8 +14,16 @@ Metrics (all on recorded landmarks, the same clips with and without the filter):
   amplitude    peak-to-peak palm-centre x of the smoothed clip divided by the raw one on
                swipe clips; below 1 means the filter flattens the movement.
 
+Comparison: the 1-euro filter against the average of 3 and of 5 frames, the median of 5 frames and
+a low-pass filter at 1 and at 4 Hz, for near and for far clips of all users. All six use past frames
+only, as the live system must. Clips with a validator ERROR are left out, and so are static clips in
+which the hand moved (WARNING "hand not still"). Averages and the median count frames, so their delay
+in milliseconds depends on the frame rate of the clip (15 to 30 fps). The jitter metric measures the
+distance to a centred 5-frame average, which favours averaging filters; the speed noise does not
+use that reference. docs/figures/fig_fourier.png shows the spectrum of the still hands.
+
 Tuning order from the 1-euro paper: beta = 0 and f_cmin first (jitter), then beta (lag).
-The choice below is PROVISIONAL: pilot clips of one person only (user u99). Repeat it on
+The tuning table and the choice below are PROVISIONAL: pilot clips of one person only (user u99). Repeat it on
 the training users before using the numbers in the report.
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
@@ -24,12 +32,36 @@ import numpy as np
 
 import landmark_features as lf
 import landmark_smoothing as ls
+import validate_dataset as vd
 import view_clip
 
 PALM = [0, 5, 9, 13, 17]
 STILL = [("u99/fist.json"), ("u99/open_palm.json"), ("u99/thumb_up.json")]
 SWIPE = [("u99/swipe_left.json"), ("u99/swipe_right.json")]
 W, H = lf.DEFAULT_SIZE
+FIGURE = pathlib.Path(__file__).resolve().parents[1] / "docs" / "figures" / "fig_fourier.png"
+
+
+def trailing(func, n):
+    """Filter that applies func (mean or median) to the last n frames, using past frames only."""
+    def run(lm, t, meta):
+        return np.stack([func(lm[max(0, i - n + 1):i + 1], axis=0) for i in range(len(lm))])
+    return run
+
+
+def low_pass(f_cut):
+    """Fixed first-order low-pass filter: the 1-euro filter with beta = 0."""
+    return lambda lm, t, meta: smoothed(lm, t, meta, f_cut, 0.0)
+
+
+FILTERS = [
+    ("average of 3", trailing(np.mean, 3)),
+    ("average of 5", trailing(np.mean, 5)),
+    ("median of 5", trailing(np.median, 5)),
+    ("low-pass 1 Hz", low_pass(1.0)),
+    ("low-pass 4 Hz", low_pass(4.0)),
+    ("1 euro", lambda lm, t, meta: smoothed(lm, t, meta, ls.F_CMIN, ls.BETA)),
+]
 
 
 def clips(files):
@@ -92,7 +124,97 @@ def evaluate(f_cmin, beta, raw):
     return (1 - np.median(jr)) * 100, (1 - speed_ratio) * 100, float(np.mean(dl)), float(np.mean(am))
 
 
+def measure(filt, still, swipe):
+    """(jitter drop %, speed noise drop %, delay ms, amplitude) of one filter; NaN without clips."""
+    jr, raw_speed, speed, delay, amp = [], [], [], [], []
+    for f, k, lm, t, meta in still:
+        sm = filt(lm, t, meta)
+        jr.append(jitter(sm, meta) / jitter(lm, meta))
+        raw_speed.append(palm_speed(lm, t, meta)[0])
+        speed.append(palm_speed(sm, t, meta)[0])
+    for f, k, lm, t, meta in swipe:
+        sm = filt(lm, t, meta)
+        delay.append((time_centre(*palm_speed(sm, t, meta)) - time_centre(*palm_speed(lm, t, meta))) * 1000.0)
+        amp.append(np.ptp(palm_x(sm, meta)) / np.ptp(palm_x(lm, meta)))
+    nan = float("nan")
+    jit = (1 - np.median(jr)) * 100 if still else nan
+    spd = (1 - np.percentile(np.concatenate(speed), 95) / np.percentile(np.concatenate(raw_speed), 95)) * 100 if still else nan
+    return jit, spd, float(np.mean(delay)) if swipe else nan, float(np.mean(amp)) if swipe else nan
+
+
+def all_clips():
+    """Clips of all users by (distance, "still" or "swipe"), without errors and moving static clips."""
+    issues, _ = vd.validate(vd.DATA_DIR)
+    bad = vd.bad_clips(issues)
+    moved = {where for level, where, msg in issues if msg.startswith("hand not still")}
+    groups = {(d, kind): [] for d in ("near", "far") for kind in ("still", "swipe")}
+    for clip in clips(view_clip.list_files()):
+        f, k, lm, t, meta = clip
+        gesture = meta["gesture"]
+        if (f, k) in bad or (f, None) in bad or gesture == "no_gesture":
+            continue
+        kind = "swipe" if gesture.startswith("swipe") else "still"
+        if kind == "still" and f"{f} clip {k}" in moved:
+            continue
+        groups[meta["distance"], kind].append(clip)
+    return groups
+
+
+def compare(groups):
+    for distance in ("near", "far"):
+        still, swipe = groups[distance, "still"], groups[distance, "swipe"]
+        users = lambda part: ", ".join(sorted({c[4]["user"] for c in part}))
+        print(f"{distance.upper()} clips: {len(still)} still ({users(still)}); {len(swipe)} swipe ({users(swipe)})")
+        print("filter          | jitter -%  speed noise -%  delay ms  amplitude")
+        for name, filt in FILTERS:
+            j, s, d, a = measure(filt, still, swipe)
+            print(f"{name:<15} | {j:>9.1f} {s:>14.1f} {d:>9.1f} {a:>10.3f}")
+        print()
+
+
+def spectrum(lm, t, meta, grid):
+    """Mean amplitude spectrum of the landmark x and y of a still hand, in hand sizes, on grid (Hz)."""
+    w, h = meta.get("image_width"), meta.get("image_height")
+    px = lf.to_pixel_units(lm, w, h)[:, :, :2] / np.nanmedian(lf.hand_size(lm, w, h))
+    x = px.reshape(len(px), -1)
+    line = np.polynomial.polynomial.polyfit(t, x, 1)           # remove position and slow drift
+    x = x - np.polynomial.polynomial.polyval(t, line).T
+    window = np.hanning(len(x))
+    amp = 2 * np.abs(np.fft.rfft(x * window[:, None], axis=0)) / window.sum()
+    freq = np.fft.rfftfreq(len(x), float(np.median(np.diff(t))))
+    return np.interp(grid, freq, amp.mean(axis=1))
+
+
+def fourier_figure(groups, path=FIGURE):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    grid = np.linspace(0.5, 7.0, 66)                            # below half of the slowest frame rate
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
+    for ax, distance in zip(axes, ("near", "far")):
+        still = groups[distance, "still"]
+        for name, filt in [("no filter", lambda lm, t, meta: lm)] + FILTERS:
+            mean = np.mean([spectrum(filt(lm, t, meta), t, meta, grid) for f, k, lm, t, meta in still], axis=0)
+            ax.semilogy(grid, mean, label=name, lw=2 if name in ("no filter", "1 euro") else 1,
+                        color="black" if name == "no filter" else None)
+        ax.set_title(f"{distance} ({len(still)} still clips)")
+        ax.set_xlabel("frequency (Hz)")
+        ax.grid(alpha=0.3)
+    axes[0].set_ylabel("amplitude (hand sizes)")
+    axes[1].legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def main():
+    groups = all_clips()
+    print("Comparison of six filters, all users\n")
+    compare(groups)
+    fourier_figure(groups)
+    print(f"Fourier picture: {FIGURE.relative_to(FIGURE.parents[2]).as_posix()}\n")
+    print("Tuning of the 1-euro filter on the pilot person")
     still = list(clips(STILL))
     swipe = list(clips(SWIPE))
     raw = {"still": still, "swipe": swipe}

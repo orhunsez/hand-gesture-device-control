@@ -94,7 +94,6 @@ These commands do not exist. When a task is done, its owner adds the command her
 | For | What is missing | Command | Task | Due |
 |---|---|---|---|---|
 | E1, E5 | Several people, each left out in turn | `[TBD: Orhun]` | 2.6 | Dec 28, 2026 |
-| E2 | The five lecture filters and the far clips; step 5 will print them | `[TBD: Abidin]` | 1.7 | Dec 28, 2026 |
 | E5 | Swipe classifier | `[TBD: Abidin]` | 1.8 | Dec 29, 2026 |
 | E6, E7, E8 | Block A against blocks B, C and D | `[TBD: Orhun]` | 2.6 | Dec 28, 2026 |
 | E7 | With and without brightening | `[TBD: Orhun]` | 2.8 | Dec 30, 2026, 12:00 |
