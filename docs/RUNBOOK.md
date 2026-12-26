@@ -22,7 +22,7 @@ This file lists only commands that exist today. Missing ones are in the last tab
    .venv\Scripts\python.exe -c "import sklearn, mediapipe, numpy; print(sklearn.__version__, mediapipe.__version__, numpy.__version__)"
    ```
 
-   It must print `1.7.2 1.2.3 2.2.6`. With scikit-learn 1.9.1 one test file fails.
+   It must print `1.10.0 1.5.0 2.5.5`. If not, do steps 2 and 3 of "One-time setup" again.
 5. Run all tests:
 
    ```
@@ -39,9 +39,9 @@ This file lists only commands that exist today. Missing ones are in the last tab
 
 ## One-time setup
 
-1. Install Python 3.10.
-2. Create the environment: `py -3.10 -m venv .venv`
-3. Install the libraries: `.venv\Scripts\python.exe -m pip install -r requirements.txt`. Exact versions come with task 1.6 (Dec 27, 2026).
+1. Install Python 3.13 (3.13.18 is the newest 3.13 release on Dec 26, 2026).
+2. Create the environment: `py -3.13 -m venv --clear .venv`. This also replaces an old `.venv`.
+3. Install the libraries: `.venv\Scripts\python.exe -m pip install -r requirements.txt`. It installs the exact versions.
 4. Check that `models/hand_landmarker.task` exists. If not, the README has the download link.
 5. Let a plain `git push` work on new branches: `git config push.autoSetupRemote true`
 
