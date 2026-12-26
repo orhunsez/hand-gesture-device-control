@@ -4,12 +4,19 @@ Real-time hand gesture interface: a webcam finds the hand, MediaPipe gives 21 ha
 landmarks, and the gestures (static poses and short swipes) are mapped to device
 commands such as media and slide control. Term project for CENG391, 2026-27 Fall.
 
-**Current state:** data collection works (landmark recording and viewing). The
-recognition part (smoothing, segmentation, classifiers, calibration, false-trigger
-prevention, command mapping) is not implemented yet. The gesture set and target
-device are still a proposal. For the full methodology, decisions and open items, read
-[`TEAM_BRIEF_methodology.md`](TEAM_BRIEF_methodology.md). The report outline is in
-[`docs/REPORT_OUTLINE.md`](docs/REPORT_OUTLINE.md).
+**Current state (Dec 26, 2026):** recording, validation, smoothing, normalisation, the static
+classifiers, the swipe finder, calibration and the safety checks run on recorded clips. The
+swipe classifier, the live demo and the final recordings are still missing. The newest state is
+in [`docs/STATUS.md`](docs/STATUS.md).
+
+## Start here (team)
+
+1. Pull `main` and do the setup below.
+2. Find your tasks in [`docs/TASKS.md`](docs/TASKS.md) and your files in [`docs/ROLES.md`](docs/ROLES.md).
+3. Make one branch and one pull request for each task. Abidin merges.
+
+With Claude Code: open it in the project folder and say, for example, "My name is Berzan, start
+with my next task". It reads [`CLAUDE.md`](CLAUDE.md) by itself, which tells it how we work.
 
 ## Setup
 
@@ -63,17 +70,57 @@ The code is grouped by what it does, in the order the data flows. Run every scri
 folder, for example `.venv\Scripts\python.exe evaluation/evaluate_static.py`. Each script adds the code
 folders to the import path itself, so modules still import each other by their plain name.
 
+```
+hand-gesture-device-control/
+|-- CLAUDE.md               instructions that every Claude Code session reads
+|-- README.md
+|-- TEAM_BRIEF_methodology.md
+|-- main.py                 recording menu
+|-- record_landmarks.py     old copy; use data_tools/record_landmarks.py
+|-- requirements.txt
+|-- data_tools/             record, check and load clips
+|-- processing/             smoothing, normalisation, hand features
+|-- recognition/            classifiers, swipe finder, calibration
+|-- runtime/                frame-by-frame system and safety checks
+|-- evaluation/             experiment scripts
+|-- tests/                  checks for the code above
+|-- tools/                  dataset audit and report figures
+|-- data/landmarks/         recorded clips, one folder per user
+|-- models/                 MediaPipe hand model
+|-- docs/                   plan, tasks, roles, status, runbook
+|   |-- report/             drafts of the final report, one file per section
+|   |-- results/            saved outputs of the experiment scripts
+|   |-- figures/            figures for the report
+|   `-- report_text/        older draft of Section 4.1
+|-- lectures_md/            text of the course slides (lectures 1-12, recitations 1-2)
+|-- report/                 LaTeX source of the report
+`-- classical_baseline/     first version with skin colour and contours
+```
+
 | Folder | What is in it |
 |---|---|
-| (project folder) | `main.py` (recording menu), `requirements.txt`, this README, `TEAM_BRIEF_methodology.md` |
-| `data_tools/` | Recording and data: `dataset_config`, `record_landmarks`, `view_clip`, `validate_dataset`, `dataset_loader` |
-| `processing/` | Landmark signal processing: `landmark_smoothing`, `landmark_features`, `hand_features` |
-| `recognition/` | Classifiers and personalisation: `rule_classifier`, `train_static`, `swipe_segmentation`, `calibration` |
-| `runtime/` | Live frame-by-frame system: `live_pipeline`, `trigger_gate` |
-| `evaluation/` | Experiment scripts: `evaluate_static` (E1), `evaluate_calibration` (E3), `evaluate_triggers` (E4), `evaluate_segmentation`, `evaluate_smoothing` |
+| `data_tools/` | `dataset_config`, `record_landmarks`, `view_clip`, `validate_dataset`, `dataset_loader` |
+| `processing/` | `landmark_smoothing`, `landmark_features`, `hand_features` |
+| `recognition/` | `rule_classifier`, `train_static`, `swipe_segmentation`, `calibration` |
+| `runtime/` | `live_pipeline`, `trigger_gate` |
+| `evaluation/` | `evaluate_static` (E1), `evaluate_smoothing` (E2), `evaluate_calibration` (E3), `evaluate_triggers` (E4), `evaluate_segmentation` (E5, swipes) |
 | `tests/` | `test_*.py` checks and `synthetic_hand.py` (made-up hands used only by the checks) |
-| `tools/` | Report figures: `make_report_figures`, `make_equations`, `make_swipe_figure` |
-| `data/`, `models/`, `docs/`, `report/`, `classical_baseline/` | Recorded data, MediaPipe model, results and figures, LaTeX report, first version |
+| `tools/` | `audit_dataset`, `make_report_figures`, `make_equations`, `make_swipe_figure` |
+
+## Documents
+
+| Path | What it is |
+|---|---|
+| `docs/TASKS.md` | All tasks with owner, due date, status and "done when" |
+| `docs/STATUS.md` | One page: done, in progress, blocked, open questions |
+| `docs/ROLES.md` | Who owns which part and which file |
+| `docs/RUNBOOK.md` | Setup, recording, tests and official runs, step by step |
+| `docs/COURSE_ALIGNMENT_PLAN.md` | How the project fits the lectures; explains changes 1 to 10 |
+| `docs/Hand Gesture Recognition plan and schedule.docx` | The plan. It decides owners, dates and scope |
+| `docs/Hand Gesture Recognition problem description and design.docx` | Full design reference |
+| `docs/Hand Gesture Recognition in brief.docx` | Short summary |
+| `docs/device_control_project_report.pdf` | Progress report of Nov 27, 2026 |
+| `docs/REPORT_OUTLINE.md`, `TEAM_BRIEF_methodology.md` | Older outline and methodology brief, for background |
 
 ## Files
 
@@ -91,11 +138,10 @@ folders to the import path itself, so modules still import each other by their p
 | `models/` | MediaPipe hand model (pretrained by Google, not trained by us) |
 | `data/` | Recorded landmark data |
 | `classical_baseline/` | The first version (skin colour + contour mouse control), kept as a possible classical baseline. Has its own README. |
-| `docs/` | Report outline (`REPORT_OUTLINE.md`) and the measured pilot results (`results/`) |
 | `report/` | LaTeX template of the Progress and Final Report (compiled on Overleaf without errors; see its README) |
 | `TEAM_BRIEF_methodology.md` | Methodology, data format, decisions and open items |
 
-## Team split (from Preferred Work)
-- Murathan: report sections 1, 2, 7
-- Abidin and Orhun: code, report sections 4, 5, 6
-- Berzan: data collection and test videos, report sections 2, 3, 4
+## Team
+
+Abidin Zengin (lead), Orhun Sezgin, Berzan Tan and Murathan Türksoy. Who does what is in
+[`docs/ROLES.md`](docs/ROLES.md).

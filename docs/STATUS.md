@@ -1,0 +1,51 @@
+# Status on Dec 26, 2026
+
+One page in simple words. Each owner sends changes to Abidin when a task starts or ends. All tasks and their status are in [TASKS.md](TASKS.md).
+
+**Next deadlines:** report on Jan 4, 2027 and presentation on Jan 8, 2027 (10 minutes).
+
+## Done
+
+- We can record, check and load clips.
+- Smoothing and normalisation work.
+- The SVM and the rules can name the five hand poses on recorded clips.
+- The swipe finder works on recorded clips, but it finds only 23 of 45 swipes.
+- Calibration and safety checks run on recorded clips.
+- The literature review is written.
+
+## In progress
+
+- **Recordings (Berzan).** We have 237 clips from seven people. There are no "no gesture" clips, and the four blocks are not recorded.
+- **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
+
+## Blocked
+
+| What | Waits for | Who must act | By |
+|---|---|---|---|
+| Experiments E3 to E8 | New recordings | Berzan | Dec 30, 2026, 18:00 |
+| Experiments E1, E5, E6, E7 and E8 | The evaluation for several people | Orhun | Dec 28, 2026 |
+| Experiment E9 | The live demo | Orhun | Dec 30, 2026, 20:00 |
+| Final demo | The swipe classifier | Abidin | Dec 29, 2026 |
+
+## Answers we still need
+
+| Question | Who asks | By | Answer |
+|---|---|---|---|
+| Which background did u03 to u06 have? The report says plain, the files say cluttered. | Murathan | Dec 27, 2026, 12:00 | `[TBD: Murathan]` |
+| Did u04 use the left hand? The recorded hand looks mirrored. | Murathan | Dec 27, 2026, 12:00 | `[TBD: Murathan]` |
+| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
+| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
+| Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | `[TBD: Berzan]` |
+
+## Next
+
+| Who | First task | Due |
+|---|---|---|
+| Abidin | 1.5 Decide what the demo controls, and 1.6 write exact library versions | Dec 27, 2026 |
+| Orhun | 2.4 Fix the thumb rule, and 2.5 make the two classifiers agree | Dec 27, 2026 |
+| Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
+| Murathan | 4.2 Ask about the old clips, then 4.3 complete the references | Dec 27, 2026, 12:00 |
+
+## Cut so far
+
+- The guided live calibration.

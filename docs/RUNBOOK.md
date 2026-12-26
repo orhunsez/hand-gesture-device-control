@@ -1,0 +1,103 @@
+# Runbook
+
+How to run the project, step by step. Murathan does the official runs. All commands are for Windows PowerShell and start in the project folder.
+
+This file lists only commands that exist today. Missing ones are in the last table, with the task that brings them.
+
+**If something fails:** send the last 20 lines to the group chat. Do not change code.
+
+## Before every official run
+
+1. Open PowerShell in the project folder and run these two lines. They set the date for the file names, and they make `>` save plain text files:
+
+   ```
+   $d = Get-Date -Format yyyy-MM-dd
+   $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
+   ```
+2. Check the commit: `git rev-parse --short HEAD`. It must be the commit that Abidin posted at the code freeze (Dec 30, 2026).
+3. Check for local changes: `git status --short`. No `.py` or `.json` file may be listed.
+4. Check the versions:
+
+   ```
+   .venv\Scripts\python.exe -c "import sklearn, mediapipe, numpy; print(sklearn.__version__, mediapipe.__version__, numpy.__version__)"
+   ```
+
+   It must print `1.7.2 1.2.3 2.2.6`. With scikit-learn 1.9.1 one test file fails.
+5. Run all tests:
+
+   ```
+   Get-ChildItem tests\test_*.py | ForEach-Object { .venv\Scripts\python.exe $_.FullName | Select-Object -Last 1 }
+   ```
+
+   **Pass:** "All checks passed." once for each test file, ten times today. A yellow or red WARNING line in between is fine. **Fail:** any line that starts with FAIL.
+6. Save the commit and the versions next to the results:
+
+   ```
+   git rev-parse HEAD > "docs/results/run_info_$d.txt"
+   .venv\Scripts\python.exe -m pip freeze >> "docs/results/run_info_$d.txt"
+   ```
+
+## One-time setup
+
+1. Install Python 3.10.
+2. Create the environment: `py -3.10 -m venv .venv`
+3. Install the libraries: `.venv\Scripts\python.exe -m pip install -r requirements.txt`. Exact versions come with task 1.6 (Dec 27, 2026).
+4. Check that `models/hand_landmarker.task` exists. If not, the README has the download link.
+
+## Record clips
+
+Berzan plans the recordings. Record one gesture in one block, and change the words to fit:
+
+```
+.venv\Scripts\python.exe data_tools/record_landmarks.py --user u03 --gesture fist --background plain --lighting bright --distance near
+```
+
+| Block | --background | --lighting | --distance |
+|---|---|---|---|
+| A | plain | bright | near |
+| B | cluttered | bright | near |
+| C | plain | dim | near |
+| D | plain | bright | far |
+
+Gestures: `fist`, `open_palm`, `thumb_up`, `thumb_down`, `point`, `swipe_left`, `swipe_right`, `no_gesture`.
+
+Keys: SPACE starts a clip, `v` shows the last clip, `q` quits. Check every session with step 1 of the next table. Never commit raw video.
+
+## Official runs
+
+Run the steps in this order. Every step writes one text file. The file name holds the settings that change the result.
+
+| # | Command | Output | Check |
+|---|---|---|---|
+| 1 | `.venv\Scripts\python.exe data_tools/validate_dataset.py > "docs/results/validation_$d.txt"` | `docs/results/validation_$d.txt` | **Pass:** the only ERROR lines are the three known ones: `u07/swipe_left` clips 5 and 6, and `u99/swipe_right` clip 5. **Fail:** any other ERROR line. |
+| 2 | `.venv\Scripts\python.exe data_tools/dataset_loader.py > "docs/results/loader_$d.txt"` | `docs/results/loader_$d.txt` | **Pass:** the first line says "skipped because of errors: none", and the line "static gestures with no data yet" is gone. **Fail:** otherwise. Today the line is still there, because there are no "no gesture" clips. |
+| 3 | `.venv\Scripts\python.exe evaluation/evaluate_static.py --train-user u99 > "docs/results/e1_static_u99_$d.txt"` | `docs/results/e1_static_u99_$d.txt` | **Pass:** the parts 1) to 4) are all there, and the "rules" row in part 1 shows no wrong answers. **Fail:** otherwise. Today the row shows 62 wrong frames until task 2.4 is done. |
+| 4 | `.venv\Scripts\python.exe recognition/train_static.py > "docs/results/e1_svm_raw63_u99_$d.txt"` | `docs/results/e1_svm_raw63_u99_$d.txt` | **Pass:** the parts 1) to 3) are all there. **Fail:** otherwise. |
+| 5 | `.venv\Scripts\python.exe evaluation/evaluate_smoothing.py > "docs/results/e2_smoothing_$d.txt"` | `docs/results/e2_smoothing_$d.txt` | **Pass:** the last line starts with "Provisional choice". **Fail:** the last line says "No setting met the rule." |
+| 6 | `.venv\Scripts\python.exe evaluation/evaluate_calibration.py --calib-clip 1 > "docs/results/e3_calibration_clip1_$d.txt"` | `docs/results/e3_calibration_clip1_$d.txt` | **Pass:** one block that starts with "===" for each person except u01, and no "PILOT MODE" line. Today that is seven blocks. **Fail:** otherwise. |
+| 7 | `.venv\Scripts\python.exe evaluation/evaluate_triggers.py --model svm --train-user u99 > "docs/results/e4_triggers_svm_u99_$d.txt"` | `docs/results/e4_triggers_svm_u99_$d.txt` | **Pass:** the line "Clips:" shows more than 0 no_gesture clips, and the last part gives minutes for them. **Fail:** 0 no_gesture. Today it is 0. |
+| 8 | `.venv\Scripts\python.exe evaluation/evaluate_triggers.py --model rules --train-user u99 > "docs/results/e4_triggers_rules_u99_$d.txt"` | `docs/results/e4_triggers_rules_u99_$d.txt` | Same check as step 7. |
+| 9 | `.venv\Scripts\python.exe evaluation/evaluate_segmentation.py > "docs/results/e5_swipes_rules_amp05_$d.txt"` | `docs/results/e5_swipes_rules_amp05_$d.txt` | **Pass:** there is a line "Swipe clips: X of Y", and Y is the number of swipe clips in step 1 minus the swipe clips with an ERROR. Today it is 23 of 45. **Fail:** otherwise. |
+
+After each step Murathan adds a row to the run log in the [plan and schedule](<Hand Gesture Recognition plan and schedule.docx>): date, commit, command, output file and main numbers.
+
+## Which steps can resume
+
+- **Recording:** yes. New clips are added to the file. Start the same command again.
+- **Steps 1 to 9:** no, but none of them needs it. Each took about a minute or less on Dec 26, 2026. Start a stopped step again; it replaces its own file from the same day.
+
+## Not available yet
+
+These commands do not exist. When a task is done, its owner adds the command here.
+
+| For | What is missing | Command | Task | Due |
+|---|---|---|---|---|
+| E1, E5 | Several people, each left out in turn | `[TBD: Orhun]` | 2.6 | Dec 28, 2026 |
+| E2 | The five lecture filters and the far clips; step 5 will print them | `[TBD: Abidin]` | 1.7 | Dec 28, 2026 |
+| E5 | Swipe classifier | `[TBD: Abidin]` | 1.8 | Dec 29, 2026 |
+| E6, E7, E8 | Block A against blocks B, C and D | `[TBD: Orhun]` | 2.6 | Dec 28, 2026 |
+| E7 | With and without brightening | `[TBD: Orhun]` | 2.8 | Dec 30, 2026, 12:00 |
+| E9 | Live demo with a timer | `[TBD: Orhun]` | 2.9 | Dec 30, 2026, 20:00 |
+| Section 4.5 | Otsu threshold | `[TBD: Berzan]` | 3.6 | Dec 29, 2026 |
+
+Steps 3, 4, 7 and 8 train on u99 only. They are useful checks, but the final numbers for new people come from task 2.6.
