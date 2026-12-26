@@ -13,7 +13,7 @@ in [`docs/STATUS.md`](docs/STATUS.md).
 
 1. Pull `main` and do the setup below.
 2. Find your tasks in [`docs/TASKS.md`](docs/TASKS.md) and your files in [`docs/ROLES.md`](docs/ROLES.md).
-3. Make one branch and one pull request for each task. Abidin merges.
+3. Make one branch and one pull request for each task. Orhun merges them; Abidin merges the ones from Orhun.
 
 With Claude Code: open it in the project folder and say, for example, "My name is Berzan, start
 with my next task". It reads [`CLAUDE.md`](CLAUDE.md) by itself, which tells it how we work.
@@ -143,5 +143,5 @@ hand-gesture-device-control/
 
 ## Team
 
-Abidin Zengin (lead), Orhun Sezgin, Berzan Tan and Murathan Türksoy. Who does what is in
+Orhun Sezgin (lead), Abidin Zengin, Berzan Tan and Murathan Türksoy. Who does what is in
 [`docs/ROLES.md`](docs/ROLES.md).

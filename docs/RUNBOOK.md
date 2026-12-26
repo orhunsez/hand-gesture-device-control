@@ -14,7 +14,7 @@ This file lists only commands that exist today. Missing ones are in the last tab
    $d = Get-Date -Format yyyy-MM-dd
    $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
    ```
-2. Check the commit: `git rev-parse --short HEAD`. It must be the commit that Abidin posted at the code freeze (Dec 30, 2026).
+2. Check the commit: `git rev-parse --short HEAD`. It must be the commit that Orhun posted at the code freeze (Dec 30, 2026).
 3. Check for local changes: `git status --short`. No `.py` or `.json` file may be listed.
 4. Check the versions:
 

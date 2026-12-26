@@ -32,10 +32,10 @@ If files disagree: the Word plan in `docs/` decides owners, dates and scope, and
 ## Working in parallel
 
 - One task, one branch, one pull request. Branch from the newest `main` and name it `<name>/<task>-<topic>`, for example `orhun/2.4-thumb-rule`.
-- Do not push code to `main`. Abidin reviews and merges the pull requests.
+- Do not push code to `main`. Orhun is the lead and reviews and merges the pull requests. Abidin does this for Orhun's own pull requests.
 - Change only files that your user owns (see the table in the roles above). If a task needs someone else's file, tell the user to inform the owner first, and keep the change small.
 - `recognition/train_static.py` is changed by tasks 3.5 and 4.5. Do 3.5 first.
-- When a task starts or ends, change its status in `docs/TASKS.md`, only in that row, in the same branch. Push the branch early, so the others can see that the task is taken. Abidin updates `docs/STATUS.md`; give your user the sentence to send.
+- When a task starts or ends, change its status in `docs/TASKS.md`, only in that row, in the same branch. Push the branch early, so the others can see that the task is taken. Orhun updates `docs/STATUS.md`; give your user the sentence to send.
 - A task is done only when its "Done when" line is true. Check it and show the output.
 - Do not edit the Word files unless the user asks. Git cannot merge them.
 

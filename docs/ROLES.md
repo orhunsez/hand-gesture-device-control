@@ -4,12 +4,12 @@ Who owns what in group G19. Tasks and their status are in [TASKS.md](TASKS.md). 
 
 | Person | Owns and decides | Does not do |
 |---|---|---|
-| Abidin Zengin (lead) | The dates, the merges, the code freeze, the swipe classifier, the filter comparison, report Section 4, the final PDF | Does not run the official experiments |
-| Orhun Sezgin | The static classifiers, calibration, safety checks, the evaluation for several people, the live demo, report Section 5 | Does not merge their own pull requests |
+| Abidin Zengin | The swipe classifier, the filter comparison, report Section 4, the final PDF, the review and merge of Orhun's pull requests | Does not run the official experiments |
+| Orhun Sezgin (lead) | The dates, the merges, the code freeze, the static classifiers, calibration, safety checks, the evaluation for several people, the live demo, report Section 5 | Does not merge their own pull requests |
 | Berzan Tan | The recordings, the validator rules, the swipe finder, the Otsu check, report Sections 3 and 8, the AI declaration, the deck file | Does not change old clips without telling Murathan |
 | Murathan Türksoy | The official runs, the run log, the references, report Sections 1, 2, 6 and 7 and the abstract, the number check of the slides | Does not change code after the freeze on Dec 30, 2026, and never to make a run pass |
 
-`[ASSUMPTION]` The progress report names no lead. Abidin is the default that Orhun confirmed on Dec 26, 2026.
+`[ASSUMPTION]` The progress report names no lead. Orhun took over the lead on Dec 26, 2026; before that, the default was Abidin.
 
 ## One lead for each shared item
 
@@ -20,8 +20,8 @@ Who owns what in group G19. Tasks and their status are in [TASKS.md](TASKS.md). 
 | Live demo | Orhun | Abidin delivers the swipe classifier |
 | Recordings | Berzan | Everyone gets recorded and brings people |
 | Run log | Murathan | Everyone reads it, nobody else writes in it |
-| `docs/STATUS.md` | Abidin | Every owner sends changes when a task starts or ends |
-| `docs/TASKS.md` | Abidin | Every owner changes the status of their own tasks |
+| `docs/STATUS.md` | Orhun | Every owner sends changes when a task starts or ends |
+| `docs/TASKS.md` | Orhun | Every owner changes the status of their own tasks |
 
 ## Who owns which file
 
@@ -36,7 +36,7 @@ Who owns what in group G19. Tasks and their status are in [TASKS.md](TASKS.md). 
 | `data/landmarks/`, `data_tools/validate_dataset.py` | Berzan |
 | `recognition/swipe_segmentation.py`, `evaluation/evaluate_segmentation.py`, `evaluation/evaluate_thresholds.py` (planned) | Berzan |
 | `docs/results/`, `docs/RUNBOOK.md`, `docs/report/references.md` | Murathan |
-| The three Word files, `docs/STATUS.md`, `docs/ROLES.md`, `docs/TASKS.md`, `CLAUDE.md`, `README.md` | Abidin |
+| The three Word files, `docs/STATUS.md`, `docs/ROLES.md`, `docs/TASKS.md`, `CLAUDE.md`, `README.md` | Orhun |
 | A test file in `tests/` | The owner of the file it tests |
 
 Three tasks change a file of someone else. Tell the owner before you start:

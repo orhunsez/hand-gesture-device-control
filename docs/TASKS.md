@@ -3,12 +3,12 @@
 Every task with its owner, due date, status and "done when" line. Copied on Dec 26, 2026 from the [plan and schedule](<Hand Gesture Recognition plan and schedule.docx>), so that people and Claude can read and update it in Git.
 
 - **Status counts here.** Do not update the status column in the Word file any more.
-- **Dates, owners and scope are still decided in the Word plan.** If they change, Abidin changes both files.
+- **Dates, owners and scope are still decided in the Word plan.** If they change, Orhun changes both files.
 - Use only these words: `Not started`, `In progress`, `Done`, `Blocked`, `Cut`.
 - Change only the rows of your own tasks, in the same pull request as the work.
 - A due date without a time means 22:00. "Change 1" to "change 10" are explained in [COURSE_ALIGNMENT_PLAN.md](COURSE_ALIGNMENT_PLAN.md).
 
-Jump to your part: [Abidin](#abidin-zengin-lead-integration-and-swipe-classifier) (1.x), [Orhun](#orhun-sezgin-static-gestures-safety-checks-and-live-demo) (2.x), [Berzan](#berzan-tan-recordings-swipe-finder-and-slide-deck) (3.x), [Murathan](#murathan-türksoy-official-runs-report-and-references) (4.x).
+Jump to your part: [Abidin](#abidin-zengin-swipe-classifier-and-final-report) (1.x), [Orhun](#orhun-sezgin-lead-static-gestures-safety-checks-and-live-demo) (2.x), [Berzan](#berzan-tan-recordings-swipe-finder-and-slide-deck) (3.x), [Murathan](#murathan-türksoy-official-runs-report-and-references) (4.x).
 
 ## Milestones
 
@@ -55,17 +55,17 @@ Table 2 of the progress report planned the end of the recordings for Dec 13 and 
 ## How we work
 
 - Every task has one owner, a due date and a "done when" line. It is finished when that line is true.
-- Code goes in through pull requests. The lead reviews and merges them.
+- Code goes in through pull requests. The lead reviews and merges them. Abidin does this for the lead's own pull requests.
 - New ideas go to the open-questions list at the end of the next meeting. We adopt them only if the group agrees and the dates still hold.
 - Anyone blocked for more than a day says so in the group chat, with what they need. Before Jan 4 do not wait a day: write after two hours.
 - The owner updates the status when a task starts and when it is done.
-- After the code freeze on Dec 30 nobody changes code, unless a run fails. Then the owner of that file fixes it, and the lead merges the fix.
+- After the code freeze on Dec 30 nobody changes code, unless a run fails. Then the owner of that file fixes it, and the lead merges the fix. If the file is Orhun's, Abidin merges it.
 
-`[ASSUMPTION]` Abidin is the lead. The progress report names no lead; Orhun confirmed this default on Dec 26, 2026.
+`[ASSUMPTION]` Orhun is the lead. The progress report names no lead. Orhun set this on Dec 26, 2026; before that, the default was Abidin.
 
-## Abidin Zengin: lead, integration and swipe classifier
+## Abidin Zengin: swipe classifier and final report
 
-This area keeps the code, the dates and the report together. It also builds the swipe classifier. The live demo waits for the classifier, and every official run waits for the code freeze.
+This area builds the swipe classifier and puts the report together. The live demo waits for the classifier. Abidin also reviews and merges Orhun's pull requests.
 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
@@ -78,7 +78,6 @@ This area keeps the code, the dates and the report together. It also builds the 
 | 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Not started | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
 | 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Not started | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
 | 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Not started | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
-| 1.10 | Merge everything and freeze the code | Dec 30, 2026 | Not started | Every pull request is merged or listed as cut in `docs/STATUS.md`, and all test files pass on main. |
 | 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | Not started | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
 | 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
 | 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |
@@ -122,17 +121,9 @@ Orhun needs it for the final demo (task 2.9). Hand over the merged file and this
 - **Steps:** Write the two scalings and the shift as one 3×3 matrix. Add a step that flips a mirrored hand.
 - **Limits:** The mirror step changes the inputs of the SVM on the 63 raw numbers. Keep it switchable, so that E1 can compare both.
 
-### Hand-off to Murathan: frozen code, Dec 30, 2026, 22:00
+## Orhun Sezgin: lead, static gestures, safety checks and live demo
 
-The official runs need one fixed version. Abidin posts the commit from this command in the group chat:
-
-```
-git rev-parse --short HEAD
-```
-
-## Orhun Sezgin: static gestures, safety checks and live demo
-
-This area turns points into gesture names and stops false commands. It also connects everything to the camera. The small-sample run needs the evaluation script, and E9 and the presentation need the live demo.
+As the lead, Orhun keeps the dates, merges the pull requests and freezes the code. Every official run waits for the code freeze. This area also turns points into gesture names, stops false commands and connects everything to the camera. The small-sample run needs the evaluation script, and E9 and the presentation need the live demo.
 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
@@ -148,6 +139,7 @@ This area turns points into gesture names and stops false commands. It also conn
 | 2.10 | Draft report Section 5, Experiments and results | Jan 2, 2027, 12:00 | Not started | Every number in `docs/report/05_experiments.md` matches a row in the run log. |
 | 2.11 | Film a backup video of the demo | Jan 6, 2027, 12:00 | Not started | A video of at most 90 seconds shows all seven gestures and plays without internet. |
 | 2.12 | Slides 6 and 7 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.5 minutes. |
+| 2.13 | Merge everything and freeze the code (was task 1.10) | Dec 30, 2026 | Not started | Every pull request is merged or listed as cut in `docs/STATUS.md`, and all test files pass on main. |
 
 ### 2.4 Thumb rule (change 1)
 
@@ -206,6 +198,14 @@ Planned command for E9. It must run on an idle computer:
 - **Output:** The picture for MediaPipe, and the average brightness for the screen
 - **Settings:** Brightness limit and gamma: `[TBD: Orhun, chosen on the test videos]`
 - **Limits:** Never commit the videos, because faces are visible. Do not change the recorder, or old and new clips cannot be compared.
+
+### Hand-off to Murathan: frozen code, Dec 30, 2026, 22:00
+
+The official runs need one fixed version. Orhun posts the commit from this command in the group chat:
+
+```
+git rev-parse --short HEAD
+```
 
 ## Berzan Tan: recordings, swipe finder and slide deck
 
@@ -299,7 +299,7 @@ This area makes the numbers official and leads the text of the report. After the
 ### 4.6 to 4.8 Official runs
 
 - **File:** `docs/RUNBOOK.md` has every command, the output file and the check.
-- **Input:** The frozen commit from Abidin and all recordings from Berzan
+- **Input:** The frozen commit from Orhun and all recordings from Berzan
 - **Output:** One text file per run in `docs/results/`, and one row per run in the run log
 - **Order:** First the validator and the loader. Then E1, E2 and E5 on Dec 31. Then E3, E4, E6, E7, E8 and E9 on Jan 1.
 - **If a run fails:** Send the last 20 lines to the group chat. Do not change code.
