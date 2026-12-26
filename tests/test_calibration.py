@@ -187,6 +187,7 @@ check("adapted_svm: learns the user's calibration gestures as well",
 import contextlib
 import io
 import warnings
+from unittest import mock
 
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -206,20 +207,23 @@ def class_layout(seed):
     return np.array(y), np.array(g)
 
 
-def seed0_leaves_a_class_out(y, g):
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        cv = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=0).split(np.zeros((len(y), 1)), y, g)
-        return any(set(y[tr].tolist()) != set(y.tolist()) for tr, _ in cv)
+class BadFirstSplit(StratifiedGroupKFold):
+    """With seed 0 and 3 parts all clips of class c land in one held-out part; other settings split normally.
+    Made by hand because scikit-learn 1.9.1 and 1.10.0 no longer give such a split for these layouts."""
+
+    def split(self, X, y=None, groups=None):
+        if (self.n_splits, self.random_state) != (3, 0):
+            return super().split(X, y, groups)
+        part = np.where(y == "c", 0, groups % 3)
+        return iter([(np.flatnonzero(part != k), np.flatnonzero(part == k)) for k in range(3)])
 
 
-# a layout where the plain split with seed 0 leaves a class out of a training part (found, not fixed, because
-# which layout does this depends on the scikit-learn version)
-found = next((class_layout(s) for s in range(500) if seed0_leaves_a_class_out(*class_layout(s))), None)
-check("calibration folds: found a layout where the plain split (seed 0, 3 parts) leaves a class out", found is not None)
-y_l, g_l = found
+y_l, g_l = class_layout(0)
+bad = list(BadFirstSplit(n_splits=3, shuffle=True, random_state=0).split(np.zeros((len(y_l), 1)), y_l, g_l))
+check("calibration folds: the first split of the test (seed 0, 3 parts) leaves a class out",
+      any(set(y_l[tr].tolist()) != {"a", "b", "c"} for tr, _ in bad))
 err = io.StringIO()
-with contextlib.redirect_stderr(err):
+with contextlib.redirect_stderr(err), mock.patch.object(ts, "StratifiedGroupKFold", BadFirstSplit):
     cv = ts.calibration_folds(np.zeros((len(y_l), 1)), y_l, g_l, 3, 0)
 check("calibration folds: every training part has every class", all(set(y_l[tr].tolist()) == {"a", "b", "c"} for tr, _ in cv))
 check("calibration folds: a warning is printed to stderr (not warnings.warn, which callers may silence)",
@@ -228,7 +232,7 @@ check("calibration folds: the held-out parts are whole clips",
       all(not (set(g_l[tr].tolist()) & set(g_l[te].tolist())) for tr, te in cv))
 
 err = io.StringIO()
-with contextlib.redirect_stderr(err):
+with contextlib.redirect_stderr(err), mock.patch.object(ts, "StratifiedGroupKFold", BadFirstSplit):
     svm_Q = np.stack([make_hand(**SHAPES[{"a": "fist", "b": "open_palm", "c": "thumb_up"}[c]], noise=0.02) for c in y_l])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
