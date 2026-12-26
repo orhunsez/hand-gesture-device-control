@@ -33,9 +33,21 @@ One page in simple words. Each owner sends changes to Orhun when a task starts o
 |---|---|---|---|
 | Which background did u03 to u06 have? The report says plain, the files say cluttered. | Murathan | Dec 27, 2026, 12:00 | `[TBD: Murathan]` |
 | Did u04 use the left hand? The recorded hand looks mirrored. | Murathan | Dec 27, 2026, 12:00 | `[TBD: Murathan]` |
-| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
-| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
+| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | Decided on Dec 26: slides and device control. See "Demo commands" below. |
+| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | Not asked. |
 | Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | `[TBD: Berzan]` |
+
+## Demo commands
+
+| Gesture | Command |
+|---|---|
+| Swipe left | Next slide |
+| Swipe right | Previous slide |
+| Thumb up | Volume up |
+| Thumb down | Volume down |
+| Fist | Leave the slide show (Esc) |
+| Point | Scroll down |
+| Open palm | No command, display only |
 
 ## Next
 
