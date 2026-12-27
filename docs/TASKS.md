@@ -73,7 +73,7 @@ This area builds the swipe classifier and puts the report together. The live dem
 | 1.2 | Recording tool, label lists and data format | – | Done | main.py records labelled clips (finished Nov 21, 2026). |
 | 1.3 | Normalisation, smoothing, data validation and data loader | – | Done | Their test files pass (finished Nov 21, 2026). |
 | 1.4 | First static classifier on one hand | – | Done | The pilot result is saved in `docs/results/` (finished Nov 21, 2026). |
-| 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | Not started | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
+| 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | In progress | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
 | 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Done | After a fresh install on Python 3.13, all ten test files end with "All checks passed." (finished Dec 26, 2026, by Orhun). |
 | 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Not started | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
 | 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Not started | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |

@@ -37,6 +37,18 @@ One page in simple words. Each owner sends changes to Orhun when a task starts o
 | What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
 | Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | `[TBD: Berzan]` |
 
+## Demo commands
+
+| Gesture | Command |
+|---|---|
+| Swipe left | Next slide |
+| Swipe right | Previous slide |
+| Thumb up | Volume up |
+| Thumb down | Volume down |
+| Fist | Leave the slide show (Esc) |
+| Point | Scroll down |
+| Open palm | No command, display only |
+
 ## Next
 
 | Who | First task | Due |
