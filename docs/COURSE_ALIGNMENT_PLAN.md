@@ -85,10 +85,10 @@ These sentences are true today and can go straight into the report.
 
 | Sentence | Lecture | Proof in the code |
 |---|---|---|
-| MediaPipe turns the picture into points (mid level). Our classifiers turn the points into meaning (high level). | L1, slide 30 | `runtime/live_pipeline.py:103` |
+| MediaPipe turns the picture into points (mid level). Our classifiers turn the points into meaning (high level). | L1, slide 30 | `runtime/live_pipeline.py:96-104` |
 | The 1 euro filter is a low-pass filter along time. Its cut-off rises when the hand moves fast. | L6, slides 23–27 | `processing/landmark_smoothing.py:76-77` |
 | A median filter over 10 frames stops one wrong hand size from disturbing the speed. | L5, slide 17 | `runtime/live_pipeline.py:65-67` |
-| Speed is a first derivative. Derivatives make noise worse, so we smooth first. | L5, slides 28 and 47 | `runtime/live_pipeline.py:72`, `:99` |
+| Speed is a first derivative. Derivatives make noise worse, so we smooth first. | L5, slides 28 and 47 | `runtime/live_pipeline.py:72`, `:109` |
 | Training frames are chosen with a threshold and then an erosion over 5 frames. | L3, slide 9; L11, slide 9 | `data_tools/dataset_loader.py:120-122` |
 | Confidence 0.7 starts a gesture and 0.5 keeps it. This is the double-threshold idea from Canny. | L5, slide 63 | `runtime/trigger_gate.py:115`, `:130` |
 | Normalisation is a combination of scaling and translation. | L12, slides 8, 22, 24 | `processing/landmark_features.py:41`, `:59-60` |

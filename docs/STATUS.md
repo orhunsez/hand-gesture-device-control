@@ -11,10 +11,12 @@ One page in simple words. Each owner sends changes to Orhun when a task starts o
 - The SVM and the rules can name the five hand poses on recorded clips.
 - The swipe finder works on recorded clips, but it finds only 23 of 45 swipes.
 - Calibration and safety checks run on recorded clips.
+- A new safety check can ask the SVM and the rules together. If they disagree, the answer is "no gesture". No script uses it yet.
 - The literature review is written.
 
 ## In progress
 
+- **Thumb rule (Orhun).** The rules no longer miss open palms with the thumb held in. The "rules" row of `evaluation/evaluate_static.py` still shows 24 wrong frames, all from the new "no gesture" clips of u99, so task 2.4 is not done yet.
 - **Recordings (Berzan).** We have 237 clips from seven people. There are no "no gesture" clips, and the four blocks are not recorded.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
 
@@ -54,7 +56,7 @@ One page in simple words. Each owner sends changes to Orhun when a task starts o
 | Who | First task | Due |
 |---|---|---|
 | Abidin | 1.5 Decide what the demo controls | Dec 27, 2026 |
-| Orhun | 2.4 Fix the thumb rule, and 2.5 make the two classifiers agree | Dec 27, 2026 |
+| Orhun | 2.4 Decide about the "no gesture" clips in the check of the thumb rule, then 2.6 evaluation for several people | Dec 28, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
 | Murathan | 4.2 Ask about the old clips, then 4.3 complete the references | Dec 27, 2026, 12:00 |
 
