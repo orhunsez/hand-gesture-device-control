@@ -57,6 +57,10 @@ def main():
           and np.allclose(x[dc.POINTS:], row[0][dc.POINTS:]))
     check("mirroring twice gives the row back",
           np.allclose(dc.mirrored(dc.mirrored([row]))[0][0], row[0]) and dc.mirrored([(row[0], dc.NOT_SWIPE)])[0][1] == dc.NOT_SWIPE)
+    one_way = path(np.concatenate([np.zeros(10), out, np.ones(10)]))
+    a1, b1 = dc.movements(one_way)[0]
+    check("a swipe comes back to its start", dc.returns(dc.features(r, a, b)))
+    check("a one-way movement does not", not dc.returns(dc.features(one_way, a1, b1)))
     print("All checks passed.")
 
 

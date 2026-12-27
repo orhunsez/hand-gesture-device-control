@@ -13,6 +13,7 @@ Steps, with the lecture each one comes from:
   3. The palm path is translated to its start and scaled by the hand size, with one 3x3 homogeneous
      matrix (L12), then resampled to POINTS points by linear interpolation (L12, slides 48-49).
   4. An SVM (L8, slide 29) answers swipe_left, swipe_right or not_swipe.
+     A swipe from the SVM is only accepted if the hand has come back to where it started.
   5. A swipe counts as found if the label is right and the IoU in time is above 0.5 (L8, slide 24);
      precision and recall per person (L8).
 
@@ -24,6 +25,9 @@ landmarks as the detector, so the IoU is not a fully independent measure.
 Every training path is also used mirrored (left and right swapped, L12), which gives the two directions
 the same number of examples. Test clips are never mirrored. This step was added after the first results
 on the current clips had been seen, so new recordings have to confirm it.
+
+The return condition uses the two limits of the fixed swipe finder (swipe_segmentation.py). Like
+the mirror, it was added after results on the current clips had been seen.
 
 The constants were set before the first run and are not tuned on any user. People are tested in turn
 with that person left out of the training; u99 (pilot) and u01 (same hand) are only used for training.
@@ -88,6 +92,12 @@ def features(r, first, last):
     return np.concatenate([np.interp(ti, t, p[0]), np.interp(ti, t, p[1])])
 
 
+def returns(path):
+    """Has the hand come back? path: features() of a movement; only its x values are used."""
+    x = path[:POINTS]
+    return abs(x[-1]) <= ss.RETURN_TOL and abs(x[-1]) <= ss.RETURN_FRACTION * np.abs(x).max()
+
+
 def true_interval(r):
     """(t_start, t_end) of the swipe in a swipe clip, or None if the hand never left its start."""
     keep = np.flatnonzero(r["present"])
@@ -143,8 +153,9 @@ class SwipeClassifier:
         spans = movements(r)
         if not spans:
             return []
-        labels = self.svm.predict(np.array([features(r, a, b) for a, b in spans]))
-        return [(float(r["t"][a]), float(r["t"][b]), str(g)) for (a, b), g in zip(spans, labels) if g in SWIPES]
+        paths = np.array([features(r, a, b) for a, b in spans])
+        return [(float(r["t"][a]), float(r["t"][b]), str(g))
+                for (a, b), path, g in zip(spans, paths, self.svm.predict(paths)) if g in SWIPES and returns(path)]
 
 
 def score(clip, r, detections):
