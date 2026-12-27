@@ -40,6 +40,8 @@ check("rules: thumb pointing sideways is no gesture",
 check("rules: two fingers (not in the gesture set) is no gesture",
       rules.predict(make_hand(fingers="01100")) == "no_gesture")
 check("rules: point with the thumb out is still point", rules.predict(make_hand(fingers="11000")) == "point")
+check("rules: open palm with the thumb held in is still open palm",
+      rules.predict(make_hand(fingers="01111")) == "open_palm")
 
 batch = np.stack([make_hand(**SHAPES["fist"]), np.full((21, 3), np.nan), make_hand(**SHAPES["open_palm"])])
 labels, conf = rules.predict_with_confidence(batch)
@@ -67,6 +69,9 @@ check("fit: every threshold lies between the extended and the bent frames",
 check("fit: the fitted rules recognise the training gestures",
       np.mean(fitted.predict(train_Q) == train_y) == 1.0)
 check("fit: point (absent from training) is still recognised", fitted.predict(make_hand(**SHAPES["point"])) == "point")
+thumb_in = np.stack([make_hand(fingers="01111") if g == "open_palm" else q for q, g in zip(train_Q, train_y)])
+check("fit: the thumb of the open palms does not move the thumb threshold",
+      np.isclose(rc.RuleClassifier().fit(thumb_in, train_y).thr[0], fitted.thr[0]))
 only_fists = rc.RuleClassifier().fit(train_Q[train_y == "fist"], train_y[train_y == "fist"])
 check("fit: a finger seen in only one state keeps its default threshold", np.allclose(only_fists.thr, rc.DEFAULT_THR))
 with_unknown = rc.RuleClassifier().fit(np.concatenate([train_Q, train_Q[:5]]),
