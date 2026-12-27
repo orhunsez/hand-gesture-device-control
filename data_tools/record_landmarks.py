@@ -10,7 +10,7 @@ Example:
         --lighting bright --distance near
 
 Keys in the preview window:
-    SPACE  start a clip (3-2-1 countdown, then DURATION seconds are recorded)
+    SPACE  start a clip (1.5 s to get ready, then DURATION seconds are recorded)
     v      replay the last saved clip as a landmark skeleton (v or q stops it)
     q      quit
 Add --show to replay every clip automatically right after it is saved.
@@ -49,7 +49,7 @@ import dataset_config as cfg
 USER_ID = re.compile(r"^u\d{2,}$")   # u01, u02, ... keeps one person = one folder
 MODEL_PATH = "models/hand_landmarker.task"
 DATA_DIR = Path("data")
-COUNTDOWN_S = 3
+COUNTDOWN_S = 1.5
 
 # Pairs of landmark indices to draw the hand skeleton in the preview.
 CONNECTIONS = [

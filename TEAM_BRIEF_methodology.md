@@ -252,7 +252,7 @@ Python 3.10 was used and tested. Other versions were not tried. From the project
 
 Notes: do not use plain `python` (the Windows Store stub is broken on the main development machine); always use `.venv\Scripts\python.exe`. The installed MediaPipe version (1.2.3) has no `mp.solutions.hands`; it only has the Tasks API (`HandLandmarker`), so older MediaPipe tutorials will not run as written. After pulling updated scripts, close and restart any open recorder window, because a running script keeps the old code in memory.
 
-Recording keys: `SPACE` starts a clip (3 second countdown, then 2 seconds of recording), `v` replays the last clip, `q` quits. `--show` replays every clip automatically after saving. `--save-video` also saves the raw video (privacy: never commit it).
+Recording keys: `SPACE` starts a clip (1.5 second countdown, then 2 seconds of recording), `v` replays the last clip, `q` quits. `--show` replays every clip automatically after saving. `--save-video` also saves the raw video (privacy: never commit it).
 
 ### D.3 Data format (for the Dataset team)
 

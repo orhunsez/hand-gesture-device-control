@@ -129,8 +129,8 @@ This area turns points into gesture names, stops false commands and connects eve
 | 2.1 | First prototype with skin colour and contours | – | Done | `classical_baseline/` runs (finished Oct 28, 2026). |
 | 2.2 | Rotation-independent features, rule baseline and first E1 run | – | Done | The pilot result is saved in `docs/results/` (finished Nov 23, 2026). |
 | 2.3 | Calibration and false-trigger prevention on recorded clips | – | Done | `recognition/calibration.py` and `runtime/trigger_gate.py` run on clips (finished Nov 23, 2026). |
-| 2.4 | Fix the thumb rule (change 1) | Dec 27, 2026 | Not started | In test 1 of `evaluation/evaluate_static.py`, the "rules" row shows no wrong answers, and `tests/test_static_classifiers.py` passes. |
-| 2.5 | Safety check: two classifiers must agree (change 2) | Dec 27, 2026 | Not started | A new check in `tests/test_live_pipeline.py` shows that a frame on which the two disagree gives "no gesture". |
+| 2.4 | Fix the thumb rule (change 1) | Dec 27, 2026 | In progress | In test 1 of `evaluation/evaluate_static.py`, the "rules" row shows no wrong answers, and `tests/test_static_classifiers.py` passes. |
+| 2.5 | Safety check: two classifiers must agree (change 2) | Dec 27, 2026 | Done | A new check in `tests/test_live_pipeline.py` shows that a frame on which the two disagree gives "no gesture". |
 | 2.6 | Evaluation for several people and for blocks A to D | Dec 28, 2026 | In progress | One command prints the share of clips right for every method, with each person left out in turn, and compares block A with B, C and D. On today's clips the rules get 138 of 138. |
 | 2.7 | Live demo, first version (change 4) | Dec 29, 2026 | Not started | `runtime/live_demo.py` opens the camera and shows the three levels, using today's swipe finder. |
 | 2.8 | Brighten dark pictures (change 5) | Dec 30, 2026, 12:00 | Not started | On a dark video of Orhun's own hand, the script prints in how many frames MediaPipe finds the hand with and without brightening. |
@@ -229,7 +229,7 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 
 - **Who:** u03 to u08 again, with their old ids, and new people with new ids. u04 is recorded with the right hand.
 - **What:** Four blocks per person. A: plain, bright, near. B: cluttered. C: dim. D: far. Only one thing changes each time.
-- **How many:** Full: 36 clips per block and 144 per person. That is at least 13 minutes of pure recording with the countdown. `[ASSUMPTION]` Short version: 2 clips per pose, 2 per swipe and 4 "no gesture" clips per block, so 72 per person.
+- **How many:** Full: 36 clips per block and 144 per person. That is at least 9.5 minutes of pure recording with the countdown. `[ASSUMPTION]` Short version: 2 clips per pose, 2 per swipe and 4 "no gesture" clips per block, so 72 per person.
 - **Swipes:** Wait half a second. Move the whole forearm sideways by at least one hand size, come back once, then stay still. No wrist flick.
 - **"No gesture":** Normal life: scratch your head, reach for the keyboard, wave, rest your hand.
 - **Output:** `data/landmarks/<user>/<gesture>.json`

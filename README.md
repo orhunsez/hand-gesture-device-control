@@ -42,7 +42,7 @@ is available, so older MediaPipe tutorials will not run as written.
 ```
 
 A menu lets you record clips, list recorded clips, replay a clip, or print one frame as a
-21x3 table. Recording keys: `SPACE` starts a clip (3 second countdown, then 2 seconds of
+21x3 table. Recording keys: `SPACE` starts a clip (1.5 second countdown, then 2 seconds of
 recording), `v` replays the last clip, `q` quits. Add `--show` to replay every clip
 automatically after saving. After pulling updated scripts, close and reopen any running
 recorder window (a running script keeps the old code).

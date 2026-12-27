@@ -76,8 +76,8 @@ class _Motion:
 
 
 class FrameAnalyzer:
-    def __init__(self, classifier, profile=None, size_window=SIZE_WINDOW):
-        self.classifier = classifier
+    def __init__(self, classifier, profile=None, size_window=SIZE_WINDOW, agree_with=None):
+        self.classifier, self.agree_with = classifier, agree_with
         self.profile = profile or cal.UserProfile()
         self.size_window = size_window
         self.reset()
@@ -93,6 +93,16 @@ class FrameAnalyzer:
             moving = present & (speed > p.tau_on)
         return calm, moving
 
+    def _classify(self, Q):
+        """Labels and confidences of normalised frames (N, 21, 3). With agree_with, both classifiers must give
+        the same name; otherwise the frame is no_gesture with confidence 0. The confidence is always that of
+        the first classifier, because the two are not on the same scale."""
+        labels, conf = self.classifier.predict_with_confidence(Q)
+        if self.agree_with is not None:
+            agree = labels == self.agree_with.predict(Q)
+            labels, conf = np.where(agree, labels, "no_gesture"), np.where(agree, conf, 0.0)
+        return labels, conf
+
     def process(self, landmarks, t, width=None, height=None):
         """One frame. landmarks: (21, 3) raw stored values, or None / NaN when no hand was found."""
         lm = np.full((21, 3), np.nan) if landmarks is None else np.asarray(landmarks, dtype=np.float64)
@@ -100,7 +110,7 @@ class FrameAnalyzer:
         speed, pose = self.motion.update(sm, t, width, height)
         present = not np.isnan(sm).any()
         if present:
-            label, conf = self.classifier.predict_with_confidence(lf.normalize(sm, width, height))
+            (label,), (conf,) = self._classify(lf.normalize(sm, width, height)[None])
         else:
             label, conf = "no_gesture", 0.0
         calm, moving = self._flags(present, speed, pose)
@@ -124,7 +134,7 @@ class FrameAnalyzer:
         labels = np.full(T, "no_gesture", dtype=object)
         conf = np.zeros(T)
         if present.any():
-            lab, c = self.classifier.predict_with_confidence(lf.normalize(sm[present], width, height))
+            lab, c = self._classify(lf.normalize(sm[present], width, height))
             labels[present], conf[present] = lab, c
         calm, moving = self._flags(present, speed, pose)
         return {"t": np.asarray(times, dtype=np.float64), "label": labels, "conf": conf, "present": present,

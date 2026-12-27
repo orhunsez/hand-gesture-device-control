@@ -29,7 +29,7 @@ This file lists only commands that exist today. Missing ones are in the last tab
    Get-ChildItem tests\test_*.py | ForEach-Object { .venv\Scripts\python.exe $_.FullName | Select-Object -Last 1 }
    ```
 
-   **Pass:** "All checks passed." once for each test file, ten times today. A yellow or red WARNING line in between is fine. **Fail:** any line that starts with FAIL.
+   **Pass:** "All checks passed." once for each test file, eleven times today. A yellow or red WARNING line in between is fine. **Fail:** any line that starts with FAIL.
 6. Save the commit and the versions next to the results:
 
    ```
@@ -72,7 +72,7 @@ Run the steps in this order. Every step writes one text file. The file name hold
 |---|---|---|---|
 | 1 | `.venv\Scripts\python.exe data_tools/validate_dataset.py > "docs/results/validation_$d.txt"` | `docs/results/validation_$d.txt` | **Pass:** the only ERROR lines are the three known ones: `u07/swipe_left` clips 5 and 6, and `u99/swipe_right` clip 5. **Fail:** any other ERROR line. |
 | 2 | `.venv\Scripts\python.exe data_tools/dataset_loader.py > "docs/results/loader_$d.txt"` | `docs/results/loader_$d.txt` | **Pass:** the first line says "skipped because of errors: none", and the line "static gestures with no data yet" is gone. **Fail:** otherwise. Today the line is still there, because there are no "no gesture" clips. |
-| 3 | `.venv\Scripts\python.exe evaluation/evaluate_static.py --train-user u99 > "docs/results/e1_static_u99_$d.txt"` | `docs/results/e1_static_u99_$d.txt` | **Pass:** the parts 1) to 4) are all there, and the "rules" row in part 1 shows no wrong answers. **Fail:** otherwise. Today the row shows 62 wrong frames until task 2.4 is done. |
+| 3 | `.venv\Scripts\python.exe evaluation/evaluate_static.py --train-user u99 > "docs/results/e1_static_u99_$d.txt"` | `docs/results/e1_static_u99_$d.txt` | **Pass:** the parts 1) to 4) are all there, and the "rules" row in part 1 shows no wrong answers. **Fail:** otherwise. Today the row shows 24 wrong frames, all from the "no gesture" clips of u99, until task 2.4 is done. |
 | 4 | `.venv\Scripts\python.exe recognition/train_static.py > "docs/results/e1_svm_raw63_u99_$d.txt"` | `docs/results/e1_svm_raw63_u99_$d.txt` | **Pass:** the parts 1) to 3) are all there. **Fail:** otherwise. |
 | 5 | `.venv\Scripts\python.exe evaluation/evaluate_smoothing.py > "docs/results/e2_smoothing_$d.txt"` | `docs/results/e2_smoothing_$d.txt` | **Pass:** the last line starts with "Provisional choice". **Fail:** the last line says "No setting met the rule." |
 | 6 | `.venv\Scripts\python.exe evaluation/evaluate_calibration.py --calib-clip 1 > "docs/results/e3_calibration_clip1_$d.txt"` | `docs/results/e3_calibration_clip1_$d.txt` | **Pass:** one block that starts with "===" for each person except u01, and no "PILOT MODE" line. Today that is seven blocks. **Fail:** otherwise. |
