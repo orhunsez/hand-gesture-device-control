@@ -247,7 +247,7 @@ Each person records four blocks. Only **one** thing changes each time:
 | D | plain | bright | **far** |
 
 In each block: 4 clips of every still gesture, 4 of each swipe and 8 "no gesture" clips. That is
-144 clips per person, with at least 13 minutes of pure recording.
+144 clips per person, with at least 9.5 minutes of pure recording.
 
 **Short on time? Record fewer clips per gesture, but always all four blocks.**
 

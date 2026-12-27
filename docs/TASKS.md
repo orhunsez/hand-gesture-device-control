@@ -229,7 +229,7 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 
 - **Who:** u03 to u08 again, with their old ids, and new people with new ids. u04 is recorded with the right hand.
 - **What:** Four blocks per person. A: plain, bright, near. B: cluttered. C: dim. D: far. Only one thing changes each time.
-- **How many:** Full: 36 clips per block and 144 per person. That is at least 13 minutes of pure recording with the countdown. `[ASSUMPTION]` Short version: 2 clips per pose, 2 per swipe and 4 "no gesture" clips per block, so 72 per person.
+- **How many:** Full: 36 clips per block and 144 per person. That is at least 9.5 minutes of pure recording with the countdown. `[ASSUMPTION]` Short version: 2 clips per pose, 2 per swipe and 4 "no gesture" clips per block, so 72 per person.
 - **Swipes:** Wait half a second. Move the whole forearm sideways by at least one hand size, come back once, then stay still. No wrist flick.
 - **"No gesture":** Normal life: scratch your head, reach for the keyboard, wave, rest your hand.
 - **Output:** `data/landmarks/<user>/<gesture>.json`
