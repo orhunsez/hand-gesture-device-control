@@ -4,7 +4,7 @@ No machine learning: a gesture is a pattern of fingers that are extended or bent
 of the thumb for thumb up and thumb down.
 
     gesture      thumb      index  middle  ring  pinky   thumb direction
-    open_palm    extended   ext    ext     ext   ext     -
+    open_palm    (any)      ext    ext     ext   ext     -
     fist         bent       bent   bent    bent  bent    -
     thumb_up     extended   bent   bent    bent  bent    up
     thumb_down   extended   bent   bent    bent  bent    down
@@ -49,7 +49,7 @@ MIN_SCORE = 0.5
 
 # 1 = extended, 0 = bent, None = does not matter. Second value: required thumb direction.
 TEMPLATES = {
-    "open_palm": ((1, 1, 1, 1, 1), None),
+    "open_palm": ((None, 1, 1, 1, 1), None),
     "fist": ((0, 0, 0, 0, 0), None),
     "thumb_up": ((1, 0, 0, 0, 0), "up"),
     "thumb_down": ((1, 0, 0, 0, 0), "down"),

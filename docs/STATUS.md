@@ -1,4 +1,4 @@
-# Status on Dec 26, 2026
+# Status on Dec 27, 2026
 
 One page in simple words. Everyone updates their own lines when a task starts or ends. All tasks and their status are in [TASKS.md](TASKS.md).
 
@@ -11,11 +11,15 @@ One page in simple words. Everyone updates their own lines when a task starts or
 - The SVM and the rules can name the five hand poses on recorded clips.
 - The swipe finder works on recorded clips, but it finds only 23 of 45 swipes.
 - Calibration and safety checks run on recorded clips.
+- A new safety check can ask the SVM and the rules together. If they disagree, the answer is "no gesture". No script uses it yet.
 - The literature review is written.
+- The filter comparison and the swipe classifier are written (tasks 1.7 and 1.8).
+- The questions about the old clips are answered (task 4.2).
 
 ## In progress
 
-- **Recordings (Berzan).** We have 237 clips from seven people. There are no "no gesture" clips, and the four blocks are not recorded.
+- **Thumb rule (Orhun).** The rules no longer miss open palms with the thumb held in. The "rules" row of `evaluation/evaluate_static.py` still shows 24 wrong frames, all from the new "no gesture" clips of u99, so task 2.4 is not done yet.
+- **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
 
 ## Blocked
@@ -25,7 +29,6 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Experiments E3 to E8 | New recordings | Berzan | Dec 30, 2026, 18:00 |
 | Experiments E1, E5, E6, E7 and E8 | The evaluation for several people | Orhun | Dec 28, 2026 |
 | Experiment E9 | The live demo | Orhun | Dec 30, 2026, 20:00 |
-| Final demo | The swipe classifier | Abidin | Dec 29, 2026 |
 
 ## Answers we still need
 
@@ -33,8 +36,8 @@ One page in simple words. Everyone updates their own lines when a task starts or
 |---|---|---|---|
 | Which background did u03 to u06 have? The report says plain, the files say cluttered. | Murathan | Dec 27, 2026, 12:00 | Cluttered, as Murathan remembers. The labels in the files are right; the report text must be corrected (Sections 3.3, 5.2 and 8.1 of the progress report, and `docs/report/03_dataset.md`). |
 | Did u04 use the left hand? The recorded hand looks mirrored. | Murathan | Dec 27, 2026, 12:00 | No, the right hand, as Murathan remembers. The clips store no hand, so no label changes. The report text must be corrected: Section 5.2 of the progress report blames the tilt of the hand, but mirroring gives 25 of 25. Why the points look mirrored is unknown. |
-| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
-| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
+| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | Decided on Dec 26: slides and device control. See "Demo commands" below. |
+| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | Not asked. |
 | Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | `[TBD: Berzan]` |
 
 ## Demo commands
@@ -53,10 +56,10 @@ One page in simple words. Everyone updates their own lines when a task starts or
 
 | Who | First task | Due |
 |---|---|---|
-| Abidin | 1.5 Decide what the demo controls | Dec 27, 2026 |
-| Orhun | 2.4 Fix the thumb rule, and 2.5 make the two classifiers agree | Dec 27, 2026 |
+| Abidin | 1.5 Ask the lecturer the open questions | Dec 27, 2026 |
+| Orhun | 2.4 Decide about the "no gesture" clips in the check of the thumb rule, then 2.6 evaluation for several people | Dec 28, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
-| Murathan | 4.2 Ask about the old clips, then 4.3 complete the references | Dec 27, 2026, 12:00 |
+| Murathan | 4.3 Complete the references | Dec 27, 2026 |
 
 ## Cut so far
 
