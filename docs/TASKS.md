@@ -3,12 +3,12 @@
 Every task with its owner, due date, status and "done when" line. Copied on Dec 26, 2026 from the [plan and schedule](<Hand Gesture Recognition plan and schedule.docx>), so that people and Claude can read and update it in Git.
 
 - **Status counts here.** Do not update the status column in the Word file any more.
-- **Dates, owners and scope are still decided in the Word plan.** If they change, Orhun changes both files.
+- **Dates, owners and scope are still decided in the Word plan.** If you change something there, change both files and write it in the group chat.
 - Use only these words: `Not started`, `In progress`, `Done`, `Blocked`, `Cut`.
 - Change only the rows of your own tasks.
 - A due date without a time means 22:00. "Change 1" to "change 10" are explained in [COURSE_ALIGNMENT_PLAN.md](COURSE_ALIGNMENT_PLAN.md).
 
-Jump to your part: [Abidin](#abidin-zengin-swipe-classifier-and-final-report) (1.x), [Orhun](#orhun-sezgin-lead-static-gestures-safety-checks-and-live-demo) (2.x), [Berzan](#berzan-tan-recordings-swipe-finder-and-slide-deck) (3.x), [Murathan](#murathan-türksoy-official-runs-report-and-references) (4.x).
+Jump to your part: [Abidin](#abidin-zengin-swipe-classifier-and-final-report) (1.x), [Orhun](#orhun-sezgin-static-gestures-safety-checks-and-live-demo) (2.x), [Berzan](#berzan-tan-recordings-swipe-finder-and-slide-deck) (3.x), [Murathan](#murathan-türksoy-official-runs-report-and-references) (4.x).
 
 ## Milestones
 
@@ -60,7 +60,7 @@ Table 2 of the progress report planned the end of the recordings for Dec 13 and 
 - The owner updates the status when a task starts and when it is done.
 - After the code freeze on Dec 30 nobody changes code, unless a run fails. Then the owner of that file fixes it.
 
-`[ASSUMPTION]` Orhun is the lead. The progress report names no lead. Orhun set this on Dec 26, 2026; before that, the default was Abidin.
+Nobody leads the group. Everyone decides about their own part and does not have to ask anyone first.
 
 ## Abidin Zengin: swipe classifier and final report
 
@@ -120,9 +120,9 @@ Orhun needs it for the final demo (task 2.9). Hand over the merged file and this
 - **Steps:** Write the two scalings and the shift as one 3×3 matrix. Add a step that flips a mirrored hand.
 - **Limits:** The mirror step changes the inputs of the SVM on the 63 raw numbers. Keep it switchable, so that E1 can compare both.
 
-## Orhun Sezgin: lead, static gestures, safety checks and live demo
+## Orhun Sezgin: static gestures, safety checks and live demo
 
-As the lead, Orhun keeps the dates and freezes the code. Every official run waits for the code freeze. This area also turns points into gesture names, stops false commands and connects everything to the camera. The small-sample run needs the evaluation script, and E9 and the presentation need the live demo.
+This area turns points into gesture names, stops false commands and connects everything to the camera. It also freezes the code, and every official run waits for that. The small-sample run needs the evaluation script, and E9 and the presentation need the live demo.
 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
@@ -267,7 +267,7 @@ Three ERROR lines are known today: u07 swipe left 5 and 6, and u99 swipe right 5
 
 ## Murathan Türksoy: official runs, report and references
 
-This area makes the numbers official and leads the text of the report. After the code freeze Murathan runs everything and changes no code. Sections 5 to 7 and the slides wait for these numbers.
+This area makes the numbers official and writes report Sections 1, 2, 6 and 7 and the abstract. After the code freeze Murathan runs everything and changes no code. Sections 5 to 7 and the slides wait for these numbers.
 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|

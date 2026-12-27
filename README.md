@@ -143,5 +143,5 @@ hand-gesture-device-control/
 
 ## Team
 
-Orhun Sezgin (lead), Abidin Zengin, Berzan Tan and Murathan Türksoy. Who does what is in
+Orhun Sezgin, Abidin Zengin, Berzan Tan and Murathan Türksoy. Who does what is in
 [`docs/ROLES.md`](docs/ROLES.md).

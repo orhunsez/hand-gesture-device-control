@@ -1,6 +1,6 @@
 # Status on Dec 26, 2026
 
-One page in simple words. Each owner sends changes to Orhun when a task starts or ends. All tasks and their status are in [TASKS.md](TASKS.md).
+One page in simple words. Everyone updates their own lines when a task starts or ends. All tasks and their status are in [TASKS.md](TASKS.md).
 
 **Next deadlines:** report on Jan 4, 2027 and presentation on Jan 8, 2027 (10 minutes).
 

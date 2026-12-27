@@ -35,9 +35,10 @@ If files disagree: the Word plan in `docs/` decides owners, dates and scope, and
 - Before you push to `main` or merge into it, get the newest `main` and run all tests. Delete a branch after it is merged.
 - Everyone pushes and merges their own code. Nobody has to wait for a review or an approval. A pull request is optional.
 - Merge with a merge commit, never with squash or rebase. Never force-push `main`.
-- Change only files that your user owns (see the table in the roles above). If a task needs someone else's file, tell the user to inform the owner first, and keep the change small.
+- Nobody leads the group. Your user decides about their own part. Never tell them to ask Orhun or anyone else for permission.
+- Change mainly files that your user owns (see the table in the roles above). If a task needs someone else's file, make the change, keep it small, and tell the user to let the owner know. They do not have to wait for an answer. The "Rules that protect the results" below still count.
 - `recognition/train_static.py` is changed by tasks 3.5 and 4.5. Do 3.5 first.
-- When a task starts or ends, change its status in `docs/TASKS.md`, only in that row. Push the start status to `main` right away, so the others can see that the task is taken. Orhun updates `docs/STATUS.md`; give your user the sentence to send.
+- When a task starts or ends, change its status in `docs/TASKS.md`, only in that row. Push the start status to `main` right away, so the others can see that the task is taken. Update your user's own lines in `docs/STATUS.md` in the same way.
 - A task is done only when its "Done when" line is true. Check it and show the output.
 - Do not edit the Word files unless the user asks. Git cannot merge them.
 
