@@ -41,7 +41,7 @@ Cut from the top. Never cut the recordings, changes 1 to 4, the Discussion or th
 
 1. The guided live calibration. It has no task here, so it is already cut.
 1. Change 10, template matching (task 4.5).
-1. Change 9, one matrix and mirror step (task 1.9).
+1. Change 9, one matrix and mirror step (task 1.9). Cut on Dec 27, 2026.
 1. Change 7, Otsu (task 3.6).
 1. Change 6, filter comparison (task 1.7).
 1. Change 5, brightening (task 2.8).
@@ -72,11 +72,11 @@ This area builds the swipe classifier and puts the report together. The live dem
 | 1.2 | Recording tool, label lists and data format | – | Done | main.py records labelled clips (finished Nov 21, 2026). |
 | 1.3 | Normalisation, smoothing, data validation and data loader | – | Done | Their test files pass (finished Nov 21, 2026). |
 | 1.4 | First static classifier on one hand | – | Done | The pilot result is saved in `docs/results/` (finished Nov 21, 2026). |
-| 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | In progress | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
+| 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | Done | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
 | 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Done | After a fresh install on Python 3.13, all ten test files end with "All checks passed." (finished Dec 26, 2026, by Orhun). |
 | 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Done | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
 | 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Done | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
-| 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Not started | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
+| 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Cut | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
 | 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | Not started | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
 | 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
 | 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |

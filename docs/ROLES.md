@@ -41,11 +41,10 @@ Everyone pushes and merges their own code. No approval is needed.
 | The three Word files, `docs/STATUS.md`, `docs/ROLES.md`, `docs/TASKS.md`, `CLAUDE.md`, `README.md` | Everyone |
 | A test file in `tests/` | The owner of the file it tests |
 
-Three tasks change a file of someone else. Let the owner know; you do not have to wait for an answer:
+Two tasks change a file of someone else. Let the owner know; you do not have to wait for an answer:
 
 - Berzan changes `data_tools/dataset_loader.py` (Abidin) and `recognition/train_static.py` (Orhun) in task 3.5.
 - Murathan changes `recognition/train_static.py` (Orhun) in task 4.5.
-- Abidin changes `processing/hand_features.py` (Orhun) in task 1.9.
 
 ## When we disagree
 

@@ -33,8 +33,8 @@ One page in simple words. Everyone updates their own lines when a task starts or
 |---|---|---|---|
 | Which background did u03 to u06 have? The report says plain, the files say cluttered. | Murathan | Dec 27, 2026, 12:00 | Cluttered, as Murathan remembers. The labels in the files are right; the report text must be corrected (Sections 3.3, 5.2 and 8.1 of the progress report, and `docs/report/03_dataset.md`). |
 | Did u04 use the left hand? The recorded hand looks mirrored. | Murathan | Dec 27, 2026, 12:00 | No, the right hand, as Murathan remembers. The clips store no hand, so no label changes. The report text must be corrected: Section 5.2 of the progress report blames the tilt of the hand, but mirroring gives 25 of 25. Why the points look mirrored is unknown. |
-| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
-| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
+| What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | Slides and the volume. See "Demo commands" below. |
+| What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | Answered on Dec 27, says Abidin: nothing we have to follow. |
 | Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | `[TBD: Berzan]` |
 
 ## Demo commands
@@ -53,7 +53,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 
 | Who | First task | Due |
 |---|---|---|
-| Abidin | 1.5 Decide what the demo controls | Dec 27, 2026 |
+| Abidin | 1.11 Draft report Section 4, Methodology | Jan 1, 2027 |
 | Orhun | 2.4 Fix the thumb rule, and 2.5 make the two classifiers agree | Dec 27, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
 | Murathan | 4.2 Ask about the old clips, then 4.3 complete the references | Dec 27, 2026, 12:00 |
@@ -61,3 +61,4 @@ One page in simple words. Everyone updates their own lines when a task starts or
 ## Cut so far
 
 - The guided live calibration.
+- One matrix and a mirror step (change 9, task 1.9). Abidin decided on Dec 27, 2026 that we do not need it.
