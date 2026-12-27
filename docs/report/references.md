@@ -16,7 +16,7 @@ Where each source is cited, checked on Dec 27, 2026:
 | 6 | Section 2, finding the hand | Cited |
 | 7 | Section 2, static and dynamic gestures | – |
 | 8 | Section 1; Section 2, finding the hand; once more | Cited |
-| 9 | – | Only in the source list, not in the text. To be cited in Section 4.2 of the final report. |
+| 9 | – | Only in the source list. Now cited in Section 2.1 of the final report (`docs/report/02_related_work.md`), and to be cited in Section 4.2. |
 
 Every source cited in the progress report is listed here.
 
@@ -55,6 +55,6 @@ How we cite the lectures, decided on Dec 27, 2026: one entry in the bibliography
 
 - [x] Open the papers of Materzynska et al. and Molchanov et al. by hand (Murathan, Dec 27, 2026).
 - [x] Check that every entry is cited in the text, and that every cited source is listed here. Entries 1 to 8 are cited; every cited source is listed (Dec 27, 2026).
-- [x] Entries 9 and 10 were cited nowhere. Entry 9 stays and is cited in Section 4.2 of the final report (Abidin); entry 10 is removed (Dec 27, 2026).
+- [x] Entries 9 and 10 were cited nowhere. Entry 9 stays: it is cited in Section 2.1 of the final report, and is to be cited in Section 4.2 (Abidin). Entry 10 is removed (Dec 27, 2026).
 - [x] Decide how to cite the lecture slides. See "Our own documents" (Dec 27, 2026).
 - [ ] Copy the final entries into the bibliography of the report.
