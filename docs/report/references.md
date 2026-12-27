@@ -16,8 +16,7 @@ Where each source is cited, checked on Dec 27, 2026:
 | 6 | Section 2, finding the hand | Cited |
 | 7 | Section 2, static and dynamic gestures | – |
 | 8 | Section 1; Section 2, finding the hand; once more | Cited |
-| 9 | – | Only in the source list, not in the text |
-| 10 | – | Only in the source list, not in the text |
+| 9 | – | Only in the source list, not in the text. To be cited in Section 4.2 of the final report. |
 
 Every source cited in the progress report is listed here.
 
@@ -38,8 +37,9 @@ Every source cited in the progress report is listed here.
 
 | # | Source | Link | Checked |
 |---|---|---|---|
-| 9 | **MediaPipe documentation.** Google. Hand Landmarker guide. | <https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker> | Opened. |
-| 10 | **MediaPipe licence.** Google. MediaPipe source code licence, Apache License 2.0. | <https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE> | Opened. It covers the MediaPipe code. |
+| 9 | **MediaPipe documentation.** Google. Hand Landmarker guide. | <https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker> | Opened. Cite it in Section 4.2 of the final report, where the model file is named. |
+
+Removed on Dec 27, 2026: the MediaPipe licence (was entry 10, <https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE>). It was cited nowhere, and the report does not discuss licences.
 
 ## Our own documents
 
@@ -49,10 +49,12 @@ Every source cited in the progress report is listed here.
 | Course plan | Course plan: where our project is going and how it fits CENG 391, Dec 26, 2026. | `docs/COURSE_ALIGNMENT_PLAN.md` |
 | Lecture notes | CENG391 lectures 1 to 12. "L5, slide 17" means lecture 5, slide 17. | Course material. The text of the slides is in `lectures_md/`. |
 
+How we cite the lectures, decided on Dec 27, 2026: one entry in the bibliography, "CENG391 lecture slides, 2026". In the text, the short form "(L5, slide 17)".
+
 ## Gaps
 
 - [ ] Open the papers of Materzynska et al. and Molchanov et al. by hand.
 - [x] Check that every entry is cited in the text, and that every cited source is listed here. Entries 1 to 8 are cited; every cited source is listed (Dec 27, 2026).
-- [ ] Entries 9 and 10 are cited nowhere. Cite them in the final report or remove them.
-- [ ] Decide how to cite the lecture slides.
+- [x] Entries 9 and 10 were cited nowhere. Entry 9 stays and is cited in Section 4.2 of the final report (Abidin); entry 10 is removed (Dec 27, 2026).
+- [x] Decide how to cite the lecture slides. See "Our own documents" (Dec 27, 2026).
 - [ ] Copy the final entries into the bibliography of the report.
