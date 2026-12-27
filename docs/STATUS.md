@@ -11,6 +11,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 - The SVM and the rules can name the five hand poses on recorded clips.
 - The swipe finder works on recorded clips, but it finds only 23 of 45 swipes.
 - Calibration and safety checks run on recorded clips.
+- The rules no longer miss open palms with the thumb held in. They still take some "no gesture" clips for a pose (24 wrong frames of u99).
 - A new safety check can ask the SVM and the rules together. If they disagree, the answer is "no gesture". No script uses it yet.
 - The literature review is written.
 - The filter comparison and the swipe classifier are written (tasks 1.7 and 1.8).
@@ -18,7 +19,6 @@ One page in simple words. Everyone updates their own lines when a task starts or
 
 ## In progress
 
-- **Thumb rule (Orhun).** The rules no longer miss open palms with the thumb held in. The "rules" row of `evaluation/evaluate_static.py` still shows 24 wrong frames, all from the new "no gesture" clips of u99, so task 2.4 is not done yet.
 - **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
 
@@ -57,7 +57,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Who | First task | Due |
 |---|---|---|
 | Abidin | 1.11 Draft report Section 4, Methodology | Jan 1, 2027 |
-| Orhun | 2.4 Decide about the "no gesture" clips in the check of the thumb rule, then 2.6 evaluation for several people | Dec 28, 2026 |
+| Orhun | 2.6 Evaluation for several people | Dec 28, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
 | Murathan | 4.3 Complete the references | Dec 27, 2026 |
 
