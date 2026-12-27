@@ -2,7 +2,24 @@
 
 > Draft of Dec 26, 2026 (Murathan, task 4.3), due Dec 27, 2026
 
-Every link was tried on Dec 26, 2026.
+Every link was tried on Dec 26, 2026, and again on Dec 27, 2026. On Dec 27 all links answered; the two DOI links of IEEE (entries 4 and 5) answer automated checks with a waiting page, so only a person in a browser can confirm them.
+
+Where each source is cited, checked on Dec 27, 2026:
+
+| # | Progress report | Design document |
+|---|---|---|
+| 1 | Section 2, temporal smoothing | Cited |
+| 2 | Section 2, false triggers | Cited |
+| 3 | Section 1; Section 2, datasets | Named as "HaGRID" only |
+| 4 | Section 2, datasets | Named as "Jester" only |
+| 5 | Section 2, static and dynamic gestures; false triggers | – |
+| 6 | Section 2, finding the hand | Cited |
+| 7 | Section 2, static and dynamic gestures | – |
+| 8 | Section 1; Section 2, finding the hand; once more | Cited |
+| 9 | – | Only in the source list, not in the text |
+| 10 | – | Only in the source list, not in the text |
+
+Every source cited in the progress report is listed here.
 
 ## Papers in the progress report
 
@@ -35,6 +52,7 @@ Every link was tried on Dec 26, 2026.
 ## Gaps
 
 - [ ] Open the papers of Materzynska et al. and Molchanov et al. by hand.
-- [ ] Check that every entry is cited in the text, and that every cited source is listed here.
+- [x] Check that every entry is cited in the text, and that every cited source is listed here. Entries 1 to 8 are cited; every cited source is listed (Dec 27, 2026).
+- [ ] Entries 9 and 10 are cited nowhere. Cite them in the final report or remove them.
 - [ ] Decide how to cite the lecture slides.
 - [ ] Copy the final entries into the bibliography of the report.
