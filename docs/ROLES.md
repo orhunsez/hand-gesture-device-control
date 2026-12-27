@@ -35,7 +35,7 @@ Everyone pushes and merges their own code. No approval from the lead or anyone e
 | `processing/hand_features.py`, `recognition/rule_classifier.py`, `recognition/train_static.py`, `recognition/calibration.py` | Orhun |
 | `runtime/`, `evaluation/evaluate_static.py`, `evaluation/evaluate_calibration.py`, `evaluation/evaluate_triggers.py` | Orhun |
 | `evaluation/evaluate_people.py`, `processing/frame_quality.py` (both planned) | Orhun |
-| `data/landmarks/`, `data_tools/validate_dataset.py` | Berzan |
+| `data/landmarks/`, `data_tools/validate_dataset.py` | Berzan (everyone may add new clips) |
 | `recognition/swipe_segmentation.py`, `evaluation/evaluate_segmentation.py`, `evaluation/evaluate_thresholds.py` (planned) | Berzan |
 | `docs/results/`, `docs/RUNBOOK.md`, `docs/report/references.md` | Murathan |
 | The three Word files, `docs/STATUS.md`, `docs/ROLES.md`, `docs/TASKS.md`, `CLAUDE.md`, `README.md` | Orhun |

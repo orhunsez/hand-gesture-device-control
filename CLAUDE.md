@@ -56,7 +56,7 @@ If files disagree: the Word plan in `docs/` decides owners, dates and scope, and
 ## Rules that protect the results
 
 - Never commit raw video or pictures of people. Clips hold user ids only, never names.
-- Never change recorded points. Only Berzan corrects labels or adds clips in `data/landmarks/`.
+- Never change recorded points. Everyone may add new clips in `data/landmarks/`; only Berzan corrects labels of existing clips.
 - The person being tested is never in the training data. `u99` is only for training, and `u01` is the same hand as `u99`.
 - Never make up a number. Report numbers come from a saved output in `docs/results/` and a row in the run log. The numbers in the course plan are quick checks, not results.
 - Only claim what the code really does. Keep `[TBD: ...]` where a value is missing.
