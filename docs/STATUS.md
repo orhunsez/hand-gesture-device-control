@@ -31,7 +31,7 @@ One page in simple words. Each owner sends changes to Orhun when a task starts o
 
 | Question | Who asks | By | Answer |
 |---|---|---|---|
-| Which background did u03 to u06 have? The report says plain, the files say cluttered. | Murathan | Dec 27, 2026, 12:00 | `[TBD: Murathan]` |
+| Which background did u03 to u06 have? The report says plain, the files say cluttered. | Murathan | Dec 27, 2026, 12:00 | Cluttered. The labels in the files are right; the report text must be corrected (Sections 3.3, 5.2 and 8.1 of the progress report, and `docs/report/03_dataset.md`). |
 | Did u04 use the left hand? The recorded hand looks mirrored. | Murathan | Dec 27, 2026, 12:00 | `[TBD: Murathan]` |
 | What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
 | What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | `[TBD: Abidin]` |
