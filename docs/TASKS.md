@@ -273,7 +273,7 @@ This area makes the numbers official and leads the text of the report. After the
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
 | 4.1 | Literature review | – | Done | Section 2 of the progress report is written (finished Nov 23, 2026). |
-| 4.2 | Find out the background of u03 to u06 and the hand of u04 | Dec 27, 2026, 12:00 | Not started | `docs/STATUS.md` states both answers, and names what must be corrected: the labels in the files or the text of the report. |
+| 4.2 | Find out the background of u03 to u06 and the hand of u04 | Dec 27, 2026, 12:00 | Done | `docs/STATUS.md` states both answers, and names what must be corrected: the labels in the files or the text of the report. |
 | 4.3 | References complete | Dec 27, 2026 | Not started | Every entry in `docs/report/references.md` has been opened, is cited in the text, and has a working link. |
 | 4.4 | Draft report Sections 1 and 2 and the table "Course methods in our system" | Dec 28, 2026 | Not started | Both files have no gap left on their list, and each table row names a method, a place in the code and a lecture slide. |
 | 4.5 | Template matching with the ratio test (change 10) | Dec 29, 2026 | Not started | `recognition/train_static.py` prints a row for template matching next to the SVM. |
