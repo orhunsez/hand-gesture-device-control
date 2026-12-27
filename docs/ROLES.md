@@ -4,12 +4,14 @@ Who owns what in group G19. Tasks and their status are in [TASKS.md](TASKS.md). 
 
 | Person | Owns and decides | Does not do |
 |---|---|---|
-| Abidin Zengin | The swipe classifier, the filter comparison, report Section 4, the final PDF, the review and merge of Orhun's pull requests | Does not run the official experiments |
-| Orhun Sezgin (lead) | The dates, the merges, the code freeze, the static classifiers, calibration, safety checks, the evaluation for several people, the live demo, report Section 5 | Does not merge their own pull requests |
+| Abidin Zengin | The swipe classifier, the filter comparison, report Section 4, the final PDF | Does not run the official experiments |
+| Orhun Sezgin (lead) | The dates, the code freeze, the static classifiers, calibration, safety checks, the evaluation for several people, the live demo, report Section 5 | – |
 | Berzan Tan | The recordings, the validator rules, the swipe finder, the Otsu check, report Sections 3 and 8, the AI declaration, the deck file | Does not change old clips without telling Murathan |
 | Murathan Türksoy | The official runs, the run log, the references, report Sections 1, 2, 6 and 7 and the abstract, the number check of the slides | Does not change code after the freeze on Dec 30, 2026, and never to make a run pass |
 
 `[ASSUMPTION]` The progress report names no lead. Orhun took over the lead on Dec 26, 2026; before that, the default was Abidin.
+
+Everyone pushes and merges their own code. No approval from the lead or anyone else is needed.
 
 ## One lead for each shared item
 

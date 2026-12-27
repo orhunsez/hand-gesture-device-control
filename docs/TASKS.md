@@ -5,7 +5,7 @@ Every task with its owner, due date, status and "done when" line. Copied on Dec 
 - **Status counts here.** Do not update the status column in the Word file any more.
 - **Dates, owners and scope are still decided in the Word plan.** If they change, Orhun changes both files.
 - Use only these words: `Not started`, `In progress`, `Done`, `Blocked`, `Cut`.
-- Change only the rows of your own tasks, in the same pull request as the work.
+- Change only the rows of your own tasks.
 - A due date without a time means 22:00. "Change 1" to "change 10" are explained in [COURSE_ALIGNMENT_PLAN.md](COURSE_ALIGNMENT_PLAN.md).
 
 Jump to your part: [Abidin](#abidin-zengin-swipe-classifier-and-final-report) (1.x), [Orhun](#orhun-sezgin-lead-static-gestures-safety-checks-and-live-demo) (2.x), [Berzan](#berzan-tan-recordings-swipe-finder-and-slide-deck) (3.x), [Murathan](#murathan-türksoy-official-runs-report-and-references) (4.x).
@@ -55,17 +55,16 @@ Table 2 of the progress report planned the end of the recordings for Dec 13 and 
 ## How we work
 
 - Every task has one owner, a due date and a "done when" line. It is finished when that line is true.
-- Code goes in through pull requests. The lead reviews and merges them. Abidin does this for the lead's own pull requests.
 - New ideas go to the open-questions list at the end of the next meeting. We adopt them only if the group agrees and the dates still hold.
 - Anyone blocked for more than a day says so in the group chat, with what they need. Before Jan 4 do not wait a day: write after two hours.
 - The owner updates the status when a task starts and when it is done.
-- After the code freeze on Dec 30 nobody changes code, unless a run fails. Then the owner of that file fixes it, and the lead merges the fix. If the file is Orhun's, Abidin merges it.
+- After the code freeze on Dec 30 nobody changes code, unless a run fails. Then the owner of that file fixes it.
 
 `[ASSUMPTION]` Orhun is the lead. The progress report names no lead. Orhun set this on Dec 26, 2026; before that, the default was Abidin.
 
 ## Abidin Zengin: swipe classifier and final report
 
-This area builds the swipe classifier and puts the report together. The live demo waits for the classifier. Abidin also reviews and merges Orhun's pull requests.
+This area builds the swipe classifier and puts the report together. The live demo waits for the classifier.
 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
@@ -123,7 +122,7 @@ Orhun needs it for the final demo (task 2.9). Hand over the merged file and this
 
 ## Orhun Sezgin: lead, static gestures, safety checks and live demo
 
-As the lead, Orhun keeps the dates, merges the pull requests and freezes the code. Every official run waits for the code freeze. This area also turns points into gesture names, stops false commands and connects everything to the camera. The small-sample run needs the evaluation script, and E9 and the presentation need the live demo.
+As the lead, Orhun keeps the dates and freezes the code. Every official run waits for the code freeze. This area also turns points into gesture names, stops false commands and connects everything to the camera. The small-sample run needs the evaluation script, and E9 and the presentation need the live demo.
 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
@@ -139,7 +138,7 @@ As the lead, Orhun keeps the dates, merges the pull requests and freezes the cod
 | 2.10 | Draft report Section 5, Experiments and results | Jan 2, 2027, 12:00 | Not started | Every number in `docs/report/05_experiments.md` matches a row in the run log. |
 | 2.11 | Film a backup video of the demo | Jan 6, 2027, 12:00 | Not started | A video of at most 90 seconds shows all seven gestures and plays without internet. |
 | 2.12 | Slides 6 and 7 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.5 minutes. |
-| 2.13 | Merge everything and freeze the code (was task 1.10) | Dec 30, 2026 | Not started | Every pull request is merged or listed as cut in `docs/STATUS.md`, and all test files pass on main. |
+| 2.13 | Merge everything and freeze the code (was task 1.10) | Dec 30, 2026 | Not started | All finished work is on `main`, anything else is listed as cut in `docs/STATUS.md`, and all test files pass on main. |
 
 ### 2.4 Thumb rule (change 1)
 
@@ -244,7 +243,7 @@ Record one gesture in one block. Change the words to fit:
 
 ### Hand-off to Murathan and all: recordings, Dec 28 and Dec 30, 2026
 
-Two people are ready on Dec 28, and everyone on Dec 30 at 18:00. The new clips are in `data/landmarks/`, in a pull request that holds nothing else. Berzan runs this command and posts its last lines in the group chat:
+Two people are ready on Dec 28, and everyone on Dec 30 at 18:00. The new clips are in `data/landmarks/`, in a commit that holds nothing else. Berzan runs this command and posts its last lines in the group chat:
 
 ```
 .venv\Scripts\python.exe data_tools/validate_dataset.py
