@@ -70,6 +70,38 @@ check(f"swipe: fast frames flagged as moving (frames {move_idx.min()} to {move_i
       f"none in the still lead-in", len(move_idx) >= 3 and move_idx.min() >= 12)
 check("swipe: the hand is not calm while it moves", not np.any(sw["calm"] & sw["moving"]))
 
+# ---------------------------------------------------------------- two classifiers must agree
+class Always:
+    """Stand-in for an SVM that is sure of the same gesture in every frame."""
+
+    def __init__(self, label, conf=0.9):
+        self.label, self.conf = label, conf
+
+    def predict_with_confidence(self, Q):
+        return np.full(len(Q), self.label, dtype=object), np.full(len(Q), self.conf)
+
+
+half = np.stack([make_hand(**SHAPES[g]) for g in ("fist", "thumb_up") for _ in range(20)])
+lm_h, t_h = make_clip(half, n=40)
+alone = lp.FrameAnalyzer(Always("fist")).process_clip(lm_h, t_h, 640, 480)
+both = lp.FrameAnalyzer(Always("fist"), agree_with=rules)
+r = both.process_clip(lm_h, t_h, 640, 480)
+seen = rules.predict(np.stack([lp.lf.normalize(s, 640, 480) for s in r["smoothed"]]))
+same_name = seen == "fist"
+check(f"two classifiers: {np.sum(~same_name)} of 40 frames where the names differ are no_gesture with confidence 0",
+      np.sum(~same_name) >= 15 and np.all(r["label"][~same_name] == "no_gesture") and not r["conf"][~same_name].any())
+check("two classifiers: where they agree, name and confidence of the first one stay",
+      np.sum(same_name) >= 15 and np.all(r["label"][same_name] == "fist") and np.allclose(r["conf"][same_name], 0.9))
+check("without the second classifier the wrong name stays in every frame", np.all(alone["label"] == "fist"))
+both.reset()
+one = [both.process(lm_h[i], t_h[i], 640, 480) for i in range(40)]
+check("two classifiers: process_clip() == process() frame by frame",
+      same(r["label"], [f["label"] for f in one]) and same(r["conf"], [f["conf"] for f in one]))
+lm_u, t_u = make_clip(make_hand(**SHAPES["thumb_up"]), n=40)
+check("a thumb up that the first classifier calls fist presses fist alone, and nothing with the second one",
+      any(e.kind == "press" for e in events_of(lp.FrameAnalyzer(Always("fist")).process_clip(lm_u, t_u, 640, 480)))
+      and not events_of(both.process_clip(lm_u, t_u, 640, 480)))
+
 # ---------------------------------------------------------------- end to end with the gate
 lm, t = make_clip(make_hand(**SHAPES["thumb_up"]), n=40)
 ev = events_of(analyzer.process_clip(lm, t, 640, 480))
