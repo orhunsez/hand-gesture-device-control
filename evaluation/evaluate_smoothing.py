@@ -18,7 +18,9 @@ Comparison: the 1-euro filter against the average of 3 and of 5 frames, the medi
 a low-pass filter at 1 and at 4 Hz, for near and for far clips of all users. All six use past frames
 only, as the live system must. Clips with a validator ERROR are left out, and so are static clips in
 which the hand moved (WARNING "hand not still"). Averages and the median count frames, so their delay
-in milliseconds depends on the frame rate of the clip (15 to 30 fps). The jitter metric measures the
+in milliseconds depends on the frame rate of the clip (15 to 30 fps). The delay of this comparison is
+the best-fitting time shift of the palm x position (shift_delay); the time centre of the speed gave
+negative delays on noisy far clips. The tuning table below still uses the time centre. The jitter metric measures the
 distance to a centred 5-frame average, which favours averaging filters; the speed noise does not
 use that reference. docs/figures/fig_fourier.png shows the spectrum of the still hands.
 
@@ -124,6 +126,21 @@ def evaluate(f_cmin, beta, raw):
     return (1 - np.median(jr)) * 100, (1 - speed_ratio) * 100, float(np.mean(dl)), float(np.mean(am))
 
 
+def shift_delay(t, raw, out):
+    """Delay of out behind raw in ms: the time shift of raw that fits out best (with gain and offset).
+
+    Unlike the time centre of the speed, this is not pulled around by the noise of the raw signal.
+    """
+    keep = t >= t[0] + 0.3                                       # every shifted time has raw data
+    best = None
+    for d in np.arange(-100, 301) / 1000.0:
+        A = np.column_stack([np.interp(t[keep] - d, t, raw), np.ones(int(keep.sum()))])
+        error = float(np.sum((A @ np.linalg.lstsq(A, out[keep], rcond=None)[0] - out[keep]) ** 2))
+        if best is None or error < best[0]:
+            best = (error, d)
+    return best[1] * 1000.0
+
+
 def measure(filt, still, swipe):
     """(jitter drop %, speed noise drop %, delay ms, amplitude) of one filter; NaN without clips."""
     jr, raw_speed, speed, delay, amp = [], [], [], [], []
@@ -134,7 +151,7 @@ def measure(filt, still, swipe):
         speed.append(palm_speed(sm, t, meta)[0])
     for f, k, lm, t, meta in swipe:
         sm = filt(lm, t, meta)
-        delay.append((time_centre(*palm_speed(sm, t, meta)) - time_centre(*palm_speed(lm, t, meta))) * 1000.0)
+        delay.append(shift_delay(t, palm_x(lm, meta), palm_x(sm, meta)))
         amp.append(np.ptp(palm_x(sm, meta)) / np.ptp(palm_x(lm, meta)))
     nan = float("nan")
     jit = (1 - np.median(jr)) * 100 if still else nan
