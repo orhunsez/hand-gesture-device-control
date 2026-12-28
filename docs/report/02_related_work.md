@@ -6,6 +6,8 @@
 
 Already covered: Rahmat et al. (2019) use skin colour and reach up to 96.87% in good light. Zhang et al. (2020) use two learned models and return 21 points.
 
+We use the Hand Landmarker model in Google's MediaPipe, as described in its guide (Google, Hand Landmarker guide).
+
 ## 2.2 Gesture datasets
 
 Already covered: HaGRID has 554,800 images from 37,583 people. Jester is a large video set. Neither fits our gestures and conditions.
