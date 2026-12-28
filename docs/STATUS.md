@@ -16,6 +16,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 - The literature review is written.
 - The filter comparison and the swipe classifier are written (tasks 1.7 and 1.8).
 - The questions about the old clips are answered (task 4.2).
+- The references are complete: every entry was opened, is cited and has a working link (task 4.3).
 
 ## In progress
 
@@ -59,7 +60,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Abidin | 1.11 Draft report Section 4, Methodology | Jan 1, 2027 |
 | Orhun | 2.6 Evaluation for several people | Dec 28, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
-| Murathan | 4.3 Complete the references | Dec 27, 2026 |
+| Murathan | 4.4 Draft report Sections 1 and 2 and the table "Course methods in our system" (in progress) | Dec 28, 2026 |
 
 ## Cut so far
 
