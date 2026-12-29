@@ -22,6 +22,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 ## In progress
 
 - **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded.
+- **Lecture names in the code (Berzan, task 3.5).** Erosion with `cv2.erode` and precision next to recall. Murathan's task 4.5 waits for it.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
 
 ## Blocked
