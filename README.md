@@ -115,6 +115,7 @@ hand-gesture-device-control/
 | `docs/STATUS.md` | One page: done, in progress, blocked, open questions |
 | `docs/ROLES.md` | Who owns which part and which file |
 | `docs/RUNBOOK.md` | Setup, recording, tests and official runs, step by step |
+| `docs/RECORDING_CALENDAR.md` | Who is recorded when, with which blocks and how many clips, and the commands |
 | `docs/COURSE_ALIGNMENT_PLAN.md` | How the project fits the lectures; explains changes 1 to 10 |
 | `docs/Hand Gesture Recognition plan and schedule.docx` | The plan. It decides owners, dates and scope |
 | `docs/Hand Gesture Recognition problem description and design.docx` | Full design reference |

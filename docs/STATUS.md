@@ -22,7 +22,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 
 ## In progress
 
-- **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded.
+- **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded. Six new people (u11 to u16) are recorded on Dec 30; the start time is not fixed yet, so the first two people may come after 12:00.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
 
 ## Blocked
@@ -41,7 +41,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Did u04 use the left hand? The recorded hand looks mirrored. | Murathan | Dec 27, 2026, 12:00 | No, the right hand, as Murathan remembers. The clips store no hand, so no label changes. The report text must be corrected: Section 5.2 of the progress report blames the tilt of the hand, but mirroring gives 25 of 25. Why the points look mirrored is unknown. |
 | What does the demo control? Suggestion: slides, with swipes for next and previous. | Abidin | Dec 27, 2026 | Decided on Dec 26: slides and device control. See "Demo commands" below. |
 | What are the page limit and the hand-in time? Do questions count in the 10 minutes? | Abidin | Dec 27, 2026 | Answered on Dec 27, says Abidin: nothing we have to follow. |
-| Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | `[TBD: Berzan]` |
+| Who is recorded, and with how many clips per gesture? | Berzan | Dec 27, 2026, 12:00 | Six new people, u11 to u16, on Dec 30. 90 clips each: block A with 4 per pose and swipe and 8 "no gesture", blocks B to D with 2, 2 and 4. u03 to u08 are not recorded again. See `docs/RECORDING_CALENDAR.md`. |
 
 ## Demo commands
 

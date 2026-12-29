@@ -214,11 +214,11 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 |---|---|---|---|---|
 | 3.1 | Recording protocol with four blocks | – | Done | It is written in Section 3.3 of the progress report (finished Nov 27, 2026). |
 | 3.2 | Swipe segmentation on recorded clips | – | Done | `tests/test_segmentation.py` passes (finished Nov 25, 2026). |
-| 3.3 | Recording calendar | Dec 27, 2026, 12:00 | Not started | Every participant has a user id, a time slot, a block order and a number of clips per gesture. |
+| 3.3 | Recording calendar | Dec 27, 2026, 12:00 | In progress | Every participant has a user id, a time slot, a block order and a number of clips per gesture. |
 | 3.4 | First recordings: two people, all four blocks | Dec 28, 2026 | Not started | For both people `data_tools/validate_dataset.py` lists clips of all eight labels and no new ERROR line, and the condition table shows all four blocks. |
 | 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | Done | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/train_static.py` prints precision next to recall. |
 | 3.6 | Let Otsu pick the swipe threshold (change 7) | Dec 29, 2026 | Not started | `evaluation/evaluate_thresholds.py` prints Otsu's threshold and the swipes found with it and with 1.0. |
-| 3.7 | All recordings | Dec 30, 2026, 18:00 | In progress | Every participant has all four blocks with all eight labels, u03 to u06 have new arm swipes, and the validator shows no new ERROR line. |
+| 3.7 | All recordings | Dec 30, 2026, 18:00 | In progress | Every participant has all four blocks with all eight labels, and the validator shows no new ERROR line. (u03 to u06 get no new arm swipes; Berzan decided on Dec 29, 2026.) |
 | 3.8 | Draft report Section 3, Dataset | Dec 31, 2026 | Not started | The clip table in `docs/report/03_dataset.md` matches the output of the validator. |
 | 3.9 | Draft report Section 8 and the AI declaration | Jan 2, 2027, 12:00 | Not started | Each of the four members has confirmed their own entry. |
 | 3.10 | Deck skeleton | Jan 5, 2027, 12:00 | Not started | The deck file has nine titled slides, each with its owner's name. |
@@ -227,9 +227,10 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 
 ### 3.3, 3.4 and 3.7 Recordings
 
-- **Who:** u03 to u08 again, with their old ids, and new people with new ids. u04 is recorded with the right hand.
+- **Calendar:** [RECORDING_CALENDAR.md](RECORDING_CALENDAR.md), with the commands for every block.
+- **Who:** Six new people, u11 to u16, on Dec 30, 2026. u03 to u08 are not recorded again, and the old wrist swipes of u03 to u06 stay as they are (decided by Berzan on Dec 29, 2026).
 - **What:** Four blocks per person. A: plain, bright, near. B: cluttered. C: dim. D: far. Only one thing changes each time.
-- **How many:** Full: 36 clips per block and 144 per person. That is at least 9.5 minutes of pure recording with the countdown. `[ASSUMPTION]` Short version: 2 clips per pose, 2 per swipe and 4 "no gesture" clips per block, so 72 per person.
+- **How many:** Block A in full: 4 clips per pose, 4 per swipe and 8 "no gesture" clips, so 36. Blocks B to D short: 2, 2 and 4, so 18 each. That makes 90 per person, about 25 to 30 minutes. Block A gets more because E1 and E5 test on block A only.
 - **Swipes:** Wait half a second. Move the whole forearm sideways by at least one hand size, come back once, then stay still. No wrist flick.
 - **"No gesture":** Normal life: scratch your head, reach for the keyboard, wave, rest your hand.
 - **Output:** `data/landmarks/<user>/<gesture>.json`
