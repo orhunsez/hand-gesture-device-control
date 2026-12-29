@@ -24,6 +24,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 
 - **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
+- **Template matching with the ratio test (Murathan, task 4.5).** Started on Dec 29, 2026, in `recognition/train_static.py`.
 
 ## Blocked
 
