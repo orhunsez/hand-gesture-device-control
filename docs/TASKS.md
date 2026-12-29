@@ -216,7 +216,7 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 | 3.2 | Swipe segmentation on recorded clips | – | Done | `tests/test_segmentation.py` passes (finished Nov 25, 2026). |
 | 3.3 | Recording calendar | Dec 27, 2026, 12:00 | Not started | Every participant has a user id, a time slot, a block order and a number of clips per gesture. |
 | 3.4 | First recordings: two people, all four blocks | Dec 28, 2026 | Not started | For both people `data_tools/validate_dataset.py` lists clips of all eight labels and no new ERROR line, and the condition table shows all four blocks. |
-| 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | In progress | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/train_static.py` prints precision next to recall. |
+| 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | Done | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/train_static.py` prints precision next to recall. |
 | 3.6 | Let Otsu pick the swipe threshold (change 7) | Dec 29, 2026 | Not started | `evaluation/evaluate_thresholds.py` prints Otsu's threshold and the swipes found with it and with 1.0. |
 | 3.7 | All recordings | Dec 30, 2026, 18:00 | In progress | Every participant has all four blocks with all eight labels, u03 to u06 have new arm swipes, and the validator shows no new ERROR line. |
 | 3.8 | Draft report Section 3, Dataset | Dec 31, 2026 | Not started | The clip table in `docs/report/03_dataset.md` matches the output of the validator. |

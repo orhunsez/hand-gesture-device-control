@@ -16,13 +16,13 @@ One page in simple words. Everyone updates their own lines when a task starts or
 - The literature review is written.
 - The filter comparison and the swipe classifier are written (tasks 1.7 and 1.8).
 - The questions about the old clips are answered (task 4.2).
+- The code uses the lecture names: the calm training frames are chosen with `cv2.erode`, and the static trainer prints precision next to recall (task 3.5). The same 8096 of 10062 frames are kept as before.
 - The references are complete: every entry was opened, is cited and has a working link (task 4.3).
 - Report Sections 1 and 2 are drafted, and the table "Course methods in our system" is in `docs/report/04_course_methods.md` for Abidin to place in Section 4 (task 4.4).
 
 ## In progress
 
 - **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded.
-- **Lecture names in the code (Berzan, task 3.5).** Erosion with `cv2.erode` and precision next to recall. Murathan's task 4.5 waits for it.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
 
 ## Blocked
@@ -62,7 +62,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Abidin | 1.11 Draft report Section 4, Methodology | Jan 1, 2027 |
 | Orhun | 2.6 Evaluation for several people | Dec 28, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
-| Murathan | 4.5 Template matching with the ratio test; waits for task 3.5 (Berzan), which is not started | Dec 29, 2026 |
+| Murathan | 4.5 Template matching with the ratio test; task 3.5 (Berzan) is done, so it can start | Dec 29, 2026 |
 
 ## Cut so far
 
