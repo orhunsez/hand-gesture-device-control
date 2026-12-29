@@ -15,6 +15,7 @@ the negative examples of the static classifier):
      (landmark_features.py). The same two steps are used by the live system.
   3. Only STABLE frames are kept: the hand is present and, in a window of 5 frames around the
      frame, the palm centre barely moves (speed) and the hand shape barely changes (pose change).
+     This is a threshold followed by an erosion along time (cv2.erode, 5 frames wide).
      Frames while the hand moves into or out of a pose are dropped.
   4. Every kept frame becomes one row of X (63 numbers: 21 points x, y, z), with its label and
      the user, clip, frame and recording condition it came from.
@@ -36,6 +37,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 import dataset_config as cfg
@@ -117,9 +119,11 @@ def stable_frames(smoothed, times, width=None, height=None, v_max=V_MAX, pose_ma
     if T < 2 or present.sum() < 2:
         return np.zeros(T, dtype=bool)
     speed, pose = motion(lm, times, width, height)
+    # Threshold, then erosion along time (L11, slide 9): a frame stays only if all `window` frames
+    # around it are calm. Frames outside the clip count as calm (the default border of cv2.erode).
     calm = ~((speed > v_max) | (pose > pose_max) | np.isnan(speed) | np.isnan(pose)) & present
-    moving = (~calm).astype(int)
-    return np.convolve(moving, np.ones(window, dtype=int), mode="same") == 0
+    eroded = cv2.erode(calm.astype(np.uint8)[None, :], np.ones((1, window), dtype=np.uint8))
+    return eroded[0].astype(bool)
 
 
 def load_static(root=DATA_DIR, users=None, smooth=True, keep_z=True, drop_wrist=False,

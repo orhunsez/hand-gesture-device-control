@@ -161,11 +161,14 @@ def print_confusion(truth, pred):
     labels = sorted(set(truth.tolist()) | set(pred.tolist()))
     cm = confusion_matrix(truth, pred, labels=labels)
     header = "true / predicted"
-    print(f"{header:<18}" + "".join(f"{l:>12}" for l in labels) + "   recall")
+    # Recall: share of the true frames of a class that were found (row).
+    # Precision: share of the frames predicted as a class that were right (column) (L8, slide 25).
+    print(f"{header:<18}" + "".join(f"{l:>12}" for l in labels) + "   recall  precision")
     for i, l in enumerate(labels):
-        total = cm[i].sum()
+        total, predicted = cm[i].sum(), cm[:, i].sum()
         rec = cm[i, i] / total if total else float("nan")
-        print(f"{l:<18}" + "".join(f"{n:>12}" for n in cm[i]) + f"   {rec * 100:5.1f}%")
+        prec = cm[i, i] / predicted if predicted else float("nan")
+        print(f"{l:<18}" + "".join(f"{n:>12}" for n in cm[i]) + f"   {rec * 100:5.1f}%  {prec * 100:8.1f}%")
 
 
 def main():
