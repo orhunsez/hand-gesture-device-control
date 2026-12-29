@@ -27,13 +27,12 @@ Listing image processing methods and their properties is a learning outcome of t
 | Ratio test | L8, slide 14 | `recognition/train_static.py:140` | Distance to the best template divided by distance to the second best; near 1 means two gestures fit about equally well | The test only shows that an answer is unsure. We use no ratio threshold to reject a frame. |
 | False positives | L8, slide 11 | `runtime/live_pipeline.py:101-103` | The SVM and the rules must agree, otherwise the frame is "no gesture" | No script uses this check yet (`docs/STATUS.md`, Dec 27, 2026). |
 | Intersection over union | L8, slide 24 | `recognition/dynamic_classifier.py:111-114`, `:166` | A swipe counts as found only if its label is right and its time overlaps the true one by more than 0.5 | The true start and end are found automatically from the same points, not marked by hand. |
-| Precision and recall | L8, slide 25 | `recognition/dynamic_classifier.py:176-177` (swipes) | Counts found, missed and false swipes for each person | For the poses, `recognition/train_static.py` prints recall only, until task 3.5 adds precision. |
+| Precision and recall | L8, slide 25 | `recognition/dynamic_classifier.py:176-177` (swipes); `recognition/train_static.py:216-221` (poses) | Counts found, missed and false swipes for each person, and gives recall and precision for every pose | – |
 
 ## Planned rows
 
 These methods are planned but not yet in the code. Add a row when the code exists, and remove the method from this list.
 
 - Otsu's threshold on the logarithm of the speed (L10, slides 13 to 16 as the course plan says; the slide numbers in `lectures_md/lect10.md` are unclear, so check them; L3, slides 12 to 14): task 3.6, Berzan.
-- `cv2.erode` in place of the window sum in the loader (L11, slide 9), and precision for the poses (L8, slide 25): task 3.5, Berzan.
 - Histogram and gamma correction of dark pictures (L4, slide 2; L3, slides 15 to 23): task 2.8, Orhun.
 - Box, label and score in the live window (L8, slide 22), and a straightened hand picture (L12, slides 40 to 49): tasks 2.7 and 2.9, Orhun.
