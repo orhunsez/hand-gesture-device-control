@@ -120,6 +120,57 @@ class LandmarkSVM:
         return self.predict_with_confidence(Q)[0]
 
 
+class TemplateMatcher:
+    """One average hand per gesture; the closest average wins (template matching, L7, slide 38).
+
+    The numbers are standardised on the training rows, as for the SVM. The ratio test (L8, slide 14):
+    ratio = distance to the best template / distance to the second best. A ratio near 1 means that
+    two gestures fit about equally well, so the answer is unsure."""
+
+    def fit(self, X, y):
+        self.scaler = StandardScaler().fit(X)
+        Z, y = self.scaler.transform(X), np.asarray(y)
+        self.classes_ = np.unique(y)
+        self.templates = np.array([Z[y == c].mean(axis=0) for c in self.classes_])
+        return self
+
+    def predict_with_ratio(self, X):
+        d = np.linalg.norm(self.scaler.transform(X)[:, None, :] - self.templates[None], axis=2)
+        two = np.sort(d, axis=1)[:, :2]
+        return self.classes_[d.argmin(axis=1)], two[:, 0] / two[:, 1]
+
+    def predict(self, X):
+        return self.predict_with_ratio(X)[0]
+
+
+TRAIN_ONLY = ("u99", "u01")   # pilot and the same hand: never tested, only trained on
+
+
+def compare_svm_and_templates(ds_all, pilot, seed=0):
+    """Change 10: the SVM and template matching on the same frames and the same splits.
+
+    Two tests: clip-level cross-validation inside u99 (the same folds as test 1 in main), and each
+    person in turn left out of the training (u99 and u01 are only trained on). Returns a list of
+    (test, SVM right, template matching right, frames, ratios of the right and of the wrong frames)."""
+    folds = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed).split(pilot.X, pilot.y, clip_groups(pilot))
+    tests = {"inside u99, clips": [(pilot.select(tr), pilot.select(te)) for tr, te in folds],
+             "one person left out": [(ds_all.select(ds_all.user != u), ds_all.select(ds_all.user == u))
+                                     for u in sorted(set(ds_all.user.tolist())) if u not in TRAIN_ONLY]}
+    rows = []
+    for test, splits in tests.items():
+        svm_right = tm_right = frames = 0
+        good, bad = [], []
+        for train, held in splits:
+            svm_right += int(np.sum(make_model().fit(train.X, train.y).predict(held.X) == held.y))
+            pred, ratio = TemplateMatcher().fit(train.X, train.y).predict_with_ratio(held.X)
+            ok = pred == held.y
+            tm_right, frames = tm_right + int(ok.sum()), frames + len(held)
+            good.extend(ratio[ok])
+            bad.extend(ratio[~ok])
+        rows.append((test, svm_right, tm_right, frames, np.array(good), np.array(bad)))
+    return rows
+
+
 def clip_groups(ds):
     """One group id per clip (file and clip number), so a clip is never split."""
     return np.array([f"{f}#{c}" for f, c in zip(ds.file, ds.clip)])
@@ -212,6 +263,16 @@ def main():
               "   across people (u01 and u99 are the same person's hand). It says nothing about wrong detections.")
     else:
         print("\n3) No second user yet, so the cross-user test cannot be run.")
+
+    print("\n4) SVM and template matching on the same frames and splits (change 10). Ratio = distance to the\n"
+          "   best template / to the second best (L8, slide 14); near 1 means two gestures fit about equally well.")
+    print(f"   {'test':<22} {'frames':>7} {'SVM right':>16} {'template matching':>18}   median ratio, right / wrong frames")
+    for test, svm_right, tm_right, frames, good, bad in compare_svm_and_templates(ds_all, pilot):
+        med = lambda r: f"{np.median(r):.2f} ({len(r)})" if len(r) else "- (0)"
+        share = lambda n: f"{n} ({n / frames * 100:.1f}%)"
+        print(f"   {test:<22} {frames:>7} {share(svm_right):>16} {share(tm_right):>18}"
+              f"   {med(good)} / {med(bad)}")
+    print(f"   'one person left out' tests each person not in {list(TRAIN_ONLY)} in turn; those two are only trained on.")
 
 
 if __name__ == "__main__":

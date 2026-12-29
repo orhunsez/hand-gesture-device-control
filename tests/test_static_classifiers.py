@@ -94,4 +94,11 @@ check("svm: label is the class with the largest probability",
 ts.LandmarkSVM().fit(train_Q, train_y)
 check("svm: also trains without clip groups", True)
 
+# ---------------------------------------------------------------- template matching and the ratio test
+X = np.array([[0.0, 0.0], [0.2, 0.0], [4.0, 0.0], [4.2, 0.0]])
+tm = ts.TemplateMatcher().fit(X, np.array(["fist", "fist", "point", "point"]))
+pred, ratio = tm.predict_with_ratio(np.array([[0.1, 0.0], [4.1, 0.0], [2.1, 0.0]]))
+check("templates: one average per gesture, the closest wins", list(pred[:2]) == ["fist", "point"])
+check("templates: ratio is small on a template and 1 halfway between two", ratio[0] < 0.01 and abs(ratio[2] - 1) < 1e-9)
+
 print("\nAll checks passed.")
