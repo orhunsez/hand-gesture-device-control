@@ -277,7 +277,7 @@ This area makes the numbers official and writes report Sections 1, 2, 6 and 7 an
 | 4.3 | References complete | Dec 27, 2026 | Done | Every entry in `docs/report/references.md` has been opened, is cited in the text, and has a working link. |
 | 4.4 | Draft report Sections 1 and 2 and the table "Course methods in our system" | Dec 28, 2026 | Done | Both files have no gap left on their list, and each table row names a method, a place in the code and a lecture slide. |
 | 4.5 | Template matching with the ratio test (change 10) | Dec 29, 2026 | Done | `recognition/train_static.py` prints a row for template matching next to the SVM. |
-| 4.6 | Small-sample run | Dec 30, 2026, 12:00 | Not started | Every command in `docs/RUNBOOK.md` ran on the clips of the first two people, and each check passed or has a named person who fixes it. |
+| 4.6 | Small-sample run | Dec 30, 2026, 12:00 | In progress | Every command in `docs/RUNBOOK.md` ran on the clips of the first two people, and each check passed or has a named person who fixes it. |
 | 4.7 | Full runs, part 1: E1, E2 and E5 | Dec 31, 2026 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
 | 4.8 | Full runs, part 2: E3, E4, E6, E7, E8 and E9 | Jan 1, 2027, 18:00 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
 | 4.9 | Draft the abstract and report Sections 6 and 7 | Jan 2, 2027, 20:00 | Not started | Every number in the three files also stands in Section 5. |

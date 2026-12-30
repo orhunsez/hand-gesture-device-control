@@ -82,6 +82,67 @@ Run the steps in this order. Every step writes one text file. The file name hold
 
 After each step Murathan adds a row to the run log in the [plan and schedule](<Hand Gesture Recognition plan and schedule.docx>): date, commit, command, output file and main numbers.
 
+## Small-sample run (task 4.6)
+
+A test of every command before the official runs, on the clips of the first two people. It finds broken commands and bad clips while there is still time to fix them. Its numbers never go into the report.
+
+**When:** as soon as the clips of u11 and u12 are on `main`. They are the first two people in [RECORDING_CALENDAR.md](RECORDING_CALENDAR.md). Do not wait for the other four.
+
+**Differences from an official run:**
+
+- Use the newest `main`, not the frozen commit, because the code is not frozen yet. Get it with `git pull --ff-only`.
+- The output goes to its own folder, so it is never mixed up with official files.
+- Nothing goes into the run log.
+
+**Steps:**
+
+1. Do steps 1, 3, 4 and 5 of "Before every official run". Then make the folder and save the commit:
+
+   ```
+   $o = "docs/results/small_sample_$d"
+   New-Item -ItemType Directory -Force $o
+   git rev-parse HEAD > "$o/run_info.txt"
+   ```
+2. Check each of the two people on their own:
+
+   ```
+   .venv\Scripts\python.exe data_tools/validate_dataset.py u11 > "$o/validation_u11.txt"
+   .venv\Scripts\python.exe data_tools/validate_dataset.py u12 > "$o/validation_u12.txt"
+   ```
+
+   **Pass**, for each file:
+   - the summary line says "0 errors";
+   - the table "Clips per user and gesture" has a number in all eight columns, and there is no "Missing for" line;
+   - "Clips per condition" lists four conditions, one for each block of the table in "Record clips".
+3. Run steps 1 to 9 of "Official runs", with `$o` in place of `docs/results` in every file name, for example:
+
+   ```
+   .venv\Scripts\python.exe data_tools/validate_dataset.py > "$o/validation_$d.txt"
+   ```
+
+   Use the same check as in that table, with these changes for the new clips:
+   - **Step 2:** the users list holds u11 and u12.
+   - **Step 6:** there is a block for u11 and for u12.
+   - **Step 7:** the line "Clips:" shows more than 15 no_gesture clips, because the 15 of u99 are no longer the only ones.
+4. Fill in the table below. Leave nothing empty: each step passed, or it names the person who fixes it.
+5. Commit the folder and this file. Send the table to the group chat.
+
+**Who fixes a failed step:** the owner of the script ([ROLES.md](ROLES.md)). A bad clip is for Berzan, who records it again.
+
+| Official step | Script | Owner | Result on `[TBD: date]` | Who fixes |
+|---|---|---|---|---|
+| – (step 2 above) | `data_tools/validate_dataset.py u11`, `u12` | Berzan | `[TBD]` | `[TBD]` |
+| 1 | `data_tools/validate_dataset.py` | Berzan | `[TBD]` | `[TBD]` |
+| 2 | `data_tools/dataset_loader.py` | Abidin | `[TBD]` | `[TBD]` |
+| 3 | `evaluation/evaluate_static.py` | Orhun | `[TBD]` | `[TBD]` |
+| 4 | `recognition/train_static.py` | Orhun | `[TBD]` | `[TBD]` |
+| 5 | `evaluation/evaluate_smoothing.py` | Abidin | `[TBD]` | `[TBD]` |
+| 6 | `evaluation/evaluate_calibration.py` | Orhun | `[TBD]` | `[TBD]` |
+| 7, 8 | `evaluation/evaluate_triggers.py` | Orhun | `[TBD]` | `[TBD]` |
+| 9 | `evaluation/evaluate_segmentation.py` | Berzan | `[TBD]` | `[TBD]` |
+
+Commands that are still missing ("Not available yet") are tried in the official runs, once their owner adds them.
+
 ## Which steps can resume
 
 - **Recording:** yes. New clips are added to the file. Start the same command again.

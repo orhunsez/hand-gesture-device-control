@@ -25,6 +25,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 
 - **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded. Six new people (u11 to u16) are recorded on Dec 30; the start time is not fixed yet, so the first two people may come after 12:00.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
+- **Small-sample run (Murathan, task 4.6).** The steps are in `docs/RUNBOOK.md`. The run waits for the clips of u11 and u12, the first two people in the recording calendar.
 
 ## Blocked
 
