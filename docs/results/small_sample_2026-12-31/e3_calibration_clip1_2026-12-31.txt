@@ -1,0 +1,378 @@
+﻿Users with static data: ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+
+u01: skipped (clips per gesture {'open_palm': 3}; needs two or more gestures with at least 2 clips)
+
+=== u03: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 19 other clips of ['fist', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+    Calibration of u03:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   warn     peak speed 2.05 hand sizes per second, first stroke 0.23 hand sizes (small: make the movement larger)  [92 frames]
+       swipe_right  warn     peak speed 2.03 hand sizes per second, first stroke 0.25 hand sizes (small: make the movement larger)  [91 frames]
+       value                      calibrated    default
+       v_max                           0.600      0.300
+       pose_max                        0.040      0.020
+       tau_on                          1.200      1.000
+       tau_off                         0.600      0.500
+       swipe_min_amplitude             0.250      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.591      0.550
+       rule threshold index            1.915      1.600
+       rule threshold middle           1.726      1.600
+       rule threshold ring             1.832      1.600
+       rule threshold pinky            1.936      1.600
+       hand size: 113 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated              100.0%   100.0%   100.0%  0.70
+    svm, population                 93.4%    94.7%    93.4%  0.70
+                                 wrong: point->thumb_up 60
+    svm, calibrated threshold       93.4%    94.7%    93.4%  0.70
+                                 wrong: point->thumb_up 60
+    svm, adapted                    99.8%   100.0%    99.8%  0.70
+                                 wrong: point->thumb_up 2
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 85.2%
+    still frames in the test clips, calibrated (v_max 0.600, pose_max 0.040): 94.1%
+    tau_on default    1.00: swipe clips reaching it 100% of 3; static clips reaching it 10% of 20
+    tau_on calibrated 1.20: swipe clips reaching it 100% of 3; static clips reaching it 5% of 20
+
+=== u04: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 20 other clips of ['fist', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+    Calibration of u04:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   ok       peak speed 1.49 hand sizes per second, first stroke 0.61 hand sizes  [92 frames]
+       swipe_right  ok       peak speed 2.50 hand sizes per second, first stroke 0.53 hand sizes  [92 frames]
+       value                      calibrated    default
+       v_max                           0.523      0.300
+       pose_max                        0.035      0.020
+       tau_on                          1.045      1.000
+       tau_off                         0.523      0.500
+       swipe_min_amplitude             0.266      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.674      0.550
+       rule threshold index            1.967      1.600
+       rule threshold middle           1.734      1.600
+       rule threshold ring             1.799      1.600
+       rule threshold pinky            1.903      1.600
+       hand size: 61 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated              100.0%   100.0%    98.5%  0.70
+    svm, population                100.0%   100.0%   100.0%  0.70
+    svm, calibrated threshold      100.0%   100.0%   100.0%  0.70
+    svm, adapted                   100.0%   100.0%   100.0%  0.70
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 95.8%
+    still frames in the test clips, calibrated (v_max 0.523, pose_max 0.035): 99.2%
+    tau_on default    1.00: swipe clips reaching it 100% of 4; static clips reaching it 0% of 20
+    tau_on calibrated 1.05: swipe clips reaching it 100% of 4; static clips reaching it 0% of 20
+
+=== u05: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 19 other clips of ['fist', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+    Calibration of u05:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   ok       peak speed 1.50 hand sizes per second, first stroke 0.73 hand sizes  [91 frames]
+       swipe_right  warn     peak speed 1.05 hand sizes per second, first stroke 0.47 hand sizes (small: make the movement larger)  [92 frames]
+       value                      calibrated    default
+       v_max                           0.600      0.300
+       pose_max                        0.040      0.020
+       tau_on                          1.200      1.000
+       tau_off                         0.600      0.500
+       swipe_min_amplitude             0.250      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.759      0.550
+       rule threshold index            1.955      1.600
+       rule threshold middle           1.724      1.600
+       rule threshold ring             1.814      1.600
+       rule threshold pinky            1.909      1.600
+       hand size: 84 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated               99.7%   100.0%    94.0%  0.70
+                                 wrong: thumb_up->no_gesture 3
+    svm, population                100.0%   100.0%   100.0%  0.70
+    svm, calibrated threshold      100.0%   100.0%   100.0%  0.70
+    svm, adapted                   100.0%   100.0%   100.0%  0.70
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 91.9%
+    still frames in the test clips, calibrated (v_max 0.600, pose_max 0.040): 98.9%
+    tau_on default    1.00: swipe clips reaching it 50% of 2; static clips reaching it 0% of 20
+    tau_on calibrated 1.20: swipe clips reaching it 50% of 2; static clips reaching it 0% of 20
+
+=== u06: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 20 other clips of ['fist', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+    Calibration of u06:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   warn     peak speed 1.76 hand sizes per second, first stroke 0.34 hand sizes (small: make the movement larger)  [92 frames]
+       swipe_right  warn     peak speed 0.69 hand sizes per second, first stroke 0.17 hand sizes (small: make the movement larger)  [92 frames]
+       value                      calibrated    default
+       v_max                           0.510      0.300
+       pose_max                        0.040      0.020
+       tau_on                          1.019      1.000
+       tau_off                         0.510      0.500
+       swipe_min_amplitude             0.250      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.759      0.550
+       rule threshold index            1.880      1.600
+       rule threshold middle           1.794      1.600
+       rule threshold ring             1.948      1.600
+       rule threshold pinky            1.984      1.600
+       hand size: 79 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated              100.0%   100.0%   100.0%  0.70
+    svm, population                100.0%   100.0%   100.0%  0.70
+    svm, calibrated threshold      100.0%   100.0%   100.0%  0.70
+    svm, adapted                   100.0%   100.0%   100.0%  0.70
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 93.0%
+    still frames in the test clips, calibrated (v_max 0.510, pose_max 0.040): 99.3%
+    tau_on default    1.00: swipe clips reaching it 0% of 4; static clips reaching it 0% of 20
+    tau_on calibrated 1.02: swipe clips reaching it 0% of 4; static clips reaching it 0% of 20
+
+=== u07: calibration = clip 1 of ['fist', 'open_palm', 'swipe_left', 'thumb_up']; test = 15 other clips of ['fist', 'open_palm', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u06', 'u08', 'u11', 'u12', 'u13', 'u99']
+    Calibration of u07:
+       fist         ok       recognised in 100% of the steady frames  [16 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [16 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [16 frames]
+       thumb_down   missing  not recorded: defaults kept
+       point        missing  not recorded: defaults kept
+       swipe_left   ok       peak speed 3.64 hand sizes per second, first stroke 1.32 hand sizes  [46 frames]
+       swipe_right  missing  not recorded: defaults kept
+       value                      calibrated    default
+       v_max                           0.320      0.300
+       pose_max                        0.020      0.020
+       tau_on                          1.091      1.000
+       tau_off                         0.545      0.500
+       swipe_min_amplitude             0.662      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.606      0.550
+       rule threshold index            1.866      1.600
+       rule threshold middle           1.846      1.600
+       rule threshold ring             1.834      1.600
+       rule threshold pinky            1.961      1.600
+       hand size: 69 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%    99.7%  0.70
+    rules, calibrated              100.0%   100.0%    83.3%  0.70
+    svm, population                100.0%   100.0%   100.0%  0.70
+    svm, calibrated threshold      100.0%   100.0%   100.0%  0.70
+    svm, adapted                   100.0%   100.0%    96.9%  0.70
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 94.3%
+    still frames in the test clips, calibrated (v_max 0.320, pose_max 0.020): 95.2%
+    tau_on default    1.00: swipe clips reaching it 100% of 4; static clips reaching it 7% of 15
+    tau_on calibrated 1.09: swipe clips reaching it 100% of 4; static clips reaching it 7% of 15
+
+=== u08: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_right', 'thumb_down']; test = 19 other clips of ['fist', 'open_palm', 'point', 'thumb_down']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u11', 'u12', 'u13', 'u99']
+    Calibration of u08:
+       fist         ok       recognised in 100% of the steady frames  [15 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [16 frames]
+       thumb_up     missing  not recorded: defaults kept
+       thumb_down   ok       recognised in 100% of the steady frames  [15 frames]
+       point        ok       recognised in 100% of the steady frames  [16 frames]
+       swipe_left   missing  not recorded: defaults kept
+       swipe_right  ok       peak speed 5.99 hand sizes per second, first stroke 2.61 hand sizes  [46 frames]
+       value                      calibrated    default
+       v_max                           0.600      0.300
+       pose_max                        0.040      0.020
+       tau_on                          1.797      1.000
+       tau_off                         0.898      0.500
+       swipe_min_amplitude             1.000      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.633      0.550
+       rule threshold index            1.809      1.600
+       rule threshold middle           1.680      1.600
+       rule threshold ring             1.802      1.600
+       rule threshold pinky            1.860      1.600
+       hand size: 46 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated              100.0%   100.0%   100.0%  0.70
+    svm, population                100.0%   100.0%   100.0%  0.70
+    svm, calibrated threshold      100.0%   100.0%   100.0%  0.70
+    svm, adapted                   100.0%   100.0%   100.0%  0.70
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 88.1%
+    still frames in the test clips, calibrated (v_max 0.600, pose_max 0.040): 90.3%
+    tau_on default    1.00: swipe clips reaching it 100% of 5; static clips reaching it 21% of 19
+    tau_on calibrated 1.80: swipe clips reaching it 100% of 5; static clips reaching it 21% of 19
+
+=== u11: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 18 other clips of ['fist', 'no_gesture', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u12', 'u13', 'u99']
+    Calibration of u11:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   ok       peak speed 2.92 hand sizes per second, first stroke 0.67 hand sizes  [91 frames]
+       swipe_right  ok       peak speed 4.06 hand sizes per second, first stroke 0.83 hand sizes  [91 frames]
+       value                      calibrated    default
+       v_max                           0.300      0.300
+       pose_max                        0.020      0.020
+       tau_on                          0.877      1.000
+       tau_off                         0.438      0.500
+       swipe_min_amplitude             0.335      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.590      0.550
+       rule threshold index            1.776      1.600
+       rule threshold middle           1.725      1.600
+       rule threshold ring             1.809      1.600
+       rule threshold pinky            1.815      1.600
+       hand size: 151 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated              100.0%   100.0%   100.0%  0.70
+    svm, population                100.0%   100.0%   100.0%  0.70
+    svm, calibrated threshold      100.0%   100.0%   100.0%  0.70
+    svm, adapted                   100.0%   100.0%   100.0%  0.70
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 100.0%
+    still frames in the test clips, calibrated (v_max 0.300, pose_max 0.020): 100.0%
+    tau_on default    1.00: swipe clips reaching it 100% of 6; static clips reaching it 0% of 18
+    tau_on calibrated 0.88: swipe clips reaching it 100% of 6; static clips reaching it 0% of 18
+
+=== u12: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 17 other clips of ['fist', 'no_gesture', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u13', 'u99']
+    Calibration of u12:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   warn     peak speed 1.85 hand sizes per second, first stroke 0.36 hand sizes (small: make the movement larger)  [91 frames]
+       swipe_right  warn     peak speed 1.52 hand sizes per second, first stroke 0.46 hand sizes (small: make the movement larger)  [91 frames]
+       value                      calibrated    default
+       v_max                           0.600      0.300
+       pose_max                        0.021      0.020
+       tau_on                          1.200      1.000
+       tau_off                         0.600      0.500
+       swipe_min_amplitude             0.250      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.543      0.550
+       rule threshold index            1.976      1.600
+       rule threshold middle           1.793      1.600
+       rule threshold ring             1.782      1.600
+       rule threshold pinky            1.784      1.600
+       hand size: 194 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%   100.0%  0.70
+    rules, calibrated              100.0%   100.0%   100.0%  0.70
+    svm, population                 99.6%   100.0%    99.2%  0.70
+                                 wrong: no_gesture->point 2
+    svm, calibrated threshold       99.6%   100.0%    99.2%  0.70
+                                 wrong: no_gesture->point 2
+    svm, adapted                    99.6%   100.0%    99.6%  0.70
+                                 wrong: no_gesture->point 2
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 88.8%
+    still frames in the test clips, calibrated (v_max 0.600, pose_max 0.021): 90.5%
+    tau_on default    1.00: swipe clips reaching it 100% of 6; static clips reaching it 0% of 18
+    tau_on calibrated 1.20: swipe clips reaching it 83% of 6; static clips reaching it 0% of 18
+
+=== u13: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 16 other clips of ['fist', 'no_gesture', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u99']
+    Calibration of u13:
+       fist         ok       recognised in 100% of the steady frames  [31 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [31 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [31 frames]
+       point        ok       recognised in 100% of the steady frames  [31 frames]
+       swipe_left   warn     peak speed 2.06 hand sizes per second, first stroke 0.36 hand sizes (small: make the movement larger)  [91 frames]
+       swipe_right  warn     peak speed 1.44 hand sizes per second, first stroke 0.27 hand sizes (small: make the movement larger)  [91 frames]
+       value                      calibrated    default
+       v_max                           0.300      0.300
+       pose_max                        0.020      0.020
+       tau_on                          0.600      1.000
+       tau_off                         0.300      0.500
+       swipe_min_amplitude             0.250      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.617      0.550
+       rule threshold index            1.924      1.600
+       rule threshold middle           1.715      1.600
+       rule threshold ring             1.813      1.600
+       rule threshold pinky            1.862      1.600
+       hand size: 136 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population              100.0%   100.0%    96.6%  0.70
+    rules, calibrated              100.0%   100.0%    89.3%  0.70
+    svm, population                 78.4%    87.5%    67.1%  0.70
+                                 wrong: no_gesture->open_palm 121
+    svm, calibrated threshold       78.4%    87.5%    67.1%  0.70
+                                 wrong: no_gesture->open_palm 121
+    svm, adapted                    78.4%    87.5%    78.4%  0.70
+                                 wrong: no_gesture->open_palm 121
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 91.1%
+    still frames in the test clips, calibrated (v_max 0.300, pose_max 0.020): 91.1%
+    tau_on default    1.00: swipe clips reaching it 88% of 8; static clips reaching it 6% of 18
+    tau_on calibrated 0.60: swipe clips reaching it 100% of 8; static clips reaching it 11% of 18
+
+=== u99: calibration = clip 1 of ['fist', 'open_palm', 'point', 'swipe_left', 'swipe_right', 'thumb_down', 'thumb_up']; test = 53 other clips of ['fist', 'no_gesture', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+    population = users ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13']
+    Calibration of u99:
+       fist         ok       recognised in 100% of the steady frames  [21 frames]
+       open_palm    ok       recognised in 100% of the steady frames  [21 frames]
+       thumb_up     ok       recognised in 100% of the steady frames  [21 frames]
+       thumb_down   ok       recognised in 100% of the steady frames  [21 frames]
+       point        ok       recognised in 100% of the steady frames  [16 frames]
+       swipe_left   ok       peak speed 7.88 hand sizes per second, first stroke 1.36 hand sizes  [40 frames]
+       swipe_right  ok       peak speed 4.10 hand sizes per second, first stroke 1.12 hand sizes  [40 frames]
+       value                      calibrated    default
+       v_max                           0.300      0.300
+       pose_max                        0.020      0.020
+       tau_on                          1.230      1.000
+       tau_off                         0.615      0.500
+       swipe_min_amplitude             0.561      0.500
+       confidence rules                0.700      0.700
+       confidence svm                  0.700      0.700
+       rule threshold thumb            0.586      0.550
+       rule threshold index            1.777      1.600
+       rule threshold middle           1.677      1.600
+       rule threshold ring             1.803      1.600
+       rule threshold pinky            1.805      1.600
+       hand size: 117 px (only used for the distance warning)
+
+    method                         frames    clips   passes  threshold
+    rules, population               98.9%    94.3%    98.6%  0.70
+                                 wrong: no_gesture->fist 1, no_gesture->open_palm 7, no_gesture->thumb_up 13
+    rules, calibrated               98.9%    94.3%    98.5%  0.70
+                                 wrong: no_gesture->fist 1, no_gesture->open_palm 7, no_gesture->thumb_up 13
+    svm, population                 90.7%    86.8%    90.7%  0.70
+                                 wrong: no_gesture->fist 17, no_gesture->open_palm 60, no_gesture->thumb_down 14, no_gesture->thumb_up 80
+    svm, calibrated threshold       90.7%    86.8%    90.7%  0.70
+                                 wrong: no_gesture->fist 17, no_gesture->open_palm 60, no_gesture->thumb_down 14, no_gesture->thumb_up 80
+    svm, adapted                    91.5%    86.8%    91.5%  0.70
+                                 wrong: no_gesture->fist 17, no_gesture->open_palm 59, no_gesture->thumb_down 14, no_gesture->thumb_up 66
+    still frames in the test clips, default    (v_max 0.300, pose_max 0.020): 80.4%
+    still frames in the test clips, calibrated (v_max 0.300, pose_max 0.020): 80.4%
+    tau_on default    1.00: swipe clips reaching it 100% of 11; static clips reaching it 12% of 57
+    tau_on calibrated 1.23: swipe clips reaching it 100% of 11; static clips reaching it 12% of 57

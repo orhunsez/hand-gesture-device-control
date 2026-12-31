@@ -1,0 +1,75 @@
+﻿Data: 11497 stable frames from users ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+
+1) Clip-level cross-validation inside user u99: 2078 frames, 59 clips, classes ['fist', 'no_gesture', 'open_palm', 'point', 'thumb_down', 'thumb_up']
+   accuracy 100.0% (frames of a clip never in both training and test)
+true / predicted          fist  no_gesture   open_palm       point  thumb_down    thumb_up   recall  precision
+fist                       294           0           0           0           0           0   100.0%     100.0%
+no_gesture                   0         409           0           0           0           0   100.0%     100.0%
+open_palm                    0           0         436           0           0           0   100.0%     100.0%
+point                        0           0           0         182           0           0   100.0%     100.0%
+thumb_down                   0           0           0           0         363           0   100.0%     100.0%
+thumb_up                     0           0           0           0           0         394   100.0%     100.0%
+
+2) Same test with other feature choices (still one person, exploratory):
+   features                            accuracy
+   smoothed, x y z                       100.0%
+   smoothed, x y only                     94.9%
+   raw, x y z                             99.6%
+   raw, x y only                          99.5%
+
+3) Train on all u99 frames, then label the frames of ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13'] (only gestures they have):
+   u01 open_palm: 59 frames -> open_palm 59  (correct 100%)
+   u03 fist: 307 frames -> fist 250, no_gesture 57  (correct 81%)
+   u03 open_palm: 305 frames -> no_gesture 106, open_palm 199  (correct 65%)
+   u03 point: 299 frames -> no_gesture 299  (correct 0%)
+   u03 thumb_down: 26 frames -> no_gesture 26  (correct 0%)
+   u03 thumb_up: 229 frames -> no_gesture 229  (correct 0%)
+   u04 fist: 307 frames -> no_gesture 307  (correct 0%)
+   u04 open_palm: 300 frames -> no_gesture 300  (correct 0%)
+   u04 point: 235 frames -> no_gesture 235  (correct 0%)
+   u04 thumb_down: 189 frames -> no_gesture 189  (correct 0%)
+   u04 thumb_up: 260 frames -> no_gesture 260  (correct 0%)
+   u05 fist: 306 frames -> fist 306  (correct 100%)
+   u05 open_palm: 305 frames -> no_gesture 61, open_palm 244  (correct 80%)
+   u05 point: 306 frames -> no_gesture 61, point 245  (correct 80%)
+   u05 thumb_down: 80 frames -> no_gesture 80  (correct 0%)
+   u05 thumb_up: 230 frames -> no_gesture 230  (correct 0%)
+   u06 fist: 308 frames -> fist 255, no_gesture 53  (correct 83%)
+   u06 open_palm: 307 frames -> open_palm 307  (correct 100%)
+   u06 point: 306 frames -> fist 106, no_gesture 61, point 139  (correct 45%)
+   u06 thumb_down: 141 frames -> no_gesture 141  (correct 0%)
+   u06 thumb_up: 168 frames -> no_gesture 168  (correct 0%)
+   u07 fist: 124 frames -> fist 124  (correct 100%)
+   u07 open_palm: 153 frames -> open_palm 153  (correct 100%)
+   u07 thumb_up: 203 frames -> thumb_up 203  (correct 100%)
+   u08 fist: 162 frames -> fist 162  (correct 100%)
+   u08 open_palm: 136 frames -> open_palm 136  (correct 100%)
+   u08 point: 184 frames -> no_gesture 14, point 170  (correct 92%)
+   u08 thumb_down: 83 frames -> thumb_down 83  (correct 100%)
+   u11 fist: 243 frames -> fist 243  (correct 100%)
+   u11 no_gesture: 363 frames -> no_gesture 363  (correct 100%)
+   u11 open_palm: 244 frames -> open_palm 244  (correct 100%)
+   u11 point: 242 frames -> point 242  (correct 100%)
+   u11 thumb_down: 244 frames -> no_gesture 14, thumb_down 230  (correct 94%)
+   u11 thumb_up: 242 frames -> no_gesture 43, thumb_up 199  (correct 82%)
+   u12 fist: 138 frames -> fist 138  (correct 100%)
+   u12 no_gesture: 194 frames -> no_gesture 188, point 6  (correct 97%)
+   u12 open_palm: 144 frames -> open_palm 144  (correct 100%)
+   u12 point: 151 frames -> fist 55, point 96  (correct 64%)
+   u12 thumb_down: 128 frames -> thumb_down 128  (correct 100%)
+   u12 thumb_up: 114 frames -> no_gesture 55, thumb_up 59  (correct 52%)
+   u13 fist: 144 frames -> fist 144  (correct 100%)
+   u13 no_gesture: 212 frames -> no_gesture 207, open_palm 5  (correct 98%)
+   u13 open_palm: 162 frames -> no_gesture 20, open_palm 142  (correct 88%)
+   u13 point: 149 frames -> fist 65, open_palm 20, point 64  (correct 43%)
+   u13 thumb_down: 142 frames -> no_gesture 31, thumb_down 111  (correct 78%)
+   u13 thumb_up: 145 frames -> thumb_up 145  (correct 100%)
+   This is recall for one gesture of another user id; check who recorded it before calling it a test
+   across people (u01 and u99 are the same person's hand). It says nothing about wrong detections.
+
+4) SVM and template matching on the same frames and splits (change 10). Ratio = distance to the
+   best template / to the second best (L8, slide 14); near 1 means two gestures fit about equally well.
+   test                    frames        SVM right  template matching   median ratio, right / wrong frames
+   inside u99, clips         2078    2078 (100.0%)       1676 (80.7%)   0.27 (1676) / 0.89 (402)
+   one person left out       9360     8005 (85.5%)       7709 (82.4%)   0.72 (7709) / 0.89 (1651)
+   'one person left out' tests each person not in ['u99', 'u01'] in turn; those two are only trained on.

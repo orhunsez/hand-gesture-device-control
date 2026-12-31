@@ -1,0 +1,13 @@
+﻿Comparison of six filters, all users
+
+NEAR clips: 153 still (u01, u03, u04, u05, u06, u11, u12, u13, u99); 65 swipe (u03, u04, u05, u06, u09, u11, u12, u13, u99)
+filter          | jitter -%  speed noise -%  delay ms  amplitude
+average of 3    |      62.1           56.4      42.2      0.986
+average of 5    |      77.1           67.0      84.6      0.970
+median of 5     |      64.9           62.4      82.4      0.975
+low-pass 1 Hz   |      85.5           78.4     128.8      0.873
+low-pass 4 Hz   |      59.8           56.4      37.3      0.973
+1 euro          |      86.8           77.7      34.4      0.971
+
+FAR clips: 89 still (u01, u07, u08, u11, u12, u13, u99); 31 swipe (u07, u08, u09, u11, u12, u13)
+filter          | jitter -%  speed noise -%  delay ms  amplitude

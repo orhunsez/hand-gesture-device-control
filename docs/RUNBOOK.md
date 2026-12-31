@@ -129,17 +129,19 @@ A test of every command before the official runs, on the clips of the first two 
 
 **Who fixes a failed step:** the owner of the script ([ROLES.md](ROLES.md)). A bad clip is for Berzan, who records it again.
 
-| Official step | Script | Owner | Result on `[TBD: date]` | Who fixes |
+| Official step | Script | Owner | Result on Dec 31, 2026, commit `830d734` | Who fixes |
 |---|---|---|---|---|
-| – (step 2 above) | `data_tools/validate_dataset.py u11`, `u12` | Berzan | `[TBD]` | `[TBD]` |
-| 1 | `data_tools/validate_dataset.py` | Berzan | `[TBD]` | `[TBD]` |
-| 2 | `data_tools/dataset_loader.py` | Abidin | `[TBD]` | `[TBD]` |
-| 3 | `evaluation/evaluate_static.py` | Orhun | `[TBD]` | `[TBD]` |
-| 4 | `recognition/train_static.py` | Orhun | `[TBD]` | `[TBD]` |
-| 5 | `evaluation/evaluate_smoothing.py` | Abidin | `[TBD]` | `[TBD]` |
-| 6 | `evaluation/evaluate_calibration.py` | Orhun | `[TBD]` | `[TBD]` |
-| 7, 8 | `evaluation/evaluate_triggers.py` | Orhun | `[TBD]` | `[TBD]` |
-| 9 | `evaluation/evaluate_segmentation.py` | Berzan | `[TBD]` | `[TBD]` |
+| – (step 2 above) | `data_tools/validate_dataset.py u11`, `u12` | Berzan | **Fail.** Both have 0 errors and all eight labels. But the four conditions are not blocks A to D: u11 has plain and cluttered, near and far, all bright, so block C (dim) is missing; u12 is cluttered in all clips, so blocks A, C and D are missing. u13 has the same problem as u12. | Berzan: check whether the labels or the recordings are wrong |
+| 1 | `data_tools/validate_dataset.py` | Berzan | Pass: only the three known ERROR lines | – |
+| 2 | `data_tools/dataset_loader.py` | Abidin | Pass: no clip skipped, u11, u12 and u13 are in the users list, no line "static gestures with no data yet" | – |
+| 3 | `evaluation/evaluate_static.py` | Orhun | Pass: parts 1) to 4), all wrong answers of the rules start with `no_gesture->` | – |
+| 4 | `recognition/train_static.py` | Orhun | Pass: parts 1) to 4) | – |
+| 5 | `evaluation/evaluate_smoothing.py` | Abidin | **Fail.** Crashes in the FAR part with `LinAlgError: SVD did not converge` in `shift_delay`. Probably a swipe clip with frames without a hand: `palm_x` gives NaN there. See `stderr_step5.txt`. | Abidin |
+| 6 | `evaluation/evaluate_calibration.py` | Orhun | Pass: ten blocks, one for each person except u01 and u09 (u09 has swipes only), no "PILOT MODE" | – |
+| 7, 8 | `evaluation/evaluate_triggers.py` | Orhun | **Fail.** Both crash with `KeyError: 'u99/no_gesture.json#3'` in `analyse_all`: the loader gives the "no gesture" clips of u99, but `own_static` holds only the five poses. Not caused by the new clips. See `stderr_step7.txt`. | Orhun |
+| 9 | `evaluation/evaluate_segmentation.py` | Berzan | Pass: "Swipe clips: 39 of 96"; 96 = 99 swipe clips minus the 3 with an ERROR | – |
+
+The output is in `docs/results/small_sample_2026-12-31/`. The two people have 32 clips each, not the 90 of the recording calendar; this is not a check of the runbook, but blocks B to D need it.
 
 Commands that are still missing ("Not available yet") are tried in the official runs, once their owner adds them.
 

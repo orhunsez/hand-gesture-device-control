@@ -1,0 +1,39 @@
+﻿WARNING u13/fist.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/fist.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/fist.json clip 4: hand size 40 px is unusual (expected 40 to 300)
+WARNING u13/no_gesture.json clip 2: hand size 36 px is unusual (expected 40 to 300)
+WARNING u13/no_gesture.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/open_palm.json clip 3: frame rate 9.9 per second is unusual
+WARNING u13/point.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/point.json clip 4: hand not still: palm centre moved 0.38 hand sizes
+WARNING u13/swipe_left.json clip 1: swipe too small: first stroke 0.36 hand sizes (minimum 0.5)
+WARNING u13/swipe_left.json clip 2: swipe too small: first stroke 0.22 hand sizes (minimum 0.5)
+WARNING u13/swipe_left.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/swipe_left.json clip 3: swipe too small: first stroke 0.18 hand sizes (minimum 0.5)
+WARNING u13/swipe_left.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/swipe_left.json clip 4: swipe too small: first stroke 0.40 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 1: swipe too small: first stroke 0.28 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 2: swipe too small: first stroke 0.23 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 3: swipe too small: first stroke 0.26 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 4: swipe too small: first stroke 0.32 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 5: frame rate 10.0 per second is unusual
+WARNING u13/swipe_right.json clip 5: hand found in 80% of the frames
+WARNING u13/swipe_right.json clip 5: 6 frames in a row without a hand
+WARNING u13/swipe_right.json clip 6: frame rate 9.9 per second is unusual
+WARNING u13/swipe_right.json clip 6: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u13/thumb_down.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/thumb_down.json clip 4: hand not still: palm centre moved 0.75 hand sizes
+WARNING u13/thumb_up.json clip 4: frame rate 10.0 per second is unusual
+
+8 files, 34 clips, 1 users: 0 errors, 26 warnings
+
+Clips per user and gesture ('-' = none):
+user          fist   open_palm    thumb_up  thumb_down       point  swipe_left swipe_right  no_gesture
+u13              4           4           4           4           4           4           6           4
+total            4           4           4           4           4           4           6           4
+
+Clips per condition (background, lighting, distance):
+  ('cluttered', 'bright', 'far'): 8
+  ('cluttered', 'bright', 'near'): 9
+  ('cluttered', 'dim', 'far'): 9
+  ('cluttered', 'dim', 'near'): 8

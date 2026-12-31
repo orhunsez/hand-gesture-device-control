@@ -1,0 +1,17 @@
+﻿WARNING u11/swipe_left.json clip 2: swipe too small: first stroke 0.43 hand sizes (minimum 0.5)
+WARNING u11/swipe_left.json clip 3: swipe too small: first stroke 0.44 hand sizes (minimum 0.5)
+WARNING u11/swipe_left.json clip 4: swipe too small: first stroke 0.35 hand sizes (minimum 0.5)
+WARNING u11/swipe_right.json clip 3: swipe too small: first stroke 0.38 hand sizes (minimum 0.5)
+
+8 files, 32 clips, 1 users: 0 errors, 4 warnings
+
+Clips per user and gesture ('-' = none):
+user          fist   open_palm    thumb_up  thumb_down       point  swipe_left swipe_right  no_gesture
+u11              4           4           4           4           4           4           4           4
+total            4           4           4           4           4           4           4           4
+
+Clips per condition (background, lighting, distance):
+  ('cluttered', 'bright', 'far'): 8
+  ('cluttered', 'bright', 'near'): 8
+  ('plain', 'bright', 'far'): 8
+  ('plain', 'bright', 'near'): 8

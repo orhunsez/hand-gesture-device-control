@@ -1,0 +1,31 @@
+﻿WARNING u12/fist.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/fist.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/no_gesture.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/open_palm.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/open_palm.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/swipe_left.json clip 1: swipe too small: first stroke 0.37 hand sizes (minimum 0.5)
+WARNING u12/swipe_left.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/swipe_left.json clip 3: swipe too small: first stroke 0.47 hand sizes (minimum 0.5)
+WARNING u12/swipe_left.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/swipe_left.json clip 4: hand found in 81% of the frames
+WARNING u12/swipe_left.json clip 4: 4 frames in a row without a hand
+WARNING u12/swipe_right.json clip 1: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u12/swipe_right.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/swipe_right.json clip 3: swipe too small: first stroke 0.43 hand sizes (minimum 0.5)
+WARNING u12/swipe_right.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/thumb_down.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/thumb_down.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/thumb_up.json clip 3: frame rate 10.0 per second is unusual
+
+8 files, 32 clips, 1 users: 0 errors, 18 warnings
+
+Clips per user and gesture ('-' = none):
+user          fist   open_palm    thumb_up  thumb_down       point  swipe_left swipe_right  no_gesture
+u12              4           4           4           4           4           4           4           4
+total            4           4           4           4           4           4           4           4
+
+Clips per condition (background, lighting, distance):
+  ('cluttered', 'bright', 'far'): 8
+  ('cluttered', 'bright', 'near'): 8
+  ('cluttered', 'dim', 'far'): 8
+  ('cluttered', 'dim', 'near'): 8

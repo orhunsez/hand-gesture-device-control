@@ -1,0 +1,164 @@
+﻿WARNING u01/open_palm.json clip 2: hand not still: palm centre moved 0.58 hand sizes
+WARNING u03/swipe_left.json clip 1: swipe too small: first stroke 0.24 hand sizes (minimum 0.5)
+WARNING u03/swipe_left.json clip 2: swipe too small: first stroke 0.26 hand sizes (minimum 0.5)
+WARNING u03/swipe_left.json clip 3: swipe too small: first stroke 0.37 hand sizes (minimum 0.5)
+WARNING u03/swipe_right.json clip 1: swipe too small: first stroke 0.26 hand sizes (minimum 0.5)
+WARNING u03/swipe_right.json clip 2: swipe too small: first stroke 0.25 hand sizes (minimum 0.5)
+WARNING u03/thumb_down.json clip 4: hand not still: palm centre moved 0.38 hand sizes
+WARNING u04/thumb_down.json clip 2: hand size 38 px is unusual (expected 40 to 300)
+WARNING u04/thumb_down.json clip 3: hand size 39 px is unusual (expected 40 to 300)
+WARNING u04/thumb_down.json clip 4: hand size 31 px is unusual (expected 40 to 300)
+WARNING u04/thumb_up.json clip 5: hand size 39 px is unusual (expected 40 to 300)
+WARNING u05/swipe_left.json clip 2: swipe too small: first stroke 0.33 hand sizes (minimum 0.5)
+WARNING u05/swipe_right.json clip 1: swipe too small: first stroke 0.48 hand sizes (minimum 0.5)
+WARNING u05/swipe_right.json clip 2: swipe too small: first stroke 0.42 hand sizes (minimum 0.5)
+WARNING u06/swipe_left.json clip 1: swipe too small: first stroke 0.34 hand sizes (minimum 0.5)
+WARNING u06/swipe_left.json clip 2: swipe too small: first stroke 0.30 hand sizes (minimum 0.5)
+WARNING u06/swipe_left.json clip 3: swipe too small: first stroke 0.27 hand sizes (minimum 0.5)
+WARNING u06/swipe_right.json clip 1: swipe too small: first stroke 0.18 hand sizes (minimum 0.5)
+WARNING u06/swipe_right.json clip 2: swipe too small: first stroke 0.21 hand sizes (minimum 0.5)
+WARNING u06/swipe_right.json clip 3: swipe too small: first stroke 0.19 hand sizes (minimum 0.5)
+WARNING u07/fist.json clip 3: hand size 40 px is unusual (expected 40 to 300)
+WARNING u07/swipe_left.json clip 5: swipe too small: first stroke 0.32 hand sizes (minimum 0.5)
+ERROR   u07/swipe_left.json clip 5: first stroke goes the wrong way for 'swipe_left' (amplitude -0.32 hand sizes); mislabelled or badly performed
+WARNING u07/swipe_left.json clip 6: swipe too small: first stroke 0.44 hand sizes (minimum 0.5)
+ERROR   u07/swipe_left.json clip 6: first stroke goes the wrong way for 'swipe_left' (amplitude -0.44 hand sizes); mislabelled or badly performed
+WARNING u07/thumb_up.json clip 3: hand size 36 px is unusual (expected 40 to 300)
+WARNING u08/fist.json clip 1: hand size 31 px is unusual (expected 40 to 300)
+WARNING u08/fist.json clip 2: hand size 36 px is unusual (expected 40 to 300)
+WARNING u08/fist.json clip 3: hand size 30 px is unusual (expected 40 to 300)
+WARNING u08/fist.json clip 3: hand not still: palm centre moved 0.91 hand sizes
+WARNING u08/fist.json clip 5: hand size 30 px is unusual (expected 40 to 300)
+WARNING u08/fist.json clip 6: hand size 34 px is unusual (expected 40 to 300)
+WARNING u08/open_palm.json clip 1: hand not still: palm centre moved 0.90 hand sizes
+WARNING u08/open_palm.json clip 2: hand not still: palm centre moved 3.01 hand sizes
+WARNING u08/thumb_down.json clip 1: hand size 39 px is unusual (expected 40 to 300)
+WARNING u08/thumb_down.json clip 1: hand not still: palm centre moved 3.74 hand sizes
+WARNING u08/thumb_down.json clip 2: hand size 34 px is unusual (expected 40 to 300)
+WARNING u08/thumb_down.json clip 2: hand not still: palm centre moved 4.90 hand sizes
+WARNING u08/thumb_down.json clip 5: hand not still: palm centre moved 1.05 hand sizes
+WARNING u09/swipe_left.json clip 1: swipe too small: first stroke 0.41 hand sizes (minimum 0.5)
+WARNING u09/swipe_left.json clip 2: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u09/swipe_left.json clip 4: swipe too small: first stroke 0.48 hand sizes (minimum 0.5)
+WARNING u09/swipe_left.json clip 6: swipe too small: first stroke 0.37 hand sizes (minimum 0.5)
+WARNING u09/swipe_left.json clip 8: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u09/swipe_left.json clip 12: swipe too small: first stroke 0.43 hand sizes (minimum 0.5)
+WARNING u09/swipe_right.json clip 1: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u09/swipe_right.json clip 6: hand size 31 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 7: hand size 30 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 8: hand size 29 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 9: hand size 27 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 10: hand size 24 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 10: swipe too small: first stroke 0.45 hand sizes (minimum 0.5)
+WARNING u09/swipe_right.json clip 11: hand size 25 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 11: swipe too small: first stroke 0.36 hand sizes (minimum 0.5)
+WARNING u09/swipe_right.json clip 12: hand size 25 px is unusual (expected 40 to 300)
+WARNING u09/swipe_right.json clip 12: swipe too small: first stroke 0.49 hand sizes (minimum 0.5)
+WARNING u11/swipe_left.json clip 2: swipe too small: first stroke 0.43 hand sizes (minimum 0.5)
+WARNING u11/swipe_left.json clip 3: swipe too small: first stroke 0.44 hand sizes (minimum 0.5)
+WARNING u11/swipe_left.json clip 4: swipe too small: first stroke 0.35 hand sizes (minimum 0.5)
+WARNING u11/swipe_right.json clip 3: swipe too small: first stroke 0.38 hand sizes (minimum 0.5)
+WARNING u12/fist.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/fist.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/no_gesture.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/open_palm.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/open_palm.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/swipe_left.json clip 1: swipe too small: first stroke 0.37 hand sizes (minimum 0.5)
+WARNING u12/swipe_left.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/swipe_left.json clip 3: swipe too small: first stroke 0.47 hand sizes (minimum 0.5)
+WARNING u12/swipe_left.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/swipe_left.json clip 4: hand found in 81% of the frames
+WARNING u12/swipe_left.json clip 4: 4 frames in a row without a hand
+WARNING u12/swipe_right.json clip 1: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u12/swipe_right.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/swipe_right.json clip 3: swipe too small: first stroke 0.43 hand sizes (minimum 0.5)
+WARNING u12/swipe_right.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/thumb_down.json clip 3: frame rate 10.0 per second is unusual
+WARNING u12/thumb_down.json clip 4: frame rate 10.0 per second is unusual
+WARNING u12/thumb_up.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/fist.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/fist.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/fist.json clip 4: hand size 40 px is unusual (expected 40 to 300)
+WARNING u13/no_gesture.json clip 2: hand size 36 px is unusual (expected 40 to 300)
+WARNING u13/no_gesture.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/open_palm.json clip 3: frame rate 9.9 per second is unusual
+WARNING u13/point.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/point.json clip 4: hand not still: palm centre moved 0.38 hand sizes
+WARNING u13/swipe_left.json clip 1: swipe too small: first stroke 0.36 hand sizes (minimum 0.5)
+WARNING u13/swipe_left.json clip 2: swipe too small: first stroke 0.22 hand sizes (minimum 0.5)
+WARNING u13/swipe_left.json clip 3: frame rate 10.0 per second is unusual
+WARNING u13/swipe_left.json clip 3: swipe too small: first stroke 0.18 hand sizes (minimum 0.5)
+WARNING u13/swipe_left.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/swipe_left.json clip 4: swipe too small: first stroke 0.40 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 1: swipe too small: first stroke 0.28 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 2: swipe too small: first stroke 0.23 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 3: swipe too small: first stroke 0.26 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 4: swipe too small: first stroke 0.32 hand sizes (minimum 0.5)
+WARNING u13/swipe_right.json clip 5: frame rate 10.0 per second is unusual
+WARNING u13/swipe_right.json clip 5: hand found in 80% of the frames
+WARNING u13/swipe_right.json clip 5: 6 frames in a row without a hand
+WARNING u13/swipe_right.json clip 6: frame rate 9.9 per second is unusual
+WARNING u13/swipe_right.json clip 6: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u13/thumb_down.json clip 4: frame rate 10.0 per second is unusual
+WARNING u13/thumb_down.json clip 4: hand not still: palm centre moved 0.75 hand sizes
+WARNING u13/thumb_up.json clip 4: frame rate 10.0 per second is unusual
+WARNING u99/fist.json clip 8: hand size 38 px is unusual (expected 40 to 300)
+WARNING u99/no_gesture.json clip 8: hand found in 68% of the frames
+WARNING u99/no_gesture.json clip 8: 21 frames in a row without a hand
+WARNING u99/swipe_left.json clip 1: recorded for 2.0 s, the current setting for 'swipe_left' is 3.0 s
+WARNING u99/swipe_left.json clip 2: recorded for 2.0 s, the current setting for 'swipe_left' is 3.0 s
+WARNING u99/swipe_left.json clip 3: recorded for 2.0 s, the current setting for 'swipe_left' is 3.0 s
+WARNING u99/swipe_left.json clip 4: recorded for 2.0 s, the current setting for 'swipe_left' is 3.0 s
+WARNING u99/swipe_left.json clip 5: recorded for 2.0 s, the current setting for 'swipe_left' is 3.0 s
+WARNING u99/swipe_left.json clip 6: recorded for 2.0 s, the current setting for 'swipe_left' is 3.0 s
+WARNING u99/swipe_right.json clip 1: recorded for 2.0 s, the current setting for 'swipe_right' is 3.0 s
+WARNING u99/swipe_right.json clip 2: recorded for 2.0 s, the current setting for 'swipe_right' is 3.0 s
+WARNING u99/swipe_right.json clip 3: recorded for 2.0 s, the current setting for 'swipe_right' is 3.0 s
+WARNING u99/swipe_right.json clip 4: recorded for 2.0 s, the current setting for 'swipe_right' is 3.0 s
+WARNING u99/swipe_right.json clip 4: swipe too small: first stroke 0.46 hand sizes (minimum 0.5)
+WARNING u99/swipe_right.json clip 5: recorded for 2.0 s, the current setting for 'swipe_right' is 3.0 s
+WARNING u99/swipe_right.json clip 5: swipe too small: first stroke 0.45 hand sizes (minimum 0.5)
+ERROR   u99/swipe_right.json clip 5: first stroke goes the wrong way for 'swipe_right' (amplitude +0.45 hand sizes); mislabelled or badly performed
+WARNING u99/swipe_right.json clip 6: recorded for 2.0 s, the current setting for 'swipe_right' is 3.0 s
+WARNING u99/swipe_right.json clip 6: swipe too small: first stroke 0.34 hand sizes (minimum 0.5)
+WARNING u99/thumb_down.json clip 11: hand size 37 px is unusual (expected 40 to 300)
+WARNING u99/thumb_up.json clip 7: hand size 38 px is unusual (expected 40 to 300)
+WARNING u99/thumb_up.json clip 8: hand size 38 px is unusual (expected 40 to 300)
+WARNING u99/thumb_up.json clip 9: hand size 32 px is unusual (expected 40 to 300)
+WARNING u99/thumb_up.json clip 10: hand size 36 px is unusual (expected 40 to 300)
+
+72 files, 378 clips, 12 users: 3 errors, 125 warnings
+
+Clips per user and gesture ('-' = none):
+user          fist   open_palm    thumb_up  thumb_down       point  swipe_left swipe_right  no_gesture
+u01              -           3           -           -           -           -           -           -
+u03              5           5           5           5           5           3           2           -
+u04              5           5           5           5           5           3           3           -
+u05              5           5           5           5           5           2           2           -
+u06              5           5           5           5           5           3           3           -
+u07              5           6           7           -           -           7           -           -
+u08              6           6           -           5           6           -           6           -
+u09              -           -           -           -           -          13          12           -
+u11              4           4           4           4           4           4           4           4
+u12              4           4           4           4           4           4           4           4
+u13              4           4           4           4           4           4           6           4
+u99              8          12          11          11           6           8           6          15
+total           51          59          50          48          44          51          48          27
+Missing for u01: fist, thumb_up, thumb_down, point, swipe_left, swipe_right, no_gesture
+Missing for u03: no_gesture
+Missing for u04: no_gesture
+Missing for u05: no_gesture
+Missing for u06: no_gesture
+Missing for u07: thumb_down, point, swipe_right, no_gesture
+Missing for u08: thumb_up, swipe_left, no_gesture
+Missing for u09: fist, open_palm, thumb_up, thumb_down, point, no_gesture
+Class balance: the biggest gesture has 59 clips and the smallest 27; the classifier needs similar numbers.
+
+Clips per condition (background, lighting, distance):
+  ('cluttered', 'bright', 'far'): 24
+  ('cluttered', 'bright', 'near'): 146
+  ('cluttered', 'dim', 'far'): 88
+  ('cluttered', 'dim', 'near'): 16
+  ('plain', 'bright', 'far'): 19
+  ('plain', 'bright', 'near'): 80
+  ('plain', 'dim', 'far'): 5

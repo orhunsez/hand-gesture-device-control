@@ -1,0 +1,593 @@
+﻿Thresholds: tau_on 1.00, tau_off 0.50 hand sizes per second, minimum amplitude 0.50 hand sizes (calibration.DEFAULTS)
+Segmenter: return within 0.4 hand sizes (and 0.5 of the excursion), reject when slow 0.6 s without return, duration 0.25 to 2.0 s, vertical/horizontal <= 1.0, at most 2 lost frames
+Clips: 375 without a validator ERROR (96 swipe, 252 static)
+
+clip                       swipes  label        onset s  end s  ampl delay s   note
+u01 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u01 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.97, tau_on 1.00)
+u01 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.60, tau_on 1.00)
+u03 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u03 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u03 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u03 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u03 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.29, tau_on 1.00)
+u03 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.20, tau_on 1.00)
+u03 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u03 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u03 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u03 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.21, tau_on 1.00)
+u03 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.61, tau_on 1.00)
+u03 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u03 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u03 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u03 point #5                    0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u03 swipe_left #1               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.88-2.27 s dropped: below minimum amplitude (largest excursion 0.22 hand sizes)
+u03 swipe_left #2               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.88-2.43 s dropped: below minimum amplitude (largest excursion 0.26 hand sizes)
+u03 swipe_left #3               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.50-2.27 s dropped: below minimum amplitude (largest excursion 0.36 hand sizes)
+u03 swipe_right #1              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 1.39-2.37 s dropped: below minimum amplitude (largest excursion 0.37 hand sizes)
+u03 swipe_right #2              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.78-2.30 s dropped: below minimum amplitude (largest excursion 0.23 hand sizes)
+u03 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.84, tau_on 1.00)
+u03 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.77, tau_on 1.00)
+u03 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.68, tau_on 1.00)
+u03 thumb_down #4               0  -                  -      -     -       -   cycle 1.98-2.02 s dropped: unfinished at the end (first stroke below minimum amplitude, not back at the start, speed not below tau_off) (largest excursion 0.07 hand sizes)
+u03 thumb_down #5               0  -                  -      -     -       -   cycle 0.50-1.15 s dropped: below minimum amplitude (largest excursion 0.07 hand sizes)
+u03 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.23, tau_on 1.00)
+u03 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.59, tau_on 1.00)
+u03 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u03 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.21, tau_on 1.00)
+u03 thumb_up #5                 0  -                  -      -     -       -   no cycle started (peak speed 0.45, tau_on 1.00)
+u04 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u04 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u04 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u04 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u04 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.24, tau_on 1.00)
+u04 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u04 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u04 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u04 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u04 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.33, tau_on 1.00)
+u04 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u04 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.19, tau_on 1.00)
+u04 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u04 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.35, tau_on 1.00)
+u04 point #5                    0  -                  -      -     -       -   no cycle started (peak speed 0.27, tau_on 1.00)
+u04 swipe_left #1               1  swipe_left      0.53   1.84  0.65    1.31   
+u04 swipe_left #2               1  swipe_left      0.30   1.92  0.65    1.62   
+u04 swipe_left #3               1  swipe_left      0.85   1.81  0.57    0.96   
+u04 swipe_right #1              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.78-2.40 s dropped: below minimum amplitude (largest excursion 0.47 hand sizes)
+u04 swipe_right #2              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.77-2.64 s dropped: below minimum amplitude (largest excursion 0.48 hand sizes)
+u04 swipe_right #3              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.75-2.66 s dropped: below minimum amplitude (largest excursion 0.33 hand sizes)
+u04 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.41, tau_on 1.00)
+u04 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.30, tau_on 1.00)
+u04 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.33, tau_on 1.00)
+u04 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.40, tau_on 1.00)
+u04 thumb_down #5               0  -                  -      -     -       -   no cycle started (peak speed 0.53, tau_on 1.00)
+u04 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.20, tau_on 1.00)
+u04 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.38, tau_on 1.00)
+u04 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u04 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.33, tau_on 1.00)
+u04 thumb_up #5                 0  -                  -      -     -       -   no cycle started (peak speed 0.36, tau_on 1.00)
+u05 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u05 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u05 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u05 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u05 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u05 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u05 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.03, tau_on 1.00)
+u05 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u05 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u05 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.02, tau_on 1.00)
+u05 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u05 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u05 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u05 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.07, tau_on 1.00)
+u05 point #5                    0  -                  -      -     -       -   no cycle started (peak speed 0.07, tau_on 1.00)
+u05 swipe_left #1               1  swipe_left      0.46   1.79  0.75    1.33   
+u05 swipe_left #2               0  -                  -      -     -       -   no cycle started (peak speed 0.83, tau_on 1.00)
+u05 swipe_right #1              0  -                  -      -     -       -   no cycle started (peak speed 0.99, tau_on 1.00)
+u05 swipe_right #2              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.66-2.61 s dropped: below minimum amplitude (largest excursion 0.22 hand sizes)
+u05 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.96, tau_on 1.00)
+u05 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.51, tau_on 1.00)
+u05 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.35, tau_on 1.00)
+u05 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.50, tau_on 1.00)
+u05 thumb_down #5               0  -                  -      -     -       -   no cycle started (peak speed 0.66, tau_on 1.00)
+u05 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.27, tau_on 1.00)
+u05 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u05 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u05 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u05 thumb_up #5                 0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u06 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u06 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u06 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u06 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u06 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u06 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u06 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u06 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u06 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u06 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u06 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u06 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u06 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u06 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u06 point #5                    0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u06 swipe_left #1               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.66-2.21 s dropped: below minimum amplitude (largest excursion 0.33 hand sizes)
+u06 swipe_left #2               0  -                  -      -     -       -   no cycle started (peak speed 0.65, tau_on 1.00)
+u06 swipe_left #3               0  -                  -      -     -       -   no cycle started (peak speed 0.58, tau_on 1.00)
+u06 swipe_right #1              0  -                  -      -     -       -   no cycle started (peak speed 0.69, tau_on 1.00)
+u06 swipe_right #2              0  -                  -      -     -       -   no cycle started (peak speed 0.71, tau_on 1.00)
+u06 swipe_right #3              0  -                  -      -     -       -   no cycle started (peak speed 0.96, tau_on 1.00)
+u06 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.26, tau_on 1.00)
+u06 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.41, tau_on 1.00)
+u06 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.44, tau_on 1.00)
+u06 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.29, tau_on 1.00)
+u06 thumb_down #5               0  -                  -      -     -       -   no cycle started (peak speed 0.30, tau_on 1.00)
+u06 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.32, tau_on 1.00)
+u06 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.33, tau_on 1.00)
+u06 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.29, tau_on 1.00)
+u06 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.40, tau_on 1.00)
+u06 thumb_up #5                 0  -                  -      -     -       -   no cycle started (peak speed 0.52, tau_on 1.00)
+u07 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u07 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.19, tau_on 1.00)
+u07 fist #3                     0  -                  -      -     -       -   cycle 0.59-1.94 s dropped: below minimum amplitude (largest excursion 0.06 hand sizes)
+u07 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u07 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u07 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u07 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u07 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u07 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.36, tau_on 1.00)
+u07 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u07 open_palm #6                0  -                  -      -     -       -   no cycle started (peak speed 0.45, tau_on 1.00)
+u07 swipe_left #1               1  swipe_left      1.46   2.99  1.26    1.54   
+u07 swipe_left #2               1  swipe_left      0.66   1.94  0.71    1.28   
+u07 swipe_left #3               1  swipe_left      0.52   1.93  0.70    1.41   
+u07 swipe_left #4               1  swipe_left      1.20   2.67  0.79    1.47   
+u07 swipe_left #7               0  -                  -      -     -       -   cycle 0.19-2.25 s dropped: too long (over 2.0 s) (largest excursion 0.53 hand sizes)
+u07 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.20, tau_on 1.00)
+u07 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u07 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.23, tau_on 1.00)
+u07 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.36, tau_on 1.00)
+u07 thumb_up #5                 0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u07 thumb_up #6                 0  -                  -      -     -       -   no cycle started (peak speed 0.20, tau_on 1.00)
+u07 thumb_up #7                 0  -                  -      -     -       -   no cycle started (peak speed 0.26, tau_on 1.00)
+u08 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u08 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.67, tau_on 1.00)
+u08 fist #3                     0  -                  -      -     -       -   cycle 1.54-2.00 s dropped: unfinished at the end (not back at the start, speed not below tau_off) (largest excursion 0.78 hand sizes)
+u08 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.19, tau_on 1.00)
+u08 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.22, tau_on 1.00)
+u08 fist #6                     0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u08 open_palm #1                0  -                  -      -     -       -   cycle 0.61-1.87 s dropped: mostly vertical (vertical 0.72, horizontal 0.55 hand sizes) (largest excursion 0.54 hand sizes)
+u08 open_palm #2                0  -                  -      -     -       -   cycle 0.40-2.00 s dropped: no return (one-way movement) (largest excursion 3.03 hand sizes)
+u08 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u08 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u08 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u08 open_palm #6                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u08 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u08 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u08 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u08 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u08 point #5                    0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u08 point #6                    0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u08 swipe_right #1              1  swipe_right     0.19   2.00  2.45    1.81   
+u08 swipe_right #2              1  swipe_right     0.26   2.13  2.36    1.87   
+u08 swipe_right #3              1  swipe_right     0.40   2.27  2.08    1.87   
+u08 swipe_right #4              0  -                  -      -     -       -   cycle 0.53-2.53 s dropped: too long (over 2.0 s) (largest excursion 2.05 hand sizes)
+u08 swipe_right #5              1  swipe_right     0.59   2.53  2.11    1.94   
+u08 swipe_right #6              1  swipe_right     0.54   2.14  1.79    1.60   
+u08 thumb_down #1               0  -                  -      -     -       -   cycle 0.65-2.06 s dropped: unfinished at the end (not back at the start) (largest excursion 3.95 hand sizes)
+u08 thumb_down #2               0  -                  -      -     -       -   cycle 0.53-2.06 s dropped: unfinished at the end (not back at the start, speed not below tau_off) (largest excursion 4.92 hand sizes)
+u08 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.27, tau_on 1.00)
+u08 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u08 thumb_down #5               0  -                  -      -     -       -   cycle 0.21-1.41 s dropped: no return (one-way movement) (largest excursion 0.99 hand sizes)
+u09 swipe_left #1               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.56-1.94 s dropped: below minimum amplitude (largest excursion 0.39 hand sizes)
+u09 swipe_left #2               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.73-2.57 s dropped: below minimum amplitude (largest excursion 0.43 hand sizes)
+u09 swipe_left #3               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.43-2.18 s dropped: below minimum amplitude (largest excursion 0.49 hand sizes)
+u09 swipe_left #4               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.45-2.11 s dropped: below minimum amplitude (largest excursion 0.47 hand sizes)
+u09 swipe_left #5               1  swipe_left      0.29   1.06  0.63    0.77   
+u09 swipe_left #6               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 1.04-2.08 s dropped: below minimum amplitude (largest excursion 0.32 hand sizes)
+u09 swipe_left #7               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 1.31-3.01 s dropped: unfinished at the end (first stroke below minimum amplitude, not back at the start) (largest excursion 0.32 hand sizes)
+u09 swipe_left #8               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 1.81-2.78 s dropped: below minimum amplitude (largest excursion 0.42 hand sizes)
+u09 swipe_left #9               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.93-2.77 s dropped: below minimum amplitude (largest excursion 0.47 hand sizes)
+u09 swipe_left #10              1  swipe_left      0.70   1.31  0.51    0.61   
+u09 swipe_left #11              1  swipe_left      0.69   1.63  0.62    0.94   
+u09 swipe_left #12              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.59-1.95 s dropped: below minimum amplitude (largest excursion 0.40 hand sizes)
+u09 swipe_left #13              1  swipe_left      0.91   1.66  0.57    0.75   
+u09 swipe_right #1              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.54-2.05 s dropped: below minimum amplitude (largest excursion 0.43 hand sizes)
+u09 swipe_right #2              1  swipe_right     0.62   1.42  0.52    0.80   
+u09 swipe_right #3              1  swipe_right     0.59   1.57  0.67    0.97   
+u09 swipe_right #4              1  swipe_right     0.56   1.70  0.58    1.14   
+u09 swipe_right #5              1  swipe_right     0.73   1.53  0.60    0.80   
+u09 swipe_right #6              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.85-2.35 s dropped: below minimum amplitude (largest excursion 0.44 hand sizes)
+u09 swipe_right #7              0  -                  -      -     -       -   cycle 0.59-1.54 s dropped: mostly vertical (vertical 0.55, horizontal 0.54 hand sizes) (largest excursion 0.54 hand sizes)
+u09 swipe_right #8              1  swipe_right     0.43   1.31  0.96    0.88   
+u09 swipe_right #9              1  swipe_right     0.54   1.28  0.55    0.74   
+u09 swipe_right #10             0  -                  -      -     -       -   cycle 0.74-1.84 s dropped: mostly vertical (vertical 0.88, horizontal 0.69 hand sizes) (largest excursion 0.69 hand sizes)
+u09 swipe_right #11             0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.61-2.08 s dropped: below minimum amplitude (largest excursion 0.37 hand sizes)
+u09 swipe_right #12             0  -                  -      -     -       -   cycle 0.83-2.83 s dropped: too long (over 2.0 s) (largest excursion 0.48 hand sizes)
+u11 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u11 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.21, tau_on 1.00)
+u11 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u11 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.22, tau_on 1.00)
+u11 no_gesture #1               0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u11 no_gesture #2               0  -                  -      -     -       -   no cycle started (peak speed 0.19, tau_on 1.00)
+u11 no_gesture #3               0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u11 no_gesture #4               0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u11 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u11 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u11 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u11 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u11 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u11 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u11 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u11 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u11 swipe_left #1               1  swipe_left      0.58   1.66  0.64    1.09   
+u11 swipe_left #2               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.47-2.10 s dropped: below minimum amplitude (largest excursion 0.38 hand sizes)
+u11 swipe_left #3               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.62-2.32 s dropped: below minimum amplitude (largest excursion 0.44 hand sizes)
+u11 swipe_left #4               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.77-2.26 s dropped: below minimum amplitude (largest excursion 0.31 hand sizes)
+u11 swipe_right #1              1  swipe_right     0.34   1.30  0.76    0.96   
+u11 swipe_right #2              1  swipe_right     0.53   1.42  0.58    0.90   
+u11 swipe_right #3              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.47-1.94 s dropped: below minimum amplitude (largest excursion 0.36 hand sizes)
+u11 swipe_right #4              1  swipe_right     0.53   1.55  0.82    1.03   
+u11 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u11 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u11 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u11 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.20, tau_on 1.00)
+u11 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.07, tau_on 1.00)
+u11 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u11 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u11 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u12 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.20, tau_on 1.00)
+u12 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.24, tau_on 1.00)
+u12 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.31, tau_on 1.00)
+u12 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.22, tau_on 1.00)
+u12 no_gesture #1               0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u12 no_gesture #2               0  -                  -      -     -       -   no cycle started (peak speed 0.32, tau_on 1.00)
+u12 no_gesture #3               0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u12 no_gesture #4               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u12 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.51, tau_on 1.00)
+u12 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u12 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u12 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.22, tau_on 1.00)
+u12 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u12 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u12 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u12 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.38, tau_on 1.00)
+u12 swipe_left #1               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 1.01-1.87 s dropped: below minimum amplitude (largest excursion 0.31 hand sizes); cycle 1.97-3.02 s dropped: below minimum amplitude (largest excursion 0.49 hand sizes)
+u12 swipe_left #2               1  swipe_left      0.94   2.53  0.77    1.59   
+u12 swipe_left #3               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.60-2.51 s dropped: below minimum amplitude (largest excursion 0.44 hand sizes)
+u12 swipe_left #4               0  -                  -      -     -       -   cycle 0.90-1.89 s dropped: hand lost (largest excursion 0.70 hand sizes)
+u12 swipe_right #1              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.83-2.76 s dropped: below minimum amplitude (largest excursion 0.25 hand sizes)
+u12 swipe_right #2              0  -                  -      -     -       -   cycle 0.61-1.76 s dropped: no return (one-way movement) (largest excursion 0.66 hand sizes); cycle 2.00-3.02 s dropped: unfinished at the end (not back at the start) (largest excursion 0.52 hand sizes)
+u12 swipe_right #3              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 1.10-2.70 s dropped: below minimum amplitude (largest excursion 0.40 hand sizes)
+u12 swipe_right #4              0  -                  -      -     -       -   cycle 0.70-2.70 s dropped: too long (over 2.0 s) (largest excursion 1.14 hand sizes)
+u12 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.39, tau_on 1.00)
+u12 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u12 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.37, tau_on 1.00)
+u12 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.94, tau_on 1.00)
+u12 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.43, tau_on 1.00)
+u12 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.37, tau_on 1.00)
+u12 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.45, tau_on 1.00)
+u12 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.26, tau_on 1.00)
+u13 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u13 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.19, tau_on 1.00)
+u13 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u13 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u13 no_gesture #1               0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u13 no_gesture #2               0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u13 no_gesture #3               0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u13 no_gesture #4               0  -                  -      -     -       -   no cycle started (peak speed 0.33, tau_on 1.00)
+u13 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.07, tau_on 1.00)
+u13 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u13 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u13 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u13 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u13 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u13 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u13 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.88, tau_on 1.00)
+u13 swipe_left #1               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.59-2.13 s dropped: below minimum amplitude (largest excursion 0.33 hand sizes)
+u13 swipe_left #2               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.37-1.69 s dropped: below minimum amplitude (largest excursion 0.20 hand sizes)
+u13 swipe_left #3               0  -                  -      -     -       -   no cycle started (peak speed 0.65, tau_on 1.00)
+u13 swipe_left #4               0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.59-1.50 s dropped: below minimum amplitude (largest excursion 0.38 hand sizes)
+u13 swipe_right #1              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.46-1.84 s dropped: below minimum amplitude (largest excursion 0.25 hand sizes)
+u13 swipe_right #2              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.52-1.89 s dropped: below minimum amplitude (largest excursion 0.19 hand sizes)
+u13 swipe_right #3              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.53-2.06 s dropped: below minimum amplitude (largest excursion 0.22 hand sizes)
+u13 swipe_right #4              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.61-2.11 s dropped: below minimum amplitude (largest excursion 0.28 hand sizes)
+u13 swipe_right #5              1  swipe_right     0.70   1.69  0.65    0.99   
+u13 swipe_right #6              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.61-1.41 s dropped: below minimum amplitude (largest excursion 0.44 hand sizes); cycle 1.71-2.61 s dropped: below minimum amplitude (largest excursion 0.34 hand sizes)
+u13 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u13 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u13 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u13 thumb_down #4               0  -                  -      -     -       -   cycle 0.30-2.10 s dropped: unfinished at the end (not back at the start) (largest excursion 0.67 hand sizes)
+u13 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u13 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.14, tau_on 1.00)
+u13 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u13 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.29, tau_on 1.00)
+u99 fist #1                     0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u99 fist #2                     0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u99 fist #3                     0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u99 fist #4                     0  -                  -      -     -       -   no cycle started (peak speed 0.03, tau_on 1.00)
+u99 fist #5                     0  -                  -      -     -       -   no cycle started (peak speed 0.03, tau_on 1.00)
+u99 fist #6                     0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u99 fist #7                     0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u99 fist #8                     0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u99 no_gesture #1               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u99 no_gesture #2               0  -                  -      -     -       -   no cycle started (peak speed 0.27, tau_on 1.00)
+u99 no_gesture #3               0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u99 no_gesture #4               0  -                  -      -     -       -   cycle 0.21-2.21 s dropped: too long (over 2.0 s) (largest excursion 2.05 hand sizes)
+u99 no_gesture #5               0  -                  -      -     -       -   cycle 1.20-2.00 s dropped: below minimum amplitude (largest excursion 0.11 hand sizes); cycle 2.54-3.01 s dropped: unfinished at the end (first stroke below minimum amplitude, not back at the start, speed not below tau_off) (largest excursion 0.32 hand sizes)
+u99 no_gesture #6               0  -                  -      -     -       -   cycle 0.30-2.30 s dropped: too long (over 2.0 s) (largest excursion 2.73 hand sizes)
+u99 no_gesture #7               0  -                  -      -     -       -   cycle 0.10-2.11 s dropped: too long (over 2.0 s) (largest excursion 1.40 hand sizes)
+u99 no_gesture #8               0  -                  -      -     -       -   cycle 0.96-2.61 s dropped: below minimum amplitude (largest excursion 0.36 hand sizes)
+u99 no_gesture #9               0  -                  -      -     -       -   cycle 0.31-1.71 s dropped: no return (one-way movement) (largest excursion 0.66 hand sizes); cycle 2.96-3.01 s dropped: unfinished at the end (first stroke below minimum amplitude, not back at the start, speed not below tau_off) (largest excursion 0.16 hand sizes)
+u99 no_gesture #10              0  -                  -      -     -       -   no cycle started (peak speed 0.73, tau_on 1.00)
+u99 no_gesture #11              0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u99 no_gesture #12              0  -                  -      -     -       -   no cycle started (peak speed 0.28, tau_on 1.00)
+u99 no_gesture #13              0  -                  -      -     -       -   no cycle started (peak speed 0.25, tau_on 1.00)
+u99 no_gesture #14              0  -                  -      -     -       -   no cycle started (peak speed 0.37, tau_on 1.00)
+u99 no_gesture #15              0  -                  -      -     -       -   cycle 0.40-2.41 s dropped: too long (over 2.0 s) (largest excursion 0.64 hand sizes)
+u99 open_palm #1                0  -                  -      -     -       -   no cycle started (peak speed 0.09, tau_on 1.00)
+u99 open_palm #2                0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u99 open_palm #3                0  -                  -      -     -       -   no cycle started (peak speed 0.07, tau_on 1.00)
+u99 open_palm #4                0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u99 open_palm #5                0  -                  -      -     -       -   no cycle started (peak speed 0.03, tau_on 1.00)
+u99 open_palm #6                0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u99 open_palm #7                0  -                  -      -     -       -   no cycle started (peak speed 0.03, tau_on 1.00)
+u99 open_palm #8                0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u99 open_palm #9                0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u99 open_palm #10               0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u99 open_palm #11               0  -                  -      -     -       -   no cycle started (peak speed 0.03, tau_on 1.00)
+u99 open_palm #12               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u99 point #1                    0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u99 point #2                    0  -                  -      -     -       -   no cycle started (peak speed 0.15, tau_on 1.00)
+u99 point #3                    0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u99 point #4                    0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u99 point #5                    0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u99 point #6                    0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u99 swipe_left #1               1  swipe_left      0.80   1.66  1.28    0.87   
+u99 swipe_left #2               1  swipe_left      0.69   1.51  1.58    0.82   
+u99 swipe_left #3               1  swipe_left      0.90   1.50  1.24    0.61   
+u99 swipe_left #4               1  swipe_left      0.45   1.39  0.86    0.94   
+u99 swipe_left #5               1  swipe_left      0.56   1.50  1.06    0.94   
+u99 swipe_left #6               1  swipe_left      0.45   1.35  1.04    0.90   
+u99 swipe_left #7               1  swipe_left      0.75   2.30  0.77    1.55   
+u99 swipe_left #8               1  swipe_left      0.86   2.27  0.69    1.41   
+u99 swipe_right #1              1  swipe_right     0.50   1.79  1.05    1.30   
+u99 swipe_right #2              1  swipe_right     0.75   1.74  0.88    0.99   
+u99 swipe_right #3              0  -                  -      -     -       -   cycle 0.85-2.00 s dropped: unfinished at the end (speed not below tau_off) (largest excursion 1.10 hand sizes)
+u99 swipe_right #4              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.56-2.02 s dropped: unfinished at the end (first stroke below minimum amplitude) (largest excursion 0.42 hand sizes)
+u99 swipe_right #6              0  -                  -      -     -       -   missed: below minimum amplitude; cycle 0.45-2.02 s dropped: unfinished at the end (first stroke below minimum amplitude) (largest excursion 0.35 hand sizes)
+u99 thumb_down #1               0  -                  -      -     -       -   no cycle started (peak speed 0.12, tau_on 1.00)
+u99 thumb_down #2               0  -                  -      -     -       -   no cycle started (peak speed 0.10, tau_on 1.00)
+u99 thumb_down #3               0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u99 thumb_down #4               0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u99 thumb_down #5               0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u99 thumb_down #6               0  -                  -      -     -       -   no cycle started (peak speed 0.65, tau_on 1.00)
+u99 thumb_down #7               0  -                  -      -     -       -   no cycle started (peak speed 0.25, tau_on 1.00)
+u99 thumb_down #8               0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u99 thumb_down #9               0  -                  -      -     -       -   no cycle started (peak speed 0.41, tau_on 1.00)
+u99 thumb_down #10              0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u99 thumb_down #11              0  -                  -      -     -       -   no cycle started (peak speed 0.17, tau_on 1.00)
+u99 thumb_up #1                 0  -                  -      -     -       -   no cycle started (peak speed 0.08, tau_on 1.00)
+u99 thumb_up #2                 0  -                  -      -     -       -   no cycle started (peak speed 0.05, tau_on 1.00)
+u99 thumb_up #3                 0  -                  -      -     -       -   no cycle started (peak speed 0.06, tau_on 1.00)
+u99 thumb_up #4                 0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u99 thumb_up #5                 0  -                  -      -     -       -   no cycle started (peak speed 0.04, tau_on 1.00)
+u99 thumb_up #6                 0  -                  -      -     -       -   no cycle started (peak speed 0.18, tau_on 1.00)
+u99 thumb_up #7                 0  -                  -      -     -       -   no cycle started (peak speed 0.16, tau_on 1.00)
+u99 thumb_up #8                 0  -                  -      -     -       -   no cycle started (peak speed 0.11, tau_on 1.00)
+u99 thumb_up #9                 0  -                  -      -     -       -   no cycle started (peak speed 0.07, tau_on 1.00)
+u99 thumb_up #10                0  -                  -      -     -       -   no cycle started (peak speed 0.13, tau_on 1.00)
+u99 thumb_up #11                0  -                  -      -     -       -   no cycle started (peak speed 0.21, tau_on 1.00)
+
+Swipe clips: 39 of 96 give exactly one swipe with their own label; 57 missed, 0 wrong label or more than one swipe
+   missed: u03 swipe_left #1: below minimum amplitude
+   missed: u03 swipe_left #2: below minimum amplitude
+   missed: u03 swipe_left #3: below minimum amplitude
+   missed: u03 swipe_right #1: below minimum amplitude
+   missed: u03 swipe_right #2: below minimum amplitude
+   missed: u04 swipe_right #1: below minimum amplitude
+   missed: u04 swipe_right #2: below minimum amplitude
+   missed: u04 swipe_right #3: below minimum amplitude
+   missed: u05 swipe_left #2: no cycle started
+   missed: u05 swipe_right #1: no cycle started
+   missed: u05 swipe_right #2: below minimum amplitude
+   missed: u06 swipe_left #1: below minimum amplitude
+   missed: u06 swipe_left #2: no cycle started
+   missed: u06 swipe_left #3: no cycle started
+   missed: u06 swipe_right #1: no cycle started
+   missed: u06 swipe_right #2: no cycle started
+   missed: u06 swipe_right #3: no cycle started
+   missed: u07 swipe_left #7: too long (over 2.0 s)
+   missed: u08 swipe_right #4: too long (over 2.0 s)
+   missed: u09 swipe_left #1: below minimum amplitude
+   missed: u09 swipe_left #2: below minimum amplitude
+   missed: u09 swipe_left #3: below minimum amplitude
+   missed: u09 swipe_left #4: below minimum amplitude
+   missed: u09 swipe_left #6: below minimum amplitude
+   missed: u09 swipe_left #7: below minimum amplitude
+   missed: u09 swipe_left #8: below minimum amplitude
+   missed: u09 swipe_left #9: below minimum amplitude
+   missed: u09 swipe_left #12: below minimum amplitude
+   missed: u09 swipe_right #1: below minimum amplitude
+   missed: u09 swipe_right #6: below minimum amplitude
+   missed: u09 swipe_right #7: mostly vertical (vertical 0.55, horizontal 0.54 hand sizes)
+   missed: u09 swipe_right #10: mostly vertical (vertical 0.88, horizontal 0.69 hand sizes)
+   missed: u09 swipe_right #11: below minimum amplitude
+   missed: u09 swipe_right #12: too long (over 2.0 s)
+   missed: u11 swipe_left #2: below minimum amplitude
+   missed: u11 swipe_left #3: below minimum amplitude
+   missed: u11 swipe_left #4: below minimum amplitude
+   missed: u11 swipe_right #3: below minimum amplitude
+   missed: u12 swipe_left #1: below minimum amplitude
+   missed: u12 swipe_left #3: below minimum amplitude
+   missed: u12 swipe_left #4: hand lost
+   missed: u12 swipe_right #1: below minimum amplitude
+   missed: u12 swipe_right #2: unfinished at the end (not back at the start)
+   missed: u12 swipe_right #3: below minimum amplitude
+   missed: u12 swipe_right #4: too long (over 2.0 s)
+   missed: u13 swipe_left #1: below minimum amplitude
+   missed: u13 swipe_left #2: below minimum amplitude
+   missed: u13 swipe_left #3: no cycle started
+   missed: u13 swipe_left #4: below minimum amplitude
+   missed: u13 swipe_right #1: below minimum amplitude
+   missed: u13 swipe_right #2: below minimum amplitude
+   missed: u13 swipe_right #3: below minimum amplitude
+   missed: u13 swipe_right #4: below minimum amplitude
+   missed: u13 swipe_right #6: below minimum amplitude
+   missed: u99 swipe_right #3: unfinished at the end (speed not below tau_off)
+   missed: u99 swipe_right #4: below minimum amplitude
+   missed: u99 swipe_right #6: below minimum amplitude
+   delay from movement onset to the swipe event: median 0.99 s (range 0.61 to 1.94 s)
+   (the minimum amplitude is a calibrated value: per-user calibration (4.8) can lower it, down to 0.25)
+Static clips: 0 of 279 give a swipe
+   peak palm speed per user and gesture (hand sizes per second):
+   u01 open_palm   3 clips, peaks 0.17, 0.97, 0.60
+   u03 fist        5 clips, peaks 0.12, 0.13, 0.18, 0.13, 0.29
+   u03 open_palm   5 clips, peaks 0.20, 0.10, 0.11, 0.10, 0.21
+   u03 point       5 clips, peaks 0.61, 0.10, 0.15, 0.08, 0.10
+   u03 thumb_down  5 clips, peaks 0.84, 0.77, 0.68, 1.67, 1.07
+   u03 thumb_up    5 clips, peaks 0.23, 0.59, 0.13, 0.21, 0.45
+   u04 fist        5 clips, peaks 0.10, 0.15, 0.14, 0.16, 0.24
+   u04 open_palm   5 clips, peaks 0.15, 0.13, 0.16, 0.09, 0.33
+   u04 point       5 clips, peaks 0.18, 0.19, 0.11, 0.35, 0.27
+   u04 thumb_down  5 clips, peaks 0.41, 0.30, 0.33, 0.40, 0.53
+   u04 thumb_up    5 clips, peaks 0.20, 0.38, 0.17, 0.33, 0.36
+   u05 fist        5 clips, peaks 0.08, 0.06, 0.09, 0.05, 0.15
+   u05 open_palm   5 clips, peaks 0.06, 0.03, 0.04, 0.05, 0.02
+   u05 point       5 clips, peaks 0.04, 0.15, 0.05, 0.07, 0.07
+   u05 thumb_down  5 clips, peaks 0.96, 0.51, 0.35, 0.50, 0.66
+   u05 thumb_up    5 clips, peaks 0.27, 0.16, 0.11, 0.12, 0.18
+   u06 fist        5 clips, peaks 0.12, 0.06, 0.09, 0.12, 0.12
+   u06 open_palm   5 clips, peaks 0.05, 0.04, 0.06, 0.09, 0.10
+   u06 point       5 clips, peaks 0.05, 0.17, 0.13, 0.12, 0.06
+   u06 thumb_down  5 clips, peaks 0.26, 0.41, 0.44, 0.29, 0.30
+   u06 thumb_up    5 clips, peaks 0.32, 0.33, 0.29, 0.40, 0.52
+   u07 fist        5 clips, peaks 0.09, 0.19, 1.31, 0.13, 0.08
+   u07 open_palm   6 clips, peaks 0.06, 0.09, 0.09, 0.36, 0.08, 0.45
+   u07 thumb_up    7 clips, peaks 0.20, 0.16, 0.23, 0.36, 0.13, 0.20, 0.26
+   u08 fist        6 clips, peaks 0.12, 0.67, 2.29, 0.19, 0.22, 0.17
+   u08 open_palm   6 clips, peaks 2.64, 6.49, 0.16, 0.09, 0.06, 0.06
+   u08 point       6 clips, peaks 0.14, 0.09, 0.18, 0.14, 0.06, 0.11
+   u08 thumb_down  5 clips, peaks 6.09, 8.34, 0.27, 0.16, 2.61
+   u11 fist        4 clips, peaks 0.06, 0.21, 0.04, 0.22
+   u11 no_gesture  4 clips, peaks 0.05, 0.19, 0.08, 0.15
+   u11 open_palm   4 clips, peaks 0.05, 0.04, 0.06, 0.13
+   u11 point       4 clips, peaks 0.08, 0.05, 0.05, 0.16
+   u11 thumb_down  4 clips, peaks 0.05, 0.16, 0.12, 0.20
+   u11 thumb_up    4 clips, peaks 0.07, 0.13, 0.09, 0.14
+   u12 fist        4 clips, peaks 0.20, 0.24, 0.31, 0.22
+   u12 no_gesture  4 clips, peaks 0.13, 0.32, 0.13, 0.16
+   u12 open_palm   4 clips, peaks 0.51, 0.15, 0.13, 0.22
+   u12 point       4 clips, peaks 0.14, 0.17, 0.14, 0.38
+   u12 thumb_down  4 clips, peaks 0.39, 0.12, 0.37, 0.94
+   u12 thumb_up    4 clips, peaks 0.43, 0.37, 0.45, 0.26
+   u13 fist        4 clips, peaks 0.08, 0.19, 0.10, 0.14
+   u13 no_gesture  4 clips, peaks 0.08, 0.10, 0.11, 0.33
+   u13 open_palm   4 clips, peaks 0.07, 0.16, 0.06, 0.16
+   u13 point       4 clips, peaks 0.11, 0.09, 0.12, 0.88
+   u13 thumb_down  4 clips, peaks 0.11, 0.16, 0.10, 1.81
+   u13 thumb_up    4 clips, peaks 0.14, 0.14, 0.16, 0.29
+   u99 fist        8 clips, peaks 0.15, 0.06, 0.08, 0.03, 0.03, 0.05, 0.09, 0.05
+   u99 no_gesture  15 clips, peaks 0.16, 0.27, 0.12, 13.35, 3.11, 6.34, 10.02, 10.56, 3.33, 0.73, 0.11, 0.28, 0.25, 0.37, 2.45
+   u99 open_palm   12 clips, peaks 0.09, 0.04, 0.07, 0.04, 0.03, 0.18, 0.03, 0.12, 0.05, 0.06, 0.03, 0.16
+   u99 point       6 clips, peaks 0.17, 0.15, 0.17, 0.08, 0.08, 0.12
+   u99 thumb_down  11 clips, peaks 0.12, 0.10, 0.13, 0.05, 0.16, 0.65, 0.25, 0.08, 0.41, 0.18, 0.17
+   u99 thumb_up    11 clips, peaks 0.08, 0.05, 0.06, 0.04, 0.04, 0.18, 0.16, 0.11, 0.07, 0.13, 0.21
+
+Pause at the turning point (longest run below tau_off between the first and last frame above tau_on), and the earlier end rule 'slow for 0.2 s':
+   u03 swipe_left #1        11 frames (0.35 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u03 swipe_left #2        13 frames (0.42 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u03 swipe_left #3         9 frames (0.29 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u03 swipe_right #1        0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u03 swipe_right #2       13 frames (0.43 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u04 swipe_left #1         7 frames (0.22 s)   'slow for 0.2 s' keeps the cycle whole
+   u04 swipe_left #2        12 frames (0.40 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u04 swipe_left #3         4 frames (0.13 s)   'slow for 0.2 s' keeps the cycle whole
+   u04 swipe_right #1        7 frames (0.23 s)   'slow for 0.2 s' keeps the cycle whole
+   u04 swipe_right #2        8 frames (0.27 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u04 swipe_right #3       15 frames (0.49 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u05 swipe_left #1         6 frames (0.21 s)   'slow for 0.2 s' keeps the cycle whole
+   u05 swipe_left #2         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u05 swipe_right #1        0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u05 swipe_right #2       17 frames (0.56 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u06 swipe_left #1         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u06 swipe_left #2         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u06 swipe_left #3         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u06 swipe_right #1        0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u06 swipe_right #2        0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u06 swipe_right #3        0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u07 swipe_left #1         2 frames (0.16 s)   'slow for 0.2 s' keeps the cycle whole
+   u07 swipe_left #2         3 frames (0.19 s)   'slow for 0.2 s' keeps the cycle whole
+   u07 swipe_left #3         3 frames (0.22 s)   'slow for 0.2 s' keeps the cycle whole
+   u07 swipe_left #4         3 frames (0.19 s)   'slow for 0.2 s' keeps the cycle whole
+   u07 swipe_left #7         3 frames (0.21 s)   'slow for 0.2 s' keeps the cycle whole
+   u08 swipe_right #1        1 frames (0.06 s)   'slow for 0.2 s' keeps the cycle whole
+   u08 swipe_right #2        1 frames (0.08 s)   'slow for 0.2 s' keeps the cycle whole
+   u08 swipe_right #3        1 frames (0.06 s)   'slow for 0.2 s' keeps the cycle whole
+   u08 swipe_right #4        3 frames (0.19 s)   'slow for 0.2 s' keeps the cycle whole
+   u08 swipe_right #5        1 frames (0.06 s)   'slow for 0.2 s' keeps the cycle whole
+   u08 swipe_right #6        2 frames (0.13 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #1         4 frames (0.13 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #2        10 frames (0.32 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_left #3         8 frames (0.26 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_left #4         8 frames (0.26 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_left #5         2 frames (0.04 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #6         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #7         8 frames (0.28 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_left #8         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #9         7 frames (0.24 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_left #10        1 frames (0.03 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #11        6 frames (0.19 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #12        3 frames (0.14 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_left #13        3 frames (0.17 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #1        7 frames (0.22 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #2        7 frames (0.26 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_right #3        4 frames (0.14 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #4        9 frames (0.29 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_right #5        5 frames (0.16 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #6        1 frames (0.05 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #7        5 frames (0.17 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #8       47 frames (1.57 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u09 swipe_right #9        3 frames (0.13 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #10       2 frames (0.06 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #11       5 frames (0.16 s)   'slow for 0.2 s' keeps the cycle whole
+   u09 swipe_right #12       7 frames (0.26 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_left #1         9 frames (0.29 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_left #2         9 frames (0.31 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_left #3        10 frames (0.32 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_left #4        10 frames (0.34 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_right #1        7 frames (0.24 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_right #2        8 frames (0.29 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_right #3       10 frames (0.33 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u11 swipe_right #4        7 frames (0.23 s)   'slow for 0.2 s' keeps the cycle whole
+   u12 swipe_left #1        20 frames (0.67 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u12 swipe_left #2         9 frames (0.30 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u12 swipe_left #3         5 frames (0.49 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u12 swipe_left #4         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u12 swipe_right #1       19 frames (0.63 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u12 swipe_right #2       24 frames (0.80 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u12 swipe_right #3        4 frames (0.39 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u12 swipe_right #4        6 frames (0.58 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_left #1        14 frames (0.46 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_left #2        11 frames (0.38 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_left #3         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u13 swipe_left #4         8 frames (0.81 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_right #1       10 frames (0.33 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_right #2       13 frames (0.43 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_right #3       16 frames (0.53 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_right #4        5 frames (0.51 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_right #5        7 frames (0.70 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u13 swipe_right #6        8 frames (0.81 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u99 swipe_left #1         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_left #2         1 frames (0.05 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_left #3         0 frames (0.00 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_left #4         2 frames (0.09 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_left #5         1 frames (0.07 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_left #6         1 frames (0.05 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_left #7         9 frames (0.45 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u99 swipe_left #8         5 frames (0.32 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u99 swipe_right #1        1 frames (0.05 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_right #2        2 frames (0.09 s)   'slow for 0.2 s' keeps the cycle whole
+   u99 swipe_right #3        6 frames (0.29 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u99 swipe_right #4        7 frames (0.34 s)   'slow for 0.2 s' CUTS the cycle at the turning point
+   u99 swipe_right #6        8 frames (0.40 s)   'slow for 0.2 s' CUTS the cycle at the turning point

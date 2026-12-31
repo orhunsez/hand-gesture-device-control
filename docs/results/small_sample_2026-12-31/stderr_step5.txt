@@ -1,0 +1,22 @@
+n of empty slice
+ slice
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_smoothing.py", line 270, in <module>
+    main()
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_smoothing.py", line 231, in main
+    compare(groups)
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_smoothing.py", line 187, in compare
+    j, s, d, a = measure(filt, still, swipe)
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_smoothing.py", line 154, in measure
+    delay.append(shift_delay(t, palm_x(lm, meta), palm_x(sm, meta)))
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_smoothing.py", line 138, in shift_delay
+    error = float(np.sum((A @ np.linalg.lstsq(A, out[keep], rcond=None)[0] - out[keep]) ** 2))
+  File "C:\Users\User\Documents\hand-gesture-device-control\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 2556
+, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\hand-gesture-device-control\.venv\Lib\site-packages\numpy\linalg\_linalg.py", line 156,
+ in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

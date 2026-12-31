@@ -1,0 +1,9 @@
+n of empty slice
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_triggers.py", line 223, in <module>
+    main()
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_triggers.py", line 133, in main
+    results, classes = analyse_all(clips, args.model, args.train_user, profile)
+  File "C:\Users\User\Documents\hand-gesture-device-control\evaluation\evaluate_triggers.py", line 91, in analyse_all
+    c = own_static[g]
+KeyError: 'u99/no_gesture.json#3'

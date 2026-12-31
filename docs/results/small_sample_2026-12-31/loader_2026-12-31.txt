@@ -1,0 +1,12 @@
+﻿clips used: 279, skipped because of errors: none
+frames seen: 13749, kept as stable: 11497 (84%)
+X: (11497, 63), users: ['u01', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u11', 'u12', 'u13', 'u99']
+
+samples per gesture and user (kept / seen frames per gesture in brackets):
+gesture         u01    u03    u04    u05    u06    u07    u08    u11    u12    u13    u99   kept/seen
+fist              0    307    307    306    308    124    162    243    138    144    294   2333/2426
+no_gesture        0      0      0      0      0      0      0    363    194    212    409   1178/1814
+open_palm        59    305    300    305    307    153    136    244    144    162    436   2551/2712
+point             0    299    235    306    306      0    184    242    151    149    182   2054/2093
+thumb_down        0     26    189     80    141      0     83    244    128    142    363   1396/2305
+thumb_up          0    229    260    230    168    203      0    242    114    145    394   1985/2399

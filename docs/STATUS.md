@@ -20,12 +20,12 @@ One page in simple words. Everyone updates their own lines when a task starts or
 - The references are complete: every entry was opened, is cited and has a working link (task 4.3).
 - Report Sections 1 and 2 are drafted, and the table "Course methods in our system" is in `docs/report/04_course_methods.md` for Abidin to place in Section 4 (task 4.4).
 - `recognition/train_static.py` compares template matching with the SVM on the same frames and prints the ratio test (task 4.5).
+- The small-sample run on u11 and u12 is done (task 4.6). Six of nine steps pass. The table in `docs/RUNBOOK.md` names who fixes the rest.
 
 ## In progress
 
 - **Recordings (Berzan).** We have 277 clips from eight people. Only u99 has "no gesture" clips (15), and the four blocks are not recorded. Six new people (u11 to u16) are recorded on Dec 30; the start time is not fixed yet, so the first two people may come after 12:00.
 - **Evaluation for several people (Orhun).** The parts exist, but no script tests each person in turn.
-- **Small-sample run (Murathan, task 4.6).** The steps are in `docs/RUNBOOK.md`. The run waits for the clips of u11 and u12, the first two people in the recording calendar.
 
 ## Blocked
 
@@ -34,6 +34,9 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Experiments E3 to E8 | New recordings | Berzan | Dec 30, 2026, 18:00 |
 | Experiments E1, E5, E6, E7 and E8 | The evaluation for several people | Orhun | Dec 28, 2026 |
 | Experiment E9 | The live demo | Orhun | Dec 30, 2026, 20:00 |
+| Experiment E2 (official step 5) | `evaluate_smoothing.py` crashes on the new clips (small-sample run) | Abidin | Before the code freeze |
+| Experiment E4 (official steps 7 and 8) | `evaluate_triggers.py` crashes on the "no gesture" clips of u99 (small-sample run) | Orhun | Before the code freeze |
+| Experiments E6 to E8 | u11 and u12 are not recorded in blocks A to D (small-sample run) | Berzan | Before the official runs |
 
 ## Answers we still need
 
@@ -64,7 +67,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Abidin | 1.11 Draft report Section 4, Methodology | Jan 1, 2027 |
 | Orhun | 2.6 Evaluation for several people | Dec 28, 2026 |
 | Berzan | 3.3 Recording calendar | Dec 27, 2026, 12:00 |
-| Murathan | 4.6 Small-sample run | Dec 30, 2026, 12:00 |
+| Murathan | 4.7 Full runs, part 1: E1, E2 and E5; waits for the code freeze | Dec 31, 2026 |
 
 ## Cut so far
 
