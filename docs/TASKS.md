@@ -77,7 +77,7 @@ This area builds the swipe classifier and puts the report together. The live dem
 | 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Done | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
 | 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Done | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
 | 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Cut | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
-| 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | Not started | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
+| 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | In progress | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
 | 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
 | 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |
 | 1.14 | Slides 2 and 3 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.25 minutes. |
