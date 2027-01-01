@@ -130,7 +130,10 @@ def shift_delay(t, raw, out):
     """Delay of out behind raw in ms: the time shift of raw that fits out best (with gain and offset).
 
     Unlike the time centre of the speed, this is not pulled around by the noise of the raw signal.
+    Frames without a hand (NaN) are left out; raw is interpolated across such a gap.
     """
+    seen = ~(np.isnan(raw) | np.isnan(out))
+    t, raw, out = t[seen], raw[seen], out[seen]
     keep = t >= t[0] + 0.3                                       # every shifted time has raw data
     best = None
     for d in np.arange(-100, 301) / 1000.0:
@@ -139,6 +142,11 @@ def shift_delay(t, raw, out):
         if best is None or error < best[0]:
             best = (error, d)
     return best[1] * 1000.0
+
+
+def extent(x):
+    """Peak to peak of the frames with a hand."""
+    return np.nanmax(x) - np.nanmin(x)
 
 
 def measure(filt, still, swipe):
@@ -152,7 +160,7 @@ def measure(filt, still, swipe):
     for f, k, lm, t, meta in swipe:
         sm = filt(lm, t, meta)
         delay.append(shift_delay(t, palm_x(lm, meta), palm_x(sm, meta)))
-        amp.append(np.ptp(palm_x(sm, meta)) / np.ptp(palm_x(lm, meta)))
+        amp.append(extent(palm_x(sm, meta)) / extent(palm_x(lm, meta)))
     nan = float("nan")
     jit = (1 - np.median(jr)) * 100 if still else nan
     spd = (1 - np.percentile(np.concatenate(speed), 95) / np.percentile(np.concatenate(raw_speed), 95)) * 100 if still else nan

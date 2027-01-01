@@ -88,4 +88,14 @@ still = np.tile(clip[0], (30, 1, 1))
 sm_still = ls.smooth_clip(still, np.arange(30) * DT, W, H)
 check("a still hand keeps its stored coordinates", np.allclose(sm_still, still))
 
+# 11. The delay measure of evaluate_smoothing.py works on a clip with frames without a hand.
+import evaluate_smoothing as es
+
+t = np.arange(60) * DT
+raw = np.sin(2 * np.pi * 0.7 * t)
+late = np.sin(2 * np.pi * 0.7 * (t - 0.05))
+raw[20:24] = late[20:24] = np.nan
+check("delay of a 50 ms shift with a gap in the clip", abs(es.shift_delay(t, raw, late) - 50.0) <= 10.0)
+check("peak to peak ignores the gap", np.isclose(es.extent(np.array([1.0, np.nan, 3.0])), 2.0))
+
 print("\nAll checks passed.")
