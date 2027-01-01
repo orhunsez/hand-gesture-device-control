@@ -8,13 +8,13 @@ The system recognises gestures in a chain of stages (Figure 1). MediaPipe first 
 
 The chain has the three levels of image processing (L1). The low level is the camera picture. The mid level turns the picture into 21 points, which are then smoothed and normalised. The high level names the gesture and decides whether it becomes a command. MediaPipe is pretrained and is not our contribution; everything after it is our own code.
 
-After smoothing and normalisation the chain splits into two branches. The static branch names a hand pose in a single frame. The dynamic branch finds a movement in the stream of frames (Section 4.5) and names it (Section 4.7). Both branches end in the false-trigger prevention (Section 4.9). Calibration runs once at the start and sets thresholds (Section 4.8).
+After smoothing and normalisation the chain splits into two branches. The static branch names a hand pose in a single frame. The dynamic branch finds a movement in the stream of frames (Section 4.5) and names it (Section 4.7). Both branches end in the false-trigger prevention (Section 4.9). Calibration is designed to run once at the start and sets thresholds (Section 4.8).
 
 Figure 1 (drawn in `report/sections/04_methodology.tex`): camera picture (low level) → 21 points, smoothing, normalisation (mid level) → static branch and dynamic branch, false-trigger prevention, command (high level).
 
 ## 4.2 Finding the hand points
 
-We use the MediaPipe Hand Landmarker (Tasks API) in video mode with at most one hand. It returns the x, y and z coordinates of 21 points; x and y are relative to the width and height of the picture, and z is the depth relative to the wrist. The network is pretrained and we do not retrain it. A frame without a detected hand is stored as empty and is never filled with invented values. The picture is not mirrored before it is given to the model; only the preview that the user sees is mirrored, so x increases towards the right of the camera picture. The hand side that MediaPipe reports is not used, and the clips do not store which hand was used.
+We use the MediaPipe Hand Landmarker (Tasks API) in video mode with at most one hand (Google, Hand Landmarker guide). It returns the x, y and z coordinates of 21 points; x and y are relative to the width and height of the picture, and z is the depth relative to the wrist. The network is pretrained and we do not retrain it. A frame without a detected hand is stored as empty and is never filled with invented values. The picture is not mirrored before it is given to the model; only the preview that the user sees is mirrored, so x increases towards the right of the camera picture. The hand side that MediaPipe reports is not used, and the clips do not store which hand was used.
 
 ## 4.3 Smoothing
 
@@ -72,7 +72,20 @@ The clips carry no start and end times. The true interval of a swipe is set auto
 
 ## 4.8 Calibration
 
-At the start the user holds each static gesture once and makes one swipe in each direction. The program says which gesture to show. From the held gestures it raises the stability thresholds if the user's hand is less steady than the defaults allow, adapts the finger thresholds of the rules by at most 30 percent and may lower the confidence threshold, but not below 0.5. From the swipes it sets the start and end speed and the minimum amplitude. Every value stays between 0.5 and 2 times its default. A step fails when the shown pose looks like a different gesture. Calibration runs on recorded clips; the guided version with the camera was cut.
+Calibration is designed as a start-up step: the user holds each static gesture once and makes one swipe in each direction, and the program says which gesture to show. In our system it runs on recorded clips: clip 1 of every gesture of a user is the calibration, and the other clips of that user are used for testing (experiment E3). The guided version with the camera was cut.
+
+From the held gestures it raises the stability thresholds if the user's hand is less steady than the defaults allow, adapts the finger thresholds of the rules by at most 30 percent and may lower the confidence threshold, but not below 0.5. From the swipes it sets the start and end speed and the minimum amplitude. Every value stays between 0.5 and 2 times its default. A step fails when the shown pose looks like a different gesture; a swipe step also fails when the first stroke goes the wrong way or the movement is too slow.
+
+| Value | How it is set | Limit |
+|---|---|---|
+| Stability thresholds (palm speed, pose change) | 2 times the 99th percentile of the values while the gestures are held | Only raised, at most 2 times the default |
+| Finger thresholds of the rules | Half from the steadiest second of each held gesture of the user, half from the default | At most 30 percent from the default |
+| Confidence threshold | 10th percentile of the confidence on the frames the classifier gets right | Only lowered, not below 0.5 |
+| Swipe start speed | 0.3 times the peak speed of the slower swipe, at least 2 times the stability speed | 0.5 to 2 times the default |
+| Swipe end speed | Half of the start speed | 0.5 to 2 times the default |
+| Smallest swipe | Half of the smaller first stroke | 0.5 to 2 times the default |
+
+The learned classifier can be adapted as well: the calibration frames of the user are added to the training data of the static SVM. Experiment E3 compares the rules and the SVM with and without calibration. The swipe values change the fixed rules of Section 4.5, and the start speed also sets the speed above which a fast movement ends a hold (Section 4.9); the dynamic classifier of Section 4.7 does not use them. Without calibration every stage uses the default values, as the try-out tool does (Section 4.10).
 
 ## 4.9 False-trigger prevention
 
@@ -92,7 +105,11 @@ The stages above work frame by frame and use only past frames, except where Sect
 | Point | Scroll down |
 | Open palm | No command, display only |
 
-A try-out tool (`tools/try_live.py`) runs the whole chain on a webcam. It trains the models from the recorded clips when it starts, asks the camera for 640 × 480 pictures and runs MediaPipe in video mode on every frame. A static pose is named only if the static SVM and the static rules agree, a swipe comes from the dynamic classifier of Section 4.7, and both go through the false-trigger prevention with its default values, without calibration. The preview window shows the mirrored picture with the 21 points, the current pose and its confidence, the frame rate and the last event. By default no command is sent. With the option `--send` the tool presses the keys of the commands above: the arrow keys for the slides, the volume keys, Esc, and one step of the mouse wheel for scrolling. Thumb up, thumb down and point repeat while they are held; fist and the swipes act once. Moving the mouse into a screen corner stops the sending. No picture and no points are saved. It is a test tool and not a finished demo: it does not show the three processing levels side by side and does not measure the time of each stage.
+A try-out tool (`tools/try_live.py`) runs the whole chain on a webcam. It trains the models from the recorded clips when it starts, asks the camera for 640 × 480 pictures and runs MediaPipe in video mode on every frame. A static pose is named only if the static SVM and the static rules agree, a swipe comes from the dynamic classifier of Section 4.7, and both go through the false-trigger prevention with its default values, without calibration. A swipe command comes about 0.5 s after the hand has stopped, because only then is it clear that a pause is the end of the movement and not its turning point. The preview window shows the mirrored picture with the 21 points, the current pose and its confidence, the frame rate and the last event.
+
+By default no command is sent. With the option `--send` the tool presses the keys of the commands above: the arrow keys for the slides, the volume keys, Esc, and one step of the mouse wheel for scrolling. Thumb up, thumb down and point repeat while they are held; fist and the swipes act once. Moving the mouse into a screen corner stops the sending. No picture and no points are saved.
+
+Limits. It is a test tool and not a finished demo: it does not show the three processing levels side by side and does not measure the time of each stage. In an informal test by one person, the fist, point and thumb poses were often triggered by accident; this was not counted. The frame rate and the delay from the hand to the command have not been measured yet (experiment E9).
 
 [TBD: brightening of dark pictures, task 2.8]
 
