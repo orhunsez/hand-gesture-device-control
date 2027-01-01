@@ -2,9 +2,17 @@
 
     .venv\\Scripts\\python.exe recognition/dynamic_classifier.py
 
-In code (live demo):
+In code:
     model = SwipeClassifier().fit(dl.load_clips())
     found = model.detect(result)     # result: FrameAnalyzer.process_clip(); gives [(t_start, t_end, label)]
+
+    live = LiveSwipeDetector(model)                       # live demo, instead of SwipeSegmenter
+    r = analyzer.process(landmarks, t, width, height)     # one camera frame
+    swipe = live.update(r)                                # a LiveSwipe, or None
+    if swipe:
+        gate.on_swipe(*swipe.event())
+The live answer comes about CLOSE_GAP_S after the hand has stopped: only then is it clear that the pause
+is the end of the movement and not the turning point.
 
 Steps, with the lecture each one comes from:
   1. Segmentation: a frame is "moving" when the palm-centre speed is above MOVE_SPEED (thresholding).
@@ -34,6 +42,9 @@ with that person left out of the training; u99 (pilot) and u01 (same hand) are o
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
+from collections import deque
+from typing import NamedTuple
+
 import cv2
 import numpy as np
 from sklearn.pipeline import make_pipeline
@@ -50,6 +61,7 @@ CLOSE_GAP_S = 0.5     # pauses shorter than this are closed; longest pause at a 
 MIN_MOVE_S = 0.25     # shorter movements are jitter
 TRUTH_OFFSET = 0.15   # hand sizes; a still hand moves about 0.01
 POINTS = 16
+RATE_FRAMES = 30      # the live detector measures the frame rate on this many frames
 IOU_MIN = 0.5
 SWIPES = ("swipe_left", "swipe_right")
 NOT_SWIPE = "not_swipe"
@@ -62,6 +74,11 @@ def analyze(clip):
         clip["landmarks"], clip["times"], clip["width"], clip["height"])
 
 
+def gap_frames(t):
+    """Length of the closing in frames (odd). Pauses with fewer frames than this are closed."""
+    return int(round(CLOSE_GAP_S / np.median(np.diff(t)))) | 1
+
+
 def movements(r):
     """Candidate movements as (first frame, last frame): threshold on speed, then closing in time."""
     t = r["t"]
@@ -69,7 +86,7 @@ def movements(r):
         return []
     with np.errstate(invalid="ignore"):
         moving = (r["speed"] > MOVE_SPEED).astype(np.uint8)
-    k = int(round(CLOSE_GAP_S / np.median(np.diff(t)))) | 1          # odd length, in frames
+    k = gap_frames(t)
     padded = np.pad(moving, k)                                       # so the clip border is not "moving"
     closed = cv2.morphologyEx(padded.reshape(-1, 1), cv2.MORPH_CLOSE, np.ones((k, 1), np.uint8)).ravel()[k:-k]
     edges = np.flatnonzero(np.diff(np.concatenate([[0], closed, [0]])))
@@ -156,6 +173,55 @@ class SwipeClassifier:
         paths = np.array([features(r, a, b) for a, b in spans])
         return [(float(r["t"][a]), float(r["t"][b]), str(g))
                 for (a, b), path, g in zip(spans, paths, self.svm.predict(paths)) if g in SWIPES and returns(path)]
+
+
+class LiveSwipe(NamedTuple):
+    t: float           # when the answer was given
+    label: str
+    conf: float        # always ss.CONFIDENCE: the SVM gives no probability
+    t_start: float     # the movement itself
+    t_end: float
+
+    def event(self):
+        """(t, label, confidence): the arguments of TriggerGate.on_swipe."""
+        return self.t, self.label, self.conf
+
+
+class LiveSwipeDetector:
+    """SwipeClassifier for the camera stream: one frame at a time, past frames only. It collects the frames of
+    one movement and gives them to SwipeClassifier.detect() once the hand has been slow for gap_frames()."""
+
+    def __init__(self, model):
+        self.model = model
+        self.reset()
+
+    def reset(self):
+        self.recent = deque(maxlen=RATE_FRAMES)   # frame times, for the frame rate
+        self.frames = []                          # at rest: only the latest frame
+        self.active, self.quiet = False, 0
+
+    def update(self, frame):
+        """One result of FrameAnalyzer.process(). Returns a LiveSwipe when a swipe has ended, else None."""
+        t = float(frame["t"])
+        if self.recent and t <= self.recent[-1]:
+            return None                           # duplicate or backwards time
+        self.recent.append(t)
+        if not self.active:
+            self.frames = self.frames[-1:]        # the frame before the onset belongs to the movement
+        self.frames.append(frame)
+        if frame["speed"] > MOVE_SPEED:           # False without a hand (NaN)
+            self.active, self.quiet = True, 0
+            return None
+        self.quiet += 1
+        if not self.active or self.quiet < gap_frames(self.recent):
+            return None
+        r = {key: np.array([f[key] for f in self.frames]) for key in ("t", "speed", "present", "centre", "size")}
+        self.active = False
+        found = self.model.detect(r)
+        if not found:
+            return None
+        t_start, t_end, label = found[-1]
+        return LiveSwipe(t, label, ss.CONFIDENCE, t_start, t_end)
 
 
 def score(clip, r, detections):
