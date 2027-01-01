@@ -10,7 +10,7 @@ calibration cannot move the system far from the uncalibrated one):
   still hand: all frames of the held gestures, except deliberate movement (palm faster than the
       highest allowed v_max)
       palm speed and pose change, 99th percentile x STILL_MARGIN -> v_max, pose_max
-      (stability check of the static branch, used by the trigger gate, 4.9; live_pipeline.py)
+      (stability check of the static branch, used by the command filter, 4.9; frame_analyzer.py)
       These two are only RAISED (STILL_LIMITS): the defaults are already about twice the largest
       value on still clips, so a calmer user gains nothing from a stricter check, while a stricter
       check can break that user's real holds (on the pilot, one 2-second hold per gesture gave
@@ -19,7 +19,7 @@ calibration cannot move the system far from the uncalibrated one):
       hold, and on the pilot clips it gave thresholds that some frames of the same person's still
       clips exceed.
   held gestures: the steadiest second (STEADY_S) of each
-      finger measures -> thresholds of the rule-based classifier (RuleClassifier.fit on these frames,
+      finger measures -> thresholds of the rule-based classifier (StaticRules.fit on these frames,
       mixed BLEND : (1 - BLEND) with the population thresholds, then limited to RULE_LIMIT around them)
       confidence of a classifier on the frames it gets right -> its confidence threshold in 4.9;
       only lowered (to the CONF_PERCENTILE-th percentile), never below CONF_FLOOR
@@ -27,7 +27,7 @@ calibration cannot move the system far from the uncalibrated one):
       peak palm speed -> suggested tau_on = ON_FRACTION x the slower swipe (and at least
       2 x v_max, so a still hand and a swipe onset never overlap), tau_off = OFF_RATIO x tau_on
       first-stroke size -> suggested minimum swipe amplitude (half of the smaller swipe)
-      (for the swipe segmentation, 4.5, which is not written yet; the gate's speed gate uses tau_on)
+      (for the swipe segmentation, 4.5; the gate's speed gate uses tau_on)
   hand size in pixels -> only a warning when it is outside the range validate_dataset.py accepts
 
 Checks: every held gesture is classified with the UNCALIBRATED rules first. If most of its steady frames
@@ -37,15 +37,14 @@ are "no gesture", the step is kept with a warning: that is exactly the case cali
 A swipe whose first stroke goes the wrong way, or whose peak speed is below the lowest allowed tau_on,
 fails as well. A gesture that was not recorded keeps the defaults ("missing").
 
-Not done on purpose (TEAM_BRIEF D.4 item 14): calibration does not set the scale s, because
+Not done on purpose: calibration does not set the scale s, because
 normalisation already divides every frame by its own hand size; and there is no separate neutral-pose
 step, because the noise of a still hand is measured on the held gestures.
 
-The live, guided calibration with the camera is not written yet (postponed with the live system).
-Recorded clips work the same way:
+There is no guided calibration with the camera (it was cut). It runs on recorded clips:
 
-    .venv\\Scripts\\python.exe calibration.py --user u99                    # clip 1 of every gesture
-    .venv\\Scripts\\python.exe calibration.py --user u99 --clip 2 --save profiles/u99.json
+    .venv\\Scripts\\python.exe recognition/calibration.py --user u99                    # clip 1 of every gesture
+    .venv\\Scripts\\python.exe recognition/calibration.py --user u99 --clip 2 --save profiles/u99.json
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -59,10 +58,10 @@ import numpy as np
 
 import dataset_config as cfg
 import dataset_loader as dl
-import landmark_features as lf
-import landmark_smoothing as ls
-import rule_classifier as rc
-import train_static as ts
+import normalization as nm
+import smoothing as sg
+import static_rules as sr
+import static_classifier as sc
 import validate_dataset as vd
 
 STATIC_STEPS = [g for g, kind in cfg.GESTURES.items() if kind == "static"]
@@ -106,16 +105,16 @@ class UserProfile:
     tau_on: float = DEFAULTS["tau_on"]
     tau_off: float = DEFAULTS["tau_off"]
     swipe_min_amplitude: float = DEFAULTS["swipe_min_amplitude"]
-    rule_thr: list = field(default_factory=lambda: rc.DEFAULT_THR.tolist())
-    rule_scale: list = field(default_factory=lambda: rc.DEFAULT_SCALE.tolist())
+    rule_thr: list = field(default_factory=lambda: sr.DEFAULT_THR.tolist())
+    rule_scale: list = field(default_factory=lambda: sr.DEFAULT_SCALE.tolist())
     conf_threshold: dict = field(default_factory=lambda: dict(DEFAULTS["conf_threshold"]))
     hand_size_px: float = None
     calibrated: list = field(default_factory=list)      # names of the values calibration changed
     created: str = ""
 
     def rules(self):
-        """A RuleClassifier with this profile's finger thresholds."""
-        r = rc.RuleClassifier()
+        """A StaticRules with this profile's finger thresholds."""
+        r = sr.StaticRules()
         r.thr, r.scale = np.array(self.rule_thr, dtype=np.float64), np.array(self.rule_scale, dtype=np.float64)
         return r
 
@@ -189,13 +188,13 @@ def calibrate(segments, user="", rules=None, models=None, blend=BLEND):
 
     segments : {gesture: (landmarks (T, 21, 3) raw stored values, times (T,), width, height)} for the
                static gestures and the swipes; a gesture that is not in it keeps the defaults.
-    rules    : the population RuleClassifier (uncalibrated); default = default thresholds. It checks
+    rules    : the population StaticRules (uncalibrated); default = default thresholds. It checks
                every held gesture and is the starting point of the finger thresholds.
     models   : {name: fitted classifier} whose confidence threshold is calibrated, e.g. {"svm": svm}.
                "rules" is always included (the calibrated rules).
     Returns a Calibration (profile, step results, the accepted steady frames).
     """
-    rules = rules or rc.RuleClassifier()
+    rules = rules or sr.StaticRules()
     prof = UserProfile(user=user, rule_thr=rules.thr.tolist(), rule_scale=rules.scale.tolist(),
                        created=datetime.date.today().isoformat())
     steps, speeds, poses, sizes = [], [], [], []
@@ -207,7 +206,7 @@ def calibrate(segments, user="", rules=None, models=None, blend=BLEND):
             steps.append(StepResult(g, "missing", "not recorded: defaults kept"))
             continue
         lm, t, w, h = segments[g]
-        sm = ls.smooth_clip(lm, t, w, h)
+        sm = sg.smooth_clip(lm, t, w, h)
         present = ~np.isnan(sm[:, 0, 0])
         if present.sum() < 3:
             steps.append(StepResult(g, "fail", "hand not found: repeat this step"))
@@ -217,7 +216,7 @@ def calibrate(segments, user="", rules=None, models=None, blend=BLEND):
         if len(idx) == 0:
             steps.append(StepResult(g, "fail", "no steady stretch with the hand in every frame: repeat this step"))
             continue
-        Q = lf.normalize(sm[idx], w, h)
+        Q = nm.normalize(sm[idx], w, h)
         labels, _ = rules.predict_with_confidence(Q)
         top, share = _majority(labels)
         others = labels[(labels != g) & (labels != "no_gesture")]
@@ -235,7 +234,7 @@ def calibrate(segments, user="", rules=None, models=None, blend=BLEND):
         hold = ~np.isnan(speed) & ~np.isnan(pose) & (speed < DEFAULTS["v_max"] * LIMITS[1])
         speeds.append(speed[hold])
         poses.append(pose[hold])
-        sizes.append(lf.hand_size(sm[idx], w, h))
+        sizes.append(nm.hand_size(sm[idx], w, h))
         Qs.append(Q)
         ys.append(np.full(len(idx), g, dtype=object))
 
@@ -251,7 +250,7 @@ def calibrate(segments, user="", rules=None, models=None, blend=BLEND):
 
     # ------------------------------------------------------------ finger thresholds of the rules
     if len(ycal):
-        own = rc.RuleClassifier()
+        own = sr.StaticRules()
         own.thr, own.scale = rules.thr.copy(), rules.scale.copy()   # fingers without data keep the population value
         own.fit(Qcal, ycal)
         thr = (1 - blend) * rules.thr + blend * own.thr
@@ -282,7 +281,7 @@ def calibrate(segments, user="", rules=None, models=None, blend=BLEND):
             steps.append(StepResult(g, "missing", "not recorded: defaults kept"))
             continue
         lm, t, w, h = segments[g]
-        sm = ls.smooth_clip(lm, t, w, h)
+        sm = sg.smooth_clip(lm, t, w, h)
         if (~np.isnan(sm[:, 0, 0])).sum() < 5:
             steps.append(StepResult(g, "fail", "hand not found: repeat this step"))
             continue
@@ -328,10 +327,10 @@ def segments_from_clips(clips, user, clip=1):
 
 
 def adapted_svm(pop_Q, pop_y, pop_groups, cal_Q, cal_y, copies=1, **svm_args):
-    """The learned model adapted to one user (E3 variant): LandmarkSVM trained on the population frames
+    """The learned model adapted to one user (E3 variant): StaticClassifier trained on the population frames
     plus `copies` copies of the user's calibration frames.
 
-    Clip groups (they decide the held-out parts of the confidence calibration in LandmarkSVM): one group
+    Clip groups (they decide the held-out parts of the confidence calibration in StaticClassifier): one group
     per calibration gesture. A gesture that the population does not have at all is cut into 3 groups of
     consecutive frames instead; otherwise some held-out parts would lack it completely. Frames of one
     recording are alike, so the confidences of such a gesture come out somewhat too high.
@@ -347,7 +346,7 @@ def adapted_svm(pop_Q, pop_y, pop_groups, cal_Q, cal_y, copies=1, **svm_args):
     Q = np.concatenate([pop_Q] + [cal_Q] * copies)
     y = np.concatenate([pop_y] + [cal_y] * copies)
     groups = np.concatenate([np.asarray(pop_groups).astype(str).astype(object)] + [cal_groups] * copies)
-    return ts.LandmarkSVM(**svm_args).fit(Q, y, groups=groups)
+    return sc.StaticClassifier(**svm_args).fit(Q, y, groups=groups)
 
 
 def describe(cal):
@@ -362,8 +361,8 @@ def describe(cal):
         lines.append(f"   {name:<24} {getattr(p, name):>12.3f} {DEFAULTS[name]:>10.3f}{mark}")
     for name, value in p.conf_threshold.items():
         lines.append(f"   {'confidence ' + name:<24} {value:>12.3f} {DEFAULTS['conf_threshold'].get(name, 0.7):>10.3f}")
-    for k, f in enumerate(rc.FINGERS):
-        lines.append(f"   {'rule threshold ' + f:<24} {p.rule_thr[k]:>12.3f} {rc.DEFAULT_THR[k]:>10.3f}")
+    for k, f in enumerate(sr.FINGERS):
+        lines.append(f"   {'rule threshold ' + f:<24} {p.rule_thr[k]:>12.3f} {sr.DEFAULT_THR[k]:>10.3f}")
     if p.hand_size_px is not None:
         lines.append(f"   hand size: {p.hand_size_px:.0f} px (only used for the distance warning)")
     return "\n".join(lines)

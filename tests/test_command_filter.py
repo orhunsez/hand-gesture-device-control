@@ -1,13 +1,13 @@
-"""Checks for trigger_gate.py on made-up frame results (no camera, no classifier).
+"""Checks for command_filter.py on made-up frame results (no camera, no classifier).
 
-    .venv\\Scripts\\python.exe test_trigger_gate.py
+    .venv\\Scripts\\python.exe tests/test_command_filter.py
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
 import calibration as cal
-import trigger_gate as tg
+import command_filter as cf
 
 FPS = 20.0
 
@@ -19,7 +19,7 @@ def check(name, ok):
 
 
 def stream(*parts):
-    """parts: (label, seconds, dict of per-frame values) -> arrays for TriggerGate.run."""
+    """parts: (label, seconds, dict of per-frame values) -> arrays for CommandFilter.run."""
     labels, conf, calm, moving = [], [], [], []
     for label, seconds, kw in parts:
         n = int(round(seconds * FPS))
@@ -33,7 +33,7 @@ def stream(*parts):
 
 def run(*parts, config=None, swipes=()):
     s = stream(*parts)
-    return tg.TriggerGate(config).run(*s, swipes=swipes), s[0]
+    return cf.CommandFilter(config).run(*s, swipes=swipes), s[0]
 
 
 def kinds(events, kind=None, gesture=None):
@@ -76,7 +76,7 @@ ev, _ = run(("fist", 0.5, {}), ("no_gesture", 0.1, {}), ("fist", 0.5, {}))
 check("a 2-frame dropout inside a hold: still one press, no release", len(kinds(ev, "press")) == 1 and not kinds(ev, "release"))
 ev, _ = run(("fist", 0.5, {}), (None, 0.1, {}), ("fist", 0.5, {}))
 check("the same with the hand lost for 2 frames", len(kinds(ev, "press")) == 1 and not kinds(ev, "release"))
-ev, _ = run(("fist", 0.5, {}), ("no_gesture", 0.05, {}), ("fist", 0.5, {}), config=tg.GateConfig().without("hysteresis"))
+ev, _ = run(("fist", 0.5, {}), ("no_gesture", 0.05, {}), ("fist", 0.5, {}), config=cf.FilterConfig().without("hysteresis"))
 check("without hysteresis a 1-frame dropout gives a second press", len(kinds(ev, "press")) == 2)
 
 ev, times = run(("fist", 0.5, {}), ("no_gesture", 0.2, {}), ("fist", 0.5, {}))
@@ -116,7 +116,7 @@ ev, times = run(("no_gesture", 0.5, {}), ("fist", 1.5, {}), swipes=[(0.4, "swipe
 p = kinds(ev, "press")
 check(f"cooldown: no press until 1 s after the swipe, then N_ON frames (cooldown ends 1.40 s, press at {p[0].t:.2f} s)",
       len(p) == 1 and 1.45 <= p[0].t <= 1.55 + 1e-9)
-gate = tg.TriggerGate()
+gate = cf.CommandFilter()
 first = gate.on_swipe(0.0, "swipe_left")
 second = gate.on_swipe(0.5, "swipe_right")
 third = gate.on_swipe(1.2, "swipe_right")
@@ -125,29 +125,29 @@ check("cooldown: a second swipe within 1 s is blocked and counted, a later one p
 ev, _ = run(("fist", 1.0, {}), swipes=[(0.5, "swipe_left", 0.9)])
 check("a swipe ends a held gesture: release, then swipe",
       [(e.kind, e.gesture) for e in ev if e.kind != "repeat"] == [("press", "fist"), ("release", "fist"), ("swipe", "swipe_left")])
-check("low-confidence swipe is ignored", tg.TriggerGate().on_swipe(0.0, "swipe_left", conf=0.3) == [])
-ev, _ = run(("fist", 1.5, {}), swipes=[(0.0, "swipe_left", 0.9)], config=tg.GateConfig().without("cooldown"))
+check("low-confidence swipe is ignored", cf.CommandFilter().on_swipe(0.0, "swipe_left", conf=0.3) == [])
+ev, _ = run(("fist", 1.5, {}), swipes=[(0.0, "swipe_left", 0.9)], config=cf.FilterConfig().without("cooldown"))
 check("without cooldown the fist presses right after the swipe", kinds(ev, "press")[0].t < 0.15)
 
 # ---------------------------------------------------------------- ablation switches
-off = tg.GateConfig().without(*tg.SAFEGUARDS)
+off = cf.FilterConfig().without(*cf.SAFEGUARDS)
 ev, times = run(("fist", 0.5, {"conf": 0.1, "calm": False}), config=off)
 check("all safeguards off: press on the very first frame, even at confidence 0.1",
       kinds(ev, "press")[0].t == times[0])
-ev, _ = run(("open_palm", 0.5, {}), config=tg.GateConfig().without("confirmation"))
+ev, _ = run(("open_palm", 0.5, {}), config=cf.FilterConfig().without("confirmation"))
 check("without confirmation the open palm presses at once", kinds(ev, "press")[0].t == 0.0)
-check("without() leaves the original config unchanged", tg.GateConfig().use_cooldown and not off.use_cooldown)
+check("without() leaves the original config unchanged", cf.FilterConfig().use_cooldown and not off.use_cooldown)
 
 # ---------------------------------------------------------------- timing details
-gate = tg.TriggerGate()
+gate = cf.CommandFilter()
 for t in np.arange(0, 0.3, 0.05):
     gate.update(t, "fist", 0.9)
 burst = gate.update(2.0, "fist", 0.9)
 check("a long gap between frames gives one repeat, not a burst", len(burst) == 1)
 
 profile = cal.UserProfile(conf_threshold={"rules": 0.55, "svm": 0.6})
-c = tg.GateConfig.from_profile(profile, "rules")
+c = cf.FilterConfig.from_profile(profile, "rules")
 check("from_profile: the calibrated confidence threshold is used", c.conf_on == 0.55 and c.conf_hold == 0.5)
-check("from_profile: unknown model falls back to the default", tg.GateConfig.from_profile(profile, "mlp").conf_on == 0.7)
+check("from_profile: unknown model falls back to the default", cf.FilterConfig.from_profile(profile, "mlp").conf_on == 0.7)
 
 print("\nAll checks passed.")

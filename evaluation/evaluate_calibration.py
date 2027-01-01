@@ -1,6 +1,6 @@
-"""Experiment E3 (report section 5.5): does user calibration help?
+"""Experiment E3: does user calibration help?
 
-    .venv\\Scripts\\python.exe evaluate_calibration.py [--calib-clip 1] [--copies 1]
+    .venv\\Scripts\\python.exe evaluation/evaluate_calibration.py [--calib-clip 1] [--copies 1]
 
 For every user with at least two gestures that have two or more static clips:
   calibration = clip CALIB_CLIP of every gesture of that user (static gestures and swipes), run through
@@ -9,9 +9,9 @@ For every user with at least two gestures that have two or more static clips:
   population  = the static stable frames of all OTHER users; models are trained on them only
 Compared on the test clips (frame accuracy, clip accuracy = majority label of the clip's frames):
   rules   thresholds fitted on the population          vs  calibrated thresholds
-  svm     LandmarkSVM inv+orient +rot on the population vs  the same with the calibration frames added
+  svm     StaticClassifier inv+orient +rot on the population vs  the same with the calibration frames added
           (calibration.adapted_svm), and the population SVM with a calibrated confidence threshold
-  "passes" = share of test frames that are right AND reach the confidence threshold of the trigger gate
+  "passes" = share of test frames that are right AND reach the confidence threshold of the command filter
            (4.9), i.e. what is left for the gate; the threshold used is printed next to it
   still frames: share of the test-clip frames that the stability check calls calm (default vs calibrated
            v_max, pose_max)
@@ -31,10 +31,10 @@ import numpy as np
 
 import calibration as cal
 import dataset_loader as dl
-import hand_features as hf
-import landmark_smoothing as ls
-import rule_classifier as rc
-import train_static as ts
+import static_features as sf
+import smoothing as sg
+import static_rules as sr
+import static_classifier as sc
 
 SVM_ARGS = dict(features="invariant+orient", augment=True)
 
@@ -49,18 +49,18 @@ def clip_accuracy(truth, pred, groups):
 
 
 def clip_motion(clip):
-    sm = ls.smooth_clip(clip["landmarks"], clip["times"], clip["width"], clip["height"])
+    sm = sg.smooth_clip(clip["landmarks"], clip["times"], clip["width"], clip["height"])
     return dl.motion(sm, clip["times"], clip["width"], clip["height"])
 
 
 def run_fold(pop, test, segments, copies, user=""):
     """Train on `pop`, calibrate with `segments`, evaluate on `test`. Returns (rows, calibration)."""
-    pQ, py, pg = hf.unflatten(pop.X), pop.y, ts.clip_groups(pop)
-    tQ, ty, tg = hf.unflatten(test.X), test.y, ts.clip_groups(test)
-    rules_pop = rc.RuleClassifier().fit(pQ, py)
+    pQ, py, pg = sf.unflatten(pop.X), pop.y, sc.clip_groups(pop)
+    tQ, ty, tg = sf.unflatten(test.X), test.y, sc.clip_groups(test)
+    rules_pop = sr.StaticRules().fit(pQ, py)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")              # few clips per class: uneven folds are expected
-        svm_pop = ts.LandmarkSVM(**SVM_ARGS).fit(pQ, py, groups=pg)
+        svm_pop = sc.StaticClassifier(**SVM_ARGS).fit(pQ, py, groups=pg)
         c = cal.calibrate(segments, user=user, rules=rules_pop, models={"svm": svm_pop})
         svm_cal = cal.adapted_svm(pQ, py, pg, c.Q, c.y, copies=copies, **SVM_ARGS) if len(c.y) else svm_pop
     p = c.profile
@@ -109,7 +109,7 @@ def main():
             even = rest.clip % 2 == 0
             folds = [(rest.select(even), rest.select(~even)), (rest.select(~even), rest.select(even))]
         print(f"\n=== {u}: calibration = clip {args.calib_clip} of {sorted(segments)}; "
-              f"test = {len(set(ts.clip_groups(rest).tolist()))} other clips of {gestures}")
+              f"test = {len(set(sc.clip_groups(rest).tolist()))} other clips of {gestures}")
         print(f"    {mode}")
 
         pooled, calibs = {}, []

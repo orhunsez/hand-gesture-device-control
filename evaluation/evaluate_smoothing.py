@@ -32,15 +32,15 @@ import sys, pathlib  # the code lives in folders (see README): make them importa
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
-import landmark_features as lf
-import landmark_smoothing as ls
+import normalization as nm
+import smoothing as sg
 import validate_dataset as vd
 import view_clip
 
 PALM = [0, 5, 9, 13, 17]
 STILL = [("u99/fist.json"), ("u99/open_palm.json"), ("u99/thumb_up.json")]
 SWIPE = [("u99/swipe_left.json"), ("u99/swipe_right.json")]
-W, H = lf.DEFAULT_SIZE
+W, H = nm.DEFAULT_SIZE
 FIGURE = pathlib.Path(__file__).resolve().parents[1] / "docs" / "figures" / "fig_fourier.png"
 
 
@@ -62,7 +62,7 @@ FILTERS = [
     ("median of 5", trailing(np.median, 5)),
     ("low-pass 1 Hz", low_pass(1.0)),
     ("low-pass 4 Hz", low_pass(4.0)),
-    ("1 euro", lambda lm, t, meta: smoothed(lm, t, meta, ls.F_CMIN, ls.BETA)),
+    ("1 euro", lambda lm, t, meta: smoothed(lm, t, meta, sg.F_CMIN, sg.BETA)),
 ]
 
 
@@ -75,13 +75,13 @@ def clips(files):
 
 def smoothed(lm, t, meta, f_cmin, beta):
     w, h = meta.get("image_width"), meta.get("image_height")
-    return ls.smooth_clip(lm, t, w, h, f_cmin=f_cmin, beta=beta)
+    return sg.smooth_clip(lm, t, w, h, f_cmin=f_cmin, beta=beta)
 
 
 def jitter(lm, meta, win=5):
     w, h = meta.get("image_width"), meta.get("image_height")
-    px = lf.to_pixel_units(lm, w, h)
-    s = np.nanmedian(lf.hand_size(lm, w, h))
+    px = nm.to_pixel_units(lm, w, h)
+    s = np.nanmedian(nm.hand_size(lm, w, h))
     kern = np.ones(win) / win
     res = []
     for li in range(21):
@@ -94,8 +94,8 @@ def jitter(lm, meta, win=5):
 
 def palm_speed(lm, t, meta):
     w, h = meta.get("image_width"), meta.get("image_height")
-    px = lf.to_pixel_units(lm, w, h)
-    s = np.nanmedian(lf.hand_size(lm, w, h))
+    px = nm.to_pixel_units(lm, w, h)
+    s = np.nanmedian(nm.hand_size(lm, w, h))
     c = np.nanmean(px[:, PALM, :2], axis=1)
     v = np.linalg.norm(np.diff(c, axis=0), axis=1) / np.diff(t) / s
     return v, (t[1:] + t[:-1]) / 2
@@ -103,8 +103,8 @@ def palm_speed(lm, t, meta):
 
 def palm_x(lm, meta):
     w, h = meta.get("image_width"), meta.get("image_height")
-    px = lf.to_pixel_units(lm, w, h)
-    return np.nanmean(px[:, PALM, 0], axis=1) / np.nanmedian(lf.hand_size(lm, w, h))
+    px = nm.to_pixel_units(lm, w, h)
+    return np.nanmean(px[:, PALM, 0], axis=1) / np.nanmedian(nm.hand_size(lm, w, h))
 
 
 def time_centre(v, tm):
@@ -200,7 +200,7 @@ def compare(groups):
 def spectrum(lm, t, meta, grid):
     """Mean amplitude spectrum of the landmark x and y of a still hand, in hand sizes, on grid (Hz)."""
     w, h = meta.get("image_width"), meta.get("image_height")
-    px = lf.to_pixel_units(lm, w, h)[:, :, :2] / np.nanmedian(lf.hand_size(lm, w, h))
+    px = nm.to_pixel_units(lm, w, h)[:, :, :2] / np.nanmedian(nm.hand_size(lm, w, h))
     x = px.reshape(len(px), -1)
     line = np.polynomial.polynomial.polyfit(t, x, 1)           # remove position and slow drift
     x = x - np.polynomial.polynomial.polyval(t, line).T

@@ -13,7 +13,7 @@ import sys, pathlib  # the code lives in folders (see README): make them importa
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
-import hand_features as hf
+import static_features as sf
 
 rng = np.random.default_rng(7)
 
@@ -42,7 +42,7 @@ def make_hand(fingers="11111", thumb_up_angle=None, tilt_deg=0.0, noise=0.0, cur
     bent = CURLED if curl is None else curl
     P = np.zeros((21, 3))
     for k, name in enumerate(["index", "middle", "ring", "pinky"], start=1):
-        chain = hf.CHAINS[name]
+        chain = sf.CHAINS[name]
         base = np.array([*MCP[name], 0.0])
         P[chain[1]] = base
         d0 = base / np.linalg.norm(base)
@@ -64,8 +64,8 @@ def make_hand(fingers="11111", thumb_up_angle=None, tilt_deg=0.0, noise=0.0, cur
     if thumb_up_angle is not None:
         current = np.arctan2(THUMB_OUT[1], THUMB_OUT[0])
         target = np.arctan2(-np.cos(np.radians(thumb_up_angle)), np.sin(np.radians(thumb_up_angle)))
-        return hf.rotate(P, target - current)
-    return hf.rotate(P, np.radians(tilt_deg))
+        return sf.rotate(P, target - current)
+    return sf.rotate(P, np.radians(tilt_deg))
 
 
 def make_clip(Q, n=40, fps=20.0, size_px=100.0, wrist_px=(320.0, 330.0), jitter_px=0.3,

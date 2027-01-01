@@ -29,22 +29,22 @@ Everyone pushes and merges their own code. No approval is needed.
 
 | Files | Owner |
 |---|---|
-| `data_tools/dataset_config.py`, `data_tools/dataset_loader.py`, `data_tools/record_landmarks.py`, `data_tools/view_clip.py`, `main.py`, `requirements.txt` | Abidin |
-| `processing/landmark_smoothing.py`, `processing/landmark_features.py`, `evaluation/evaluate_smoothing.py` | Abidin |
+| `data_tools/dataset_config.py`, `data_tools/dataset_loader.py`, `data_tools/record_landmarks.py`, `data_tools/view_clip.py`, `record_menu.py`, `requirements.txt` | Abidin |
+| `processing/smoothing.py`, `processing/normalization.py`, `evaluation/evaluate_smoothing.py` | Abidin |
 | `recognition/dynamic_classifier.py` (planned) | Abidin |
-| `processing/hand_features.py`, `recognition/rule_classifier.py`, `recognition/train_static.py`, `recognition/calibration.py` | Orhun |
+| `processing/static_features.py`, `recognition/static_rules.py`, `recognition/static_classifier.py`, `recognition/calibration.py` | Orhun |
 | `runtime/`, `evaluation/evaluate_static.py`, `evaluation/evaluate_calibration.py`, `evaluation/evaluate_triggers.py` | Orhun |
 | `evaluation/evaluate_people.py`, `processing/frame_quality.py` (both planned) | Orhun |
 | `data/landmarks/`, `data_tools/validate_dataset.py` | Berzan (everyone may add new clips) |
-| `recognition/swipe_segmentation.py`, `evaluation/evaluate_segmentation.py`, `evaluation/evaluate_thresholds.py` (planned) | Berzan |
+| `recognition/dynamic_rules.py`, `evaluation/evaluate_dynamic_rules.py`, `evaluation/evaluate_thresholds.py` (planned) | Berzan |
 | `docs/results/`, `docs/RUNBOOK.md`, `docs/report/references.md` | Murathan |
 | The three Word files, `docs/STATUS.md`, `docs/ROLES.md`, `docs/TASKS.md`, `CLAUDE.md`, `README.md` | Everyone |
 | A test file in `tests/` | The owner of the file it tests |
 
 Two tasks change a file of someone else. Let the owner know; you do not have to wait for an answer:
 
-- Berzan changes `data_tools/dataset_loader.py` (Abidin) and `recognition/train_static.py` (Orhun) in task 3.5.
-- Murathan changes `recognition/train_static.py` (Orhun) in task 4.5.
+- Berzan changes `data_tools/dataset_loader.py` (Abidin) and `recognition/static_classifier.py` (Orhun) in task 3.5.
+- Murathan changes `recognition/static_classifier.py` (Orhun) in task 4.5.
 
 ## When we disagree
 

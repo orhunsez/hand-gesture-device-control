@@ -1,15 +1,15 @@
-"""Experiment E4 (report section 5.6): do the false-trigger safeguards help?
+"""Experiment E4: do the false-trigger safeguards help?
 
-    .venv\\Scripts\\python.exe evaluate_triggers.py [--model svm|rules] [--train-user u99] [--profile p.json]
+    .venv\\Scripts\\python.exe evaluation/evaluate_triggers.py [--model svm|rules] [--train-user u99] [--profile p.json]
 
-Every recorded clip is played frame by frame through the static branch (live_pipeline.FrameAnalyzer)
-and the trigger gate (trigger_gate.py), once per gate setting: all safeguards on, each one switched
+Every recorded clip is played frame by frame through the static branch (frame_analyzer.FrameAnalyzer)
+and the command filter (command_filter.py), once per gate setting: all safeguards on, each one switched
 off alone, all off. The analysis of a clip is done once; only the gate is run again per setting.
 
 Classifier: trained on the static clips of the training user. A static clip of the training user is
 analysed by a model trained WITHOUT it (clip-level folds); every other clip by a model trained on all
-of them. svm = LandmarkSVM inv+orient with rotation augmentation (the E1 recommendation), rules =
-RuleClassifier fitted on the same frames. Without --profile the default thresholds are used.
+of them. svm = StaticClassifier inv+orient with rotation augmentation (the E1 recommendation), rules =
+StaticRules fitted on the same frames. Without --profile the default thresholds are used.
 
 Measures
   static clips (the gesture is held for the whole clip, about 2 s)
@@ -21,11 +21,11 @@ Measures
               in s; the setting is 0.2 s
   swipe clips (here no static gesture should press)
     static presses per clip before the movement starts and after it
-    The dynamic branch (segmentation 4.5, classifier 4.7) is not written yet. So that the cooldown can
+    This experiment does not use the swipe finders yet. So that the cooldown can
     act, a STAND-IN swipe event is placed where a simple segmentation would end the movement: after the
-    palm speed exceeded tau_on, the first moment it has stayed below tau_off for 0.2 s (A.8), with the
+    palm speed exceeded tau_on, the first moment it has stayed below tau_off for 0.2 s, with the
     clip's own label (an oracle).
-  no_gesture clips: false presses and false actions (press + repeat) per minute. None recorded yet.
+  no_gesture clips: false presses and false actions (press + repeat) per minute.
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -37,21 +37,21 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 import calibration as cal
 import dataset_loader as dl
-import hand_features as hf
-import live_pipeline as lp
-import rule_classifier as rc
-import train_static as ts
-import trigger_gate as tg
+import static_features as sf
+import frame_analyzer as fa
+import static_rules as sr
+import static_classifier as sc
+import command_filter as cf
 
 SETTLE_S = 0.2
 
 
 def make_model(kind, Q, y, groups):
     if kind == "rules":
-        return rc.RuleClassifier().fit(Q, y)
+        return sr.StaticRules().fit(Q, y)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return ts.LandmarkSVM(features="invariant+orient", augment=True).fit(Q, y, groups=groups)
+        return sc.StaticClassifier(features="invariant+orient", augment=True).fit(Q, y, groups=groups)
 
 
 def stand_in_swipe(r, profile):
@@ -76,22 +76,22 @@ def stand_in_swipe(r, profile):
 def analyse_all(clips, kind, train_user, profile, folds=5, seed=0):
     """FrameAnalyzer output for every clip: {(file, clip): result}."""
     ds, _ = dl.load_static(users=[train_user])
-    Q, y, groups = hf.unflatten(ds.X), ds.y, ts.clip_groups(ds)
+    Q, y, groups = sf.unflatten(ds.X), ds.y, sc.clip_groups(ds)
     out = {}
     key = lambda c: f"{c['file']}#{c['clip']}"
-    own_static = {key(c): c for c in clips if c["user"] == train_user and c["gesture"] in tg.STATIC}
+    own_static = {key(c): c for c in clips if c["user"] == train_user and c["gesture"] in cf.STATIC}
     cv = StratifiedGroupKFold(n_splits=folds, shuffle=True, random_state=seed)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UserWarning)
         splits = list(cv.split(Q, y, groups))
     for tr, te in splits:
         model = make_model(kind, Q[tr], y[tr], groups[tr])
-        analyzer = lp.FrameAnalyzer(model, profile)
+        analyzer = fa.FrameAnalyzer(model, profile)
         for g in sorted(set(groups[te].tolist())):
             c = own_static[g]
             out[g] = analyzer.process_clip(c["landmarks"], c["times"], c["width"], c["height"])
     model = make_model(kind, Q, y, groups)
-    analyzer = lp.FrameAnalyzer(model, profile)
+    analyzer = fa.FrameAnalyzer(model, profile)
     for c in clips:
         if key(c) not in out:
             out[key(c)] = analyzer.process_clip(c["landmarks"], c["times"], c["width"], c["height"])
@@ -99,11 +99,11 @@ def analyse_all(clips, kind, train_user, profile, folds=5, seed=0):
 
 
 def gate_settings(profile, kind):
-    base = tg.GateConfig.from_profile(profile, kind)
+    base = cf.FilterConfig.from_profile(profile, kind)
     settings = {"all on": base}
-    for s in tg.SAFEGUARDS:
+    for s in cf.SAFEGUARDS:
         settings[f"without {s}"] = base.without(s)
-    settings["all off"] = base.without(*tg.SAFEGUARDS)
+    settings["all off"] = base.without(*cf.SAFEGUARDS)
     return settings
 
 
@@ -132,16 +132,16 @@ def main():
     clips = dl.load_clips()
     results, classes = analyse_all(clips, args.model, args.train_user, profile)
     key = lambda c: f"{c['file']}#{c['clip']}"
-    static = [c for c in clips if c["gesture"] in tg.STATIC]
-    swipes = [c for c in clips if c["gesture"] in tg.DYNAMIC]
+    static = [c for c in clips if c["gesture"] in cf.STATIC]
+    swipes = [c for c in clips if c["gesture"] in cf.DYNAMIC]
     negatives = [c for c in clips if c["gesture"] == "no_gesture"]
     stand_in = {key(c): stand_in_swipe(results[key(c)], profile) for c in swipes}
     print(f"Model: {args.model}, trained on {args.train_user} ({classes}); thresholds: "
           f"{'profile ' + args.profile if args.profile else 'defaults (no calibration)'}")
     print(f"Clips: {len(static)} static, {len(swipes)} swipe, {len(negatives)} no_gesture")
-    print(f"Gate: N_ON {tg.N_ON} frames, open-palm wait {tg.HOLD_S['open_palm']} s, repeat every {tg.REPEAT_S} s, "
-          f"conf_on {tg.GateConfig.from_profile(profile, args.model).conf_on:.2f}, "
-          f"conf_hold {tg.CONF_HOLD}, {tg.DROP_FRAMES} frames tolerated, swipe cooldown {tg.SWIPE_COOLDOWN_S} s")
+    print(f"Gate: N_ON {cf.N_ON} frames, open-palm wait {cf.HOLD_S['open_palm']} s, repeat every {cf.REPEAT_S} s, "
+          f"conf_on {cf.FilterConfig.from_profile(profile, args.model).conf_on:.2f}, "
+          f"conf_hold {cf.CONF_HOLD}, {cf.DROP_FRAMES} frames tolerated, swipe cooldown {cf.SWIPE_COOLDOWN_S} s")
     found = [v for v in stand_in.values() if v[0] is not None]
     print(f"Stand-in swipe events: {len(found)} of {len(swipes)} swipe clips reach tau_on {profile.tau_on:.2f}")
 
@@ -150,7 +150,7 @@ def main():
     print(header)
     per_gesture = {}
     for name, config in gate_settings(profile, args.model).items():
-        gate = tg.TriggerGate(config)
+        gate = cf.CommandFilter(config)
         hits, wrong, extra, lat, gaps = [], [], [], [], []
         for c in static:
             r = results[key(c)]
@@ -191,7 +191,7 @@ def main():
         print(f"   {u:<6} {g:<12} {len(h):>5} {np.mean(h) * 100:>5.0f}% {lat_txt:>11} {int(np.sum(w)):>14}")
 
     print("\nAll safeguards on, swipe clips one by one (static presses that should not happen):")
-    gate = tg.TriggerGate(gate_settings(profile, args.model)["all on"])
+    gate = cf.CommandFilter(gate_settings(profile, args.model)["all on"])
     for c in swipes:
         r = results[key(c)]
         onset, t_event = stand_in[key(c)]
@@ -208,7 +208,7 @@ def main():
         minutes = sum(results[key(c)]["t"][-1] - results[key(c)]["t"][0] for c in negatives) / 60
         print(f"\nno_gesture: {len(negatives)} clips, {minutes:.2f} minutes")
         for name, config in gate_settings(profile, args.model).items():
-            gate = tg.TriggerGate(config)
+            gate = cf.CommandFilter(config)
             presses = actions = 0
             for c in negatives:
                 r = results[key(c)]

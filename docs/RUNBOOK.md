@@ -73,12 +73,12 @@ Run the steps in this order. Every step writes one text file. The file name hold
 | 1 | `.venv\Scripts\python.exe data_tools/validate_dataset.py > "docs/results/validation_$d.txt"` | `docs/results/validation_$d.txt` | **Pass:** the only ERROR lines are the three known ones: `u07/swipe_left` clips 5 and 6, and `u99/swipe_right` clip 5. **Fail:** any other ERROR line. |
 | 2 | `.venv\Scripts\python.exe data_tools/dataset_loader.py > "docs/results/loader_$d.txt"` | `docs/results/loader_$d.txt` | **Pass:** the first line says "skipped because of errors: none", and the line "static gestures with no data yet" is gone. **Fail:** otherwise. Today the line is still there, because there are no "no gesture" clips. |
 | 3 | `.venv\Scripts\python.exe evaluation/evaluate_static.py --train-user u99 > "docs/results/e1_static_u99_$d.txt"` | `docs/results/e1_static_u99_$d.txt` | **Pass:** the parts 1) to 4) are all there, and the "rules" row in part 1 shows no wrong answers for the five hand poses. Entries that start with `no_gesture->` do not count. **Fail:** otherwise. Today the row shows 24 wrong frames, all of them `no_gesture->`. |
-| 4 | `.venv\Scripts\python.exe recognition/train_static.py > "docs/results/e1_svm_raw63_u99_$d.txt"` | `docs/results/e1_svm_raw63_u99_$d.txt` | **Pass:** the parts 1) to 3) are all there. **Fail:** otherwise. |
+| 4 | `.venv\Scripts\python.exe recognition/static_classifier.py > "docs/results/e1_svm_raw63_u99_$d.txt"` | `docs/results/e1_svm_raw63_u99_$d.txt` | **Pass:** the parts 1) to 3) are all there. **Fail:** otherwise. |
 | 5 | `.venv\Scripts\python.exe evaluation/evaluate_smoothing.py > "docs/results/e2_smoothing_$d.txt"` | `docs/results/e2_smoothing_$d.txt` | **Pass:** the last line starts with "Provisional choice". **Fail:** the last line says "No setting met the rule." |
 | 6 | `.venv\Scripts\python.exe evaluation/evaluate_calibration.py --calib-clip 1 > "docs/results/e3_calibration_clip1_$d.txt"` | `docs/results/e3_calibration_clip1_$d.txt` | **Pass:** one block that starts with "===" for each person except u01, and no "PILOT MODE" line. Today that is seven blocks. **Fail:** otherwise. |
 | 7 | `.venv\Scripts\python.exe evaluation/evaluate_triggers.py --model svm --train-user u99 > "docs/results/e4_triggers_svm_u99_$d.txt"` | `docs/results/e4_triggers_svm_u99_$d.txt` | **Pass:** the line "Clips:" shows more than 0 no_gesture clips, and the last part gives minutes for them. **Fail:** 0 no_gesture. Today it is 0. |
 | 8 | `.venv\Scripts\python.exe evaluation/evaluate_triggers.py --model rules --train-user u99 > "docs/results/e4_triggers_rules_u99_$d.txt"` | `docs/results/e4_triggers_rules_u99_$d.txt` | Same check as step 7. |
-| 9 | `.venv\Scripts\python.exe evaluation/evaluate_segmentation.py > "docs/results/e5_swipes_rules_amp05_$d.txt"` | `docs/results/e5_swipes_rules_amp05_$d.txt` | **Pass:** there is a line "Swipe clips: X of Y", and Y is the number of swipe clips in step 1 minus the swipe clips with an ERROR. Today it is 23 of 45. **Fail:** otherwise. |
+| 9 | `.venv\Scripts\python.exe evaluation/evaluate_dynamic_rules.py > "docs/results/e5_swipes_rules_amp05_$d.txt"` | `docs/results/e5_swipes_rules_amp05_$d.txt` | **Pass:** there is a line "Swipe clips: X of Y", and Y is the number of swipe clips in step 1 minus the swipe clips with an ERROR. Today it is 23 of 45. **Fail:** otherwise. |
 
 After each step Murathan adds a row to the run log in the [plan and schedule](<Hand Gesture Recognition plan and schedule.docx>): date, commit, command, output file and main numbers.
 
@@ -135,11 +135,11 @@ A test of every command before the official runs, on the clips of the first two 
 | 1 | `data_tools/validate_dataset.py` | Berzan | Pass: only the three known ERROR lines | – |
 | 2 | `data_tools/dataset_loader.py` | Abidin | Pass: no clip skipped, u11, u12 and u13 are in the users list, no line "static gestures with no data yet" | – |
 | 3 | `evaluation/evaluate_static.py` | Orhun | Pass: parts 1) to 4), all wrong answers of the rules start with `no_gesture->` | – |
-| 4 | `recognition/train_static.py` | Orhun | Pass: parts 1) to 4) | – |
+| 4 | `recognition/static_classifier.py` | Orhun | Pass: parts 1) to 4) | – |
 | 5 | `evaluation/evaluate_smoothing.py` | Abidin | **Fail.** Crashes in the FAR part with `LinAlgError: SVD did not converge` in `shift_delay`. Probably a swipe clip with frames without a hand: `palm_x` gives NaN there. See `stderr_step5.txt`. | Abidin |
 | 6 | `evaluation/evaluate_calibration.py` | Orhun | Pass: ten blocks, one for each person except u01 and u09 (u09 has swipes only), no "PILOT MODE" | – |
 | 7, 8 | `evaluation/evaluate_triggers.py` | Orhun | **Fail.** Both crash with `KeyError: 'u99/no_gesture.json#3'` in `analyse_all`: the loader gives the "no gesture" clips of u99, but `own_static` holds only the five poses. Not caused by the new clips. See `stderr_step7.txt`. | Orhun |
-| 9 | `evaluation/evaluate_segmentation.py` | Berzan | Pass: "Swipe clips: 39 of 96"; 96 = 99 swipe clips minus the 3 with an ERROR | – |
+| 9 | `evaluation/evaluate_dynamic_rules.py` | Berzan | Pass: "Swipe clips: 39 of 96"; 96 = 99 swipe clips minus the 3 with an ERROR | – |
 
 The output is in `docs/results/small_sample_2026-12-31/`. The two people have 32 clips each, not the 90 of the recording calendar; this is not a check of the runbook, but blocks B to D need it.
 

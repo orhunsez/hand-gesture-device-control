@@ -1,6 +1,6 @@
 """Checks for calibration.py on made-up clips (synthetic_hand.py).
 
-    .venv\\Scripts\\python.exe test_calibration.py
+    .venv\\Scripts\\python.exe tests/test_calibration.py
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 import calibration as cal
-import rule_classifier as rc
+import static_rules as sr
 from synthetic_hand import SHAPES, make_clip, make_hand, swipe_path
 
 
@@ -97,7 +97,7 @@ check("hand never found: the step fails", status(cal.calibrate(seg), "fist") == 
 stiff = (0.7, 0.8, 0.5)                                          # sum 2.0 rad instead of 4.0
 c = cal.calibrate(full_session(curl=stiff))
 fist_Q = c.Q[c.y == "fist"]
-before = rc.RuleClassifier().predict(fist_Q)
+before = sr.StaticRules().predict(fist_Q)
 after = c.profile.rules().predict(fist_Q)
 check(f"stiff fingers: uncalibrated rules miss the fist (fist in {np.mean(before == 'fist') * 100:.0f}% of frames)",
       np.mean(before == "fist") < 0.5 and status(c, "fist") == "warn")
@@ -105,7 +105,7 @@ check(f"stiff fingers: calibrated rules recognise it (fist in {np.mean(after == 
       np.mean(after == "fist") > 0.9 and "rule_thr" in c.profile.calibrated)
 thr = np.array(c.profile.rule_thr)
 check("stiff fingers: every finger threshold stays within RULE_LIMIT of the population threshold",
-      np.all(np.abs(thr - rc.DEFAULT_THR) <= cal.RULE_LIMIT * rc.DEFAULT_THR + 1e-9))
+      np.all(np.abs(thr - sr.DEFAULT_THR) <= cal.RULE_LIMIT * sr.DEFAULT_THR + 1e-9))
 check("stiff fingers: the open palm is still recognised after calibration",
       np.mean(c.profile.rules().predict(c.Q[c.y == "open_palm"]) == "open_palm") > 0.9)
 
@@ -114,7 +114,7 @@ check("stiff fingers: the open palm is still recognised after calibration",
 class FixedConfidence:
     """Labels from the default rules, a fixed confidence."""
     def __init__(self, value):
-        self.value, self.rules = value, rc.RuleClassifier()
+        self.value, self.rules = value, sr.StaticRules()
 
     def predict_with_confidence(self, Q):
         labels = self.rules.predict(Q)
@@ -155,8 +155,8 @@ check("hand too small (30 px): distance warning", any(s.step == "hand size" and 
 # ---------------------------------------------------------------- steadiest stretch
 lm, t = make_clip(make_hand(**SHAPES["fist"]), n=40, shift_x=np.concatenate([np.linspace(0, 1.5, 15), np.full(25, 1.5)]))
 import dataset_loader as dl
-import landmark_smoothing as ls
-sm = ls.smooth_clip(lm, t)
+import smoothing as sg
+sm = sg.smooth_clip(lm, t)
 idx = cal.steadiest(*dl.motion(sm, t), t)
 check("steadiest(): the stretch lies in the still part after the movement", len(idx) >= 15 and idx[0] >= 15)
 
@@ -191,7 +191,7 @@ from unittest import mock
 
 from sklearn.model_selection import StratifiedGroupKFold
 
-import train_static as ts
+import static_classifier as sc
 
 
 def class_layout(seed):
@@ -223,27 +223,27 @@ bad = list(BadFirstSplit(n_splits=3, shuffle=True, random_state=0).split(np.zero
 check("calibration folds: the first split of the test (seed 0, 3 parts) leaves a class out",
       any(set(y_l[tr].tolist()) != {"a", "b", "c"} for tr, _ in bad))
 err = io.StringIO()
-with contextlib.redirect_stderr(err), mock.patch.object(ts, "StratifiedGroupKFold", BadFirstSplit):
-    cv = ts.calibration_folds(np.zeros((len(y_l), 1)), y_l, g_l, 3, 0)
+with contextlib.redirect_stderr(err), mock.patch.object(sc, "StratifiedGroupKFold", BadFirstSplit):
+    cv = sc.calibration_folds(np.zeros((len(y_l), 1)), y_l, g_l, 3, 0)
 check("calibration folds: every training part has every class", all(set(y_l[tr].tolist()) == {"a", "b", "c"} for tr, _ in cv))
 check("calibration folds: a warning is printed to stderr (not warnings.warn, which callers may silence)",
-      "WARNING LandmarkSVM" in err.getvalue())
+      "WARNING StaticClassifier" in err.getvalue())
 check("calibration folds: the held-out parts are whole clips",
       all(not (set(g_l[tr].tolist()) & set(g_l[te].tolist())) for tr, te in cv))
 
 err = io.StringIO()
-with contextlib.redirect_stderr(err), mock.patch.object(ts, "StratifiedGroupKFold", BadFirstSplit):
+with contextlib.redirect_stderr(err), mock.patch.object(sc, "StratifiedGroupKFold", BadFirstSplit):
     svm_Q = np.stack([make_hand(**SHAPES[{"a": "fist", "b": "open_palm", "c": "thumb_up"}[c]], noise=0.02) for c in y_l])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        svm = ts.LandmarkSVM(features="invariant+orient").fit(svm_Q, y_l, g_l)
-check("LandmarkSVM.fit with that layout: the class with 3 clips is predicted, the warning survives warnings filters",
-      np.mean(svm.predict(svm_Q[y_l == "c"]) == "c") > 0.95 and "WARNING LandmarkSVM" in err.getvalue())
+        svm = sc.StaticClassifier(features="invariant+orient").fit(svm_Q, y_l, g_l)
+check("StaticClassifier.fit with that layout: the class with 3 clips is predicted, the warning survives warnings filters",
+      np.mean(svm.predict(svm_Q[y_l == "c"]) == "c") > 0.95 and "WARNING StaticClassifier" in err.getvalue())
 
 y_one = np.array(["a"] * 10 + ["b"] * 10 + ["c"] * 6)                  # class c: a single clip
 g_one = np.array([0] * 5 + [1] * 5 + [2] * 5 + [3] * 5 + [4] * 6)
 try:
-    ts.calibration_folds(np.zeros((26, 1)), y_one, g_one, 3, 0)
+    sc.calibration_folds(np.zeros((26, 1)), y_one, g_one, 3, 0)
     one_clip_error = ""
 except ValueError as e:
     one_clip_error = str(e)

@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import landmark_features as lf, landmark_smoothing as ls, view_clip
+import normalization as nm, smoothing as sg, view_clip
 plt.rcParams["font.family"] = "serif"; plt.rcParams["font.serif"] = ["Times New Roman", "DejaVu Serif"]
 plt.rcParams["mathtext.fontset"] = "stix"
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
@@ -20,8 +20,8 @@ fig.savefig(OUT / "eq_speed.png", dpi=300); plt.close(fig)
 
 def speed(f, k):
     lm, t, meta = view_clip.load_clip(f, k)
-    lm = ls.smooth_clip(lm.astype(float), t.astype(float), 640, 480); t = t.astype(float)
-    px = lf.to_pixel_units(lm, 640, 480); s = np.nanmedian(lf.hand_size(lm, 640, 480))
+    lm = sg.smooth_clip(lm.astype(float), t.astype(float), 640, 480); t = t.astype(float)
+    px = nm.to_pixel_units(lm, 640, 480); s = np.nanmedian(nm.hand_size(lm, 640, 480))
     c = np.nanmean(px[:, PALM, :2], axis=1)
     return t[1:], np.linalg.norm(np.diff(c, axis=0), axis=1) / np.diff(t) / s
 fig, ax = plt.subplots(figsize=(6.5, 2.4))

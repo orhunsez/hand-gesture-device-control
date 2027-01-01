@@ -1,8 +1,8 @@
-"""Experiment E1 (report section 5.3): rule-based baseline versus learned static classifiers.
+"""Experiment E1: rule-based baseline versus learned static classifiers.
 
-    .venv\\Scripts\\python.exe evaluate_static.py
+    .venv\\Scripts\\python.exe evaluation/evaluate_static.py
 
-Methods (all take normalised landmarks; see rule_classifier.py, hand_features.py, train_static.py):
+Methods (all take normalised landmarks; see static_rules.py, static_features.py, static_classifier.py):
     rules                     finger extended / bent + thumb direction, thresholds fitted on training data
     svm raw63                 the first classifier: SVM on the 63 normalised coordinates
     svm raw63 +rot            the same, trained with randomly turned copies of fist / open palm / point
@@ -32,17 +32,17 @@ import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
 import dataset_loader as dl
-import hand_features as hf
-import rule_classifier as rc
-import train_static as ts
+import static_features as sf
+import static_rules as sr
+import static_classifier as sc
 
 METHODS = {
-    "rules": lambda: rc.RuleClassifier(),
-    "svm raw63": lambda: ts.LandmarkSVM(features="raw63"),
-    "svm raw63 +rot": lambda: ts.LandmarkSVM(features="raw63", augment=True),
-    "svm invariant": lambda: ts.LandmarkSVM(features="invariant"),
-    "svm inv+orient": lambda: ts.LandmarkSVM(features="invariant+orient"),
-    "svm inv+orient +rot": lambda: ts.LandmarkSVM(features="invariant+orient", augment=True),
+    "rules": lambda: sr.StaticRules(),
+    "svm raw63": lambda: sc.StaticClassifier(features="raw63"),
+    "svm raw63 +rot": lambda: sc.StaticClassifier(features="raw63", augment=True),
+    "svm invariant": lambda: sc.StaticClassifier(features="invariant"),
+    "svm inv+orient": lambda: sc.StaticClassifier(features="invariant+orient"),
+    "svm inv+orient +rot": lambda: sc.StaticClassifier(features="invariant+orient", augment=True),
 }
 ANGLES = [-90, -60, -30, 0, 30, 60, 90]
 THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.9]
@@ -66,7 +66,7 @@ def finger_pattern(Q, rules):
 
 def cross_validation(ds, n_splits, seed):
     """Tests 1 and 2. Returns {method: {"angle": (truth, pred, conf, groups) per angle}}."""
-    Q, y, groups = hf.unflatten(ds.X), ds.y, ts.clip_groups(ds)
+    Q, y, groups = sf.unflatten(ds.X), ds.y, sc.clip_groups(ds)
     cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
     out = {m: {a: ([], [], [], []) for a in ANGLES} for m in METHODS}
     with warnings.catch_warnings():
@@ -76,8 +76,8 @@ def cross_validation(ds, n_splits, seed):
         for name, make in METHODS.items():
             model = make().fit(Q[tr], y[tr], groups=groups[tr])
             for a in ANGLES:
-                idx = te if a == 0 else te[np.isin(y[te], list(hf.ORIENTATION_FREE))]
-                Qt = Q[idx] if a == 0 else hf.rotate(Q[idx], np.radians(a))
+                idx = te if a == 0 else te[np.isin(y[te], list(sf.ORIENTATION_FREE))]
+                Qt = Q[idx] if a == 0 else sf.rotate(Q[idx], np.radians(a))
                 pred, conf = model.predict_with_confidence(Qt)
                 for lst, val in zip(out[name][a], (y[idx], pred, conf, groups[idx])):
                     lst.append(val)
@@ -96,7 +96,7 @@ def main():
     others = sorted(set(ds_all.user.tolist()) - {args.train_user})
     classes = sorted(set(train.y.tolist()))
     print(f"Training user {args.train_user}: {len(train)} stable frames, "
-          f"{len(set(ts.clip_groups(train).tolist()))} clips, classes {classes}")
+          f"{len(set(sc.clip_groups(train).tolist()))} clips, classes {classes}")
     print(f"Other user ids: {others or 'none'}")
     print("Note: the rules can also answer point and no_gesture, which are not in this data; such answers count as wrong.")
 
@@ -112,7 +112,7 @@ def main():
         print(f"   {name:<22} {np.mean(pred == truth) * 100:>7.1f}% {clip_majority_accuracy(truth, pred, groups) * 100:>7.1f}%"
               f"   wrong: {errors}")
 
-    free = sorted(set(classes) & hf.ORIENTATION_FREE)
+    free = sorted(set(classes) & sf.ORIENTATION_FREE)
     print(f"\n2) Rotation stress test: test frames of {free} turned by a fixed angle (frame accuracy)")
     print(f"   {'method':<22}" + "".join(f"{a:>+5d} deg" for a in ANGLES))
     for name in METHODS:
@@ -129,7 +129,7 @@ def main():
             print(f"   {name:<22} 0 wrong")
 
     # ------------------------------------------------------------------ test 3
-    Qtr, ytr, gtr = hf.unflatten(train.X), train.y, ts.clip_groups(train)
+    Qtr, ytr, gtr = sf.unflatten(train.X), train.y, sc.clip_groups(train)
     models = {name: make().fit(Qtr, ytr, groups=gtr) for name, make in METHODS.items()}
     print(f"\nFitted rule thresholds (all of {args.train_user}):\n   " + models["rules"].describe().replace("\n", "\n   "))
     session = {}
@@ -141,7 +141,7 @@ def main():
         print(f"   {'clip':<22} {'tilt':>5} {'fingers':>8}  " + "".join(f"{short[n]:>19}" for n in METHODS))
         for u in others:
             sub = ds_all.select(ds_all.user == u)
-            Qs = hf.unflatten(sub.X)
+            Qs = sf.unflatten(sub.X)
             preds = {name: m.predict_with_confidence(Qs) for name, m in models.items()}
             session[u] = (sub, preds)
             for g in sorted(set(sub.y.tolist())):
@@ -153,7 +153,7 @@ def main():
                         k = counts.argmax()
                         cells.append(f"{labels[k]} {counts[k] / m.sum() * 100:.0f}%")
                     head = f"{u} {g} #{c} ({m.sum()})"
-                    print(f"   {head:<22} {np.median(hf.tilt_deg(Qs[m])):>5.0f} {finger_pattern(Qs[m], models['rules']):>8}  "
+                    print(f"   {head:<22} {np.median(sf.tilt_deg(Qs[m])):>5.0f} {finger_pattern(Qs[m], models['rules']):>8}  "
                           + "".join(f"{cell:>19}" for cell in cells))
             print(f"   frame accuracy against the RECORDED labels of {u}: " + ", ".join(
                 f"{short[n]} {np.mean(preds[n][0] == sub.y) * 100:.0f}%" for n in METHODS))

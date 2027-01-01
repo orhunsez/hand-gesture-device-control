@@ -1,11 +1,11 @@
-"""Swipe segmentation (report section 4.5) on the recorded clips.
+"""The fixed swipe rules (dynamic_rules.py, report section 4.5) on the recorded clips.
 
-    .venv\\Scripts\\python.exe evaluate_segmentation.py                       # minimum amplitude from DEFAULTS
-    .venv\\Scripts\\python.exe evaluate_segmentation.py --min-amplitude 0.3   # what a lower minimum would change
+    .venv\\Scripts\\python.exe evaluation/evaluate_dynamic_rules.py                       # minimum amplitude from DEFAULTS
+    .venv\\Scripts\\python.exe evaluation/evaluate_dynamic_rules.py --min-amplitude 0.3   # what a lower minimum would change
 
 Every clip that has no validator ERROR (as in dataset_loader.py) is played frame by frame through the
-static-branch analysis (live_pipeline.FrameAnalyzer: smoothing, palm-centre speed; the classifier output
-is not used here) and the swipe segmenter (swipe_segmentation.py). Thresholds: calibration.DEFAULTS
+static-branch analysis (frame_analyzer.FrameAnalyzer: smoothing, palm-centre speed; the classifier output
+is not used here) and the swipe segmenter (dynamic_rules.py). Thresholds: calibration.DEFAULTS
 (no calibration); --min-amplitude replaces only swipe_min_amplitude, for this evaluation.
 
 Expected: every swipe clip gives exactly one swipe with its own label; a clip of a static gesture gives
@@ -13,7 +13,7 @@ none. Per clip it prints the number of swipes, label, onset (first frame above t
 event), first-stroke amplitude and the delay from onset to event; a clip without a swipe gets the reason
 (the cycle that was started and why it was dropped, or the peak speed when no cycle started).
 
-Pilot finding (A.8): for every swipe clip it also prints the longest stretch below tau_off between the
+Pilot finding: for every swipe clip it also prints the longest stretch below tau_off between the
 first and the last frame above tau_on (the pause at the turning point), and whether the earlier end rule
 "slow for 0.2 s" (evaluate_triggers.stand_in_swipe) would end the cycle while the hand is still moving.
 """
@@ -27,10 +27,10 @@ import numpy as np
 import calibration as cal
 import dataset_loader as dl
 import evaluate_triggers as et
-import live_pipeline as lp
-import rule_classifier as rc
-import swipe_segmentation as ss
-import trigger_gate as tg
+import frame_analyzer as fa
+import static_rules as sr
+import dynamic_rules as dr
+import command_filter as cf
 
 
 def longest_slow_run(r, profile):
@@ -73,25 +73,25 @@ def main():
         profile = dataclasses.replace(profile, swipe_min_amplitude=args.min_amplitude)
 
     clips = dl.load_clips()
-    analyzer = lp.FrameAnalyzer(rc.RuleClassifier(), profile)
+    analyzer = fa.FrameAnalyzer(sr.StaticRules(), profile)
     print(f"Thresholds: tau_on {profile.tau_on:.2f}, tau_off {profile.tau_off:.2f} hand sizes per second, "
           f"minimum amplitude {profile.swipe_min_amplitude:.2f} hand sizes"
           f"{' (--min-amplitude)' if args.min_amplitude is not None else ' (calibration.DEFAULTS)'}")
-    print(f"Segmenter: return within {ss.RETURN_TOL} hand sizes (and {ss.RETURN_FRACTION} of the excursion), "
-          f"reject when slow {ss.STILL_REJECT_S} s without return, duration {ss.MIN_DURATION_S} to "
-          f"{ss.MAX_DURATION_S} s, vertical/horizontal <= {ss.VERTICAL_MAX}, at most {ss.MAX_LOST_FRAMES} lost frames")
+    print(f"Segmenter: return within {dr.RETURN_TOL} hand sizes (and {dr.RETURN_FRACTION} of the excursion), "
+          f"reject when slow {dr.STILL_REJECT_S} s without return, duration {dr.MIN_DURATION_S} to "
+          f"{dr.MAX_DURATION_S} s, vertical/horizontal <= {dr.VERTICAL_MAX}, at most {dr.MAX_LOST_FRAMES} lost frames")
     print(f"Clips: {len(clips)} without a validator ERROR "
-          f"({sum(c['gesture'] in tg.DYNAMIC for c in clips)} swipe, {sum(c['gesture'] in tg.STATIC for c in clips)} static)")
+          f"({sum(c['gesture'] in cf.DYNAMIC for c in clips)} swipe, {sum(c['gesture'] in cf.STATIC for c in clips)} static)")
 
     print(f"\n{'clip':<26} {'swipes':>6}  {'label':<12} {'onset s':>7} {'end s':>6} {'ampl':>5} {'delay s':>7}   note")
     ok, missed, wrong, delays, false_static, static_peaks = [], [], [], [], [], {}
     dips = []
     for c in clips:
         r = analyzer.process_clip(c["landmarks"], c["times"], c["width"], c["height"])
-        seg = ss.SwipeSegmenter(profile)
+        seg = dr.DynamicRules(profile)
         swipes = seg.segment_clip(r)
         name = f"{c['user']} {c['gesture']} #{c['clip']}"
-        is_swipe = c["gesture"] in tg.DYNAMIC
+        is_swipe = c["gesture"] in cf.DYNAMIC
         if not swipes:
             note = describe_miss(seg, r)
             if is_swipe:
@@ -120,7 +120,7 @@ def main():
             if swipes:
                 false_static.append(name)
 
-    n_swipe = sum(c["gesture"] in tg.DYNAMIC for c in clips)
+    n_swipe = sum(c["gesture"] in cf.DYNAMIC for c in clips)
     n_static = len(clips) - n_swipe
     print(f"\nSwipe clips: {len(ok)} of {n_swipe} give exactly one swipe with their own label; "
           f"{len(missed)} missed, {len(wrong)} wrong label or more than one swipe")

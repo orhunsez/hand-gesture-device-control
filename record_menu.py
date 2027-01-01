@@ -1,6 +1,6 @@
 """Landmark dataset tool: one menu for recording and looking at clips.
 
-    .venv\\Scripts\\python.exe main.py
+    .venv\\Scripts\\python.exe record_menu.py
 
 Options given on the command line (for example --show or --user u01) are
 passed on to the recorder when you choose "Record".

@@ -2,9 +2,9 @@
 
 Layout: data/landmarks/<user>/<gesture>.json, with numbered clips inside.
 
-    .venv\\Scripts\\python.exe view_clip.py                          # list all clips
-    .venv\\Scripts\\python.exe view_clip.py u01/open_palm.json 2     # replay clip 2
-    .venv\\Scripts\\python.exe view_clip.py u01/open_palm.json 2 --print --frame 5
+    .venv\\Scripts\\python.exe data_tools/view_clip.py                          # list all clips
+    .venv\\Scripts\\python.exe data_tools/view_clip.py u01/open_palm.json 2     # replay clip 2
+    .venv\\Scripts\\python.exe data_tools/view_clip.py u01/open_palm.json 2 --print --frame 5
                                                                    # 21x3 array of frame 5
 
 In the replay window: SPACE pauses, q closes. The clip loops.

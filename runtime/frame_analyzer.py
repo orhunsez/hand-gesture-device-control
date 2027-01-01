@@ -1,19 +1,19 @@
-"""Frame-by-frame static branch: raw landmarks -> what the trigger gate needs (report 4.1, 4.5, 4.9).
+"""Frame-by-frame static branch: raw landmarks -> what the command filter needs (report 4.1, 4.5, 4.9).
 
     analyzer = FrameAnalyzer(classifier, profile)        # profile: calibration.UserProfile or None
     r = analyzer.process(landmarks, t, width, height)    # one camera frame (live)
     gate.update(r["t"], r["label"], r["conf"], r["calm"], r["moving"])
 
-For every frame: 1-euro smoothing of the raw landmarks (landmark_smoothing.py), normalisation
-(landmark_features.py), the static classifier (rules or LandmarkSVM, anything with
+For every frame: 1-euro smoothing of the raw landmarks (smoothing.py), normalisation
+(normalization.py), the static classifier (rules or StaticClassifier, anything with
 predict_with_confidence), and two motion values of the palm centre:
     speed  palm-centre speed in hand sizes per second; the hand size is the median of the last
            SIZE_WINDOW frames, because the hand size of a single frame is noisy
     pose   mean change of the normalised landmarks since the previous frame (hand sizes)
     calm   hand present, speed <= v_max and pose <= pose_max (the stability check of the static branch)
-    moving speed > tau_on (the swipe onset: the speed gate of A.12 rule 1)
+    moving speed > tau_on (the swipe onset, also called the speed gate)
 The thresholds come from the calibration profile, or from calibration.DEFAULTS without one.
-For the swipe segmentation (swipe_segmentation.py) every result also carries
+For the swipe segmentation (dynamic_rules.py) every result also carries
     centre   palm centre (mean of landmarks 0, 5, 9, 13, 17) in pixels, (x, y)
     size     the hand size in pixels that the speed is divided by (median of the last SIZE_WINDOW frames)
     smoothed the smoothed landmarks (21, 3) in the stored units
@@ -21,14 +21,15 @@ all NaN in a frame without a hand.
 
 Only past frames are used (the live system cannot look ahead), unlike the stable-frame selection of
 dataset_loader.py, which looks at a window around each recorded frame. The time a gesture has to be
-held is counted by the trigger gate, not here.
+held is counted by the command filter, not here.
 
 process_clip() runs a recorded clip and gives exactly the same numbers as feeding its frames one by one
 to process(); it only classifies all frames in one call, which is faster.
 A frame without a hand: label "no_gesture", confidence 0, not calm, not moving; the smoothing and the
 motion values start again when the hand comes back.
 
-The live camera loop (live demo, live calibration) is not written yet: postponed with the live system.
+This file does not open the camera. The camera loop of the live demo (runtime/live_demo.py) is not
+written yet.
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -37,8 +38,8 @@ from collections import deque
 import numpy as np
 
 import calibration as cal
-import landmark_features as lf
-import landmark_smoothing as ls
+import normalization as nm
+import smoothing as sg
 
 PALM = [0, 5, 9, 13, 17]
 SIZE_WINDOW = 10
@@ -61,12 +62,12 @@ class _Motion:
         if np.isnan(smoothed).any():
             self.reset()
             return np.nan, np.nan
-        px = lf.to_pixel_units(smoothed, width, height)
-        self.sizes.append(float(lf.hand_size(smoothed, width, height)))
+        px = nm.to_pixel_units(smoothed, width, height)
+        self.sizes.append(float(nm.hand_size(smoothed, width, height)))
         centre = px[PALM, :2].mean(axis=0)
         size = float(np.median(self.sizes))
         self.centre, self.size = centre, size
-        q = lf.normalize(smoothed, width, height)
+        q = nm.normalize(smoothed, width, height)
         speed = pose = np.nan
         if self.prev is not None and t > self.prev[0]:
             speed = float(np.linalg.norm(centre - self.prev[1]) / (t - self.prev[0]) / size)
@@ -83,7 +84,7 @@ class FrameAnalyzer:
         self.reset()
 
     def reset(self):
-        self.smoother = ls.LandmarkSmoother()
+        self.smoother = sg.LandmarkSmoother()
         self.motion = _Motion(self.size_window)
 
     def _flags(self, present, speed, pose):
@@ -110,7 +111,7 @@ class FrameAnalyzer:
         speed, pose = self.motion.update(sm, t, width, height)
         present = not np.isnan(sm).any()
         if present:
-            (label,), (conf,) = self._classify(lf.normalize(sm, width, height)[None])
+            (label,), (conf,) = self._classify(nm.normalize(sm, width, height)[None])
         else:
             label, conf = "no_gesture", 0.0
         calm, moving = self._flags(present, speed, pose)
@@ -134,7 +135,7 @@ class FrameAnalyzer:
         labels = np.full(T, "no_gesture", dtype=object)
         conf = np.zeros(T)
         if present.any():
-            lab, c = self._classify(lf.normalize(sm[present], width, height))
+            lab, c = self._classify(nm.normalize(sm[present], width, height))
             labels[present], conf[present] = lab, c
         calm, moving = self._flags(present, speed, pose)
         return {"t": np.asarray(times, dtype=np.float64), "label": labels, "conf": conf, "present": present,

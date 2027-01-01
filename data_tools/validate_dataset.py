@@ -1,11 +1,11 @@
 """Check the recorded landmark data before it is used for training.
 
-    .venv\\Scripts\\python.exe validate_dataset.py            # whole data/landmarks folder
-    .venv\\Scripts\\python.exe validate_dataset.py u99        # one user only
+    .venv\\Scripts\\python.exe data_tools/validate_dataset.py            # whole data/landmarks folder
+    .venv\\Scripts\\python.exe data_tools/validate_dataset.py u99        # one user only
 
 Prints one line per problem and a summary. ERROR = the clip must not be used for training
 (wrong label, broken file, almost no hand found). WARNING = look at the clip (replay it with
-main.py) and decide. The exit code is 1 when there is at least one ERROR.
+record_menu.py) and decide. The exit code is 1 when there is at least one ERROR.
 
 What is checked, per file and per clip:
   - the folder and file names match the labels stored inside, and the labels are in
@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 
 import dataset_config as cfg
-import landmark_features as lf
+import normalization as nm
 
 DATA_DIR = Path("data/landmarks")
 PALM = [0, 5, 9, 13, 17]
@@ -58,8 +58,8 @@ def clip_array(clip):
 
 
 def palm_x_and_y(lm, width, height):
-    px = lf.to_pixel_units(lm, width, height)
-    s = np.nanmedian(lf.hand_size(lm, width, height))
+    px = nm.to_pixel_units(lm, width, height)
+    s = np.nanmedian(nm.hand_size(lm, width, height))
     c = np.nanmean(px[:, PALM, :2], axis=1) / s
     return c[:, 0], c[:, 1], s
 
@@ -147,7 +147,7 @@ def check_file(path, data, issues):
             add("WARNING", f"{gap} frames in a row without a hand", pos)
 
         px, py, s = palm_x_and_y(lm, width, height)
-        size_px = float(np.nanmedian(lf.hand_size(lm, width, height)))
+        size_px = float(np.nanmedian(nm.hand_size(lm, width, height)))
         if not HAND_SIZE_PX[0] <= size_px <= HAND_SIZE_PX[1]:
             add("WARNING", f"hand size {size_px:.0f} px is unusual (expected {HAND_SIZE_PX[0]:.0f} to {HAND_SIZE_PX[1]:.0f})", pos)
 

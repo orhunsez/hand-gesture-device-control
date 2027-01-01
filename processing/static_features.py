@@ -1,6 +1,6 @@
-"""Features of one hand pose for the static classifier (report sections 4.3 and 4.6).
+"""Features of one hand pose for the static classifier (report sections 4.4 and 4.6).
 
-Input is always NORMALISED landmarks (landmark_features.normalize): shape (21, 3) for one frame or
+Input is always NORMALISED landmarks (normalization.normalize): shape (21, 3) for one frame or
 (N, 21, 3) for many, wrist at the origin, hand size 1, x to the right and y DOWN in the picture.
 
 Why this file exists (pilot finding, docs/results/static_classifier_pilot_2026-11-21.txt): an SVM
@@ -11,7 +11,7 @@ The fix is to describe the finger configuration with numbers that do not change 
 turned in the picture plane, and to keep exactly one number for the orientation where it matters.
 
 Feature sets (compute(Q, name)):
-    raw63             the 63 normalised coordinates (what train_static.py used first). Depends on rotation.
+    raw63             the 63 normalised coordinates (what static_classifier.py used first). Depends on rotation.
     invariant         15 joint bend angles + 13 distances. Unchanged by rotation in the picture plane,
                       by position and by hand size.
     invariant+orient  invariant + the vertical direction of the thumb (thumb_up vs thumb_down).
@@ -28,7 +28,7 @@ import sys, pathlib  # the code lives in folders (see README): make them importa
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
-import landmark_features as lf
+import normalization as nm
 
 # MediaPipe landmark numbers, from the wrist to the fingertip.
 CHAINS = {
@@ -92,13 +92,13 @@ def thumb_direction(Q):
     v = np.asarray(Q, dtype=np.float64)[..., THUMB_TIP, :2] - np.asarray(Q, dtype=np.float64)[..., THUMB_MCP, :2]
     n = np.linalg.norm(v, axis=-1, keepdims=True)
     with np.errstate(invalid="ignore", divide="ignore"):
-        return np.where(n < lf.EPS, np.nan, v / n)
+        return np.where(n < nm.EPS, np.nan, v / n)
 
 
 def tilt_deg(Q):
     """Hand tilt in degrees: direction wrist -> middle-finger base, 0 = straight up, positive = towards
     picture-right. Same quantity as in the pilot diagnosis (docs/results). For reporting, not a feature."""
-    v = np.asarray(Q, dtype=np.float64)[..., lf.MIDDLE_MCP, :2] - np.asarray(Q, dtype=np.float64)[..., lf.WRIST, :2]
+    v = np.asarray(Q, dtype=np.float64)[..., nm.MIDDLE_MCP, :2] - np.asarray(Q, dtype=np.float64)[..., nm.WRIST, :2]
     return np.degrees(np.arctan2(v[..., 0], -v[..., 1]))
 
 
@@ -106,7 +106,7 @@ def compute(Q, name="invariant+orient", use_z=True):
     """Feature vectors, one row per frame: (21, 3) -> (n,), (N, 21, 3) -> (N, n)."""
     Q = np.asarray(Q, dtype=np.float64)
     if name == "raw63":
-        return lf.flatten(Q)
+        return nm.flatten(Q)
     if name not in FEATURE_SETS:
         raise ValueError(f"unknown feature set {name!r}; choose one of {FEATURE_SETS}")
     parts = [joint_bends(Q, use_z), distances(Q, use_z)]
@@ -127,7 +127,7 @@ def feature_names(name="invariant+orient"):
 
 
 def unflatten(X):
-    """Undo landmark_features.flatten for the default 63 columns: (N, 63) -> (N, 21, 3)."""
+    """Undo normalization.flatten for the default 63 columns: (N, 63) -> (N, 21, 3)."""
     X = np.asarray(X, dtype=np.float64)
     if X.shape[-1] != 63:
         raise ValueError("unflatten needs the 63-column layout (wrist and z kept)")

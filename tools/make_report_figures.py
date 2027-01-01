@@ -1,6 +1,6 @@
 """Figures for the report, section 4.1 (system overview).
 
-    .venv\\Scripts\\python.exe make_report_figures.py
+    .venv\\Scripts\\python.exe tools/make_report_figures.py
 
 Writes two PNG files to docs/figures/, both 6.5 inches wide so that they fill the text width of the report
 without being scaled down (all text is 7.5 pt or larger at that size):
@@ -24,8 +24,8 @@ from matplotlib.gridspec import GridSpec
 from matplotlib.patches import FancyBboxPatch, Patch
 import numpy as np
 
-import landmark_features as lf
-import landmark_smoothing as ls
+import normalization as nm
+import smoothing as sg
 import view_clip
 
 plt.rcParams["font.family"] = "serif"
@@ -121,7 +121,7 @@ def stages():
         for k in range(1, len(view_clip.read_file(f)["clips"]) + 1):
             lm, t, meta = view_clip.load_clip(f, k)
             lm = lm.astype(float)
-            cands.append((float(np.nanmedian(lf.hand_size(lm, 640, 480))), f, k, lm))
+            cands.append((float(np.nanmedian(nm.hand_size(lm, 640, 480))), f, k, lm))
     small = min(cands, key=lambda c: c[0])
     large = max(cands, key=lambda c: c[0])
 
@@ -132,7 +132,7 @@ def stages():
     # (a) raw, in image pixels
     ax = fig.add_subplot(gs[0, 0])
     for (size, f, k, lm), c in zip((small, large), cs):
-        px = lf.to_pixel_units(lm, 640, 480)[len(lm) // 2]
+        px = nm.to_pixel_units(lm, 640, 480)[len(lm) // 2]
         skeleton(ax, px[:, :2], c, label=f"hand size {size:.0f} px")
     ax.legend(loc="upper left", fontsize=7.8, frameon=False, handletextpad=0.2, borderaxespad=0.2)
     ax.set_xlim(0, 640); ax.set_ylim(480, 0); ax.set_aspect("equal")
@@ -141,7 +141,7 @@ def stages():
     # (b) normalised
     ax = fig.add_subplot(gs[0, 1])
     for (size, f, k, lm), c in zip((small, large), cs):
-        q = lf.normalize(lm, 640, 480)[len(lm) // 2]
+        q = nm.normalize(lm, 640, 480)[len(lm) // 2]
         skeleton(ax, q[:, :2], c)
     ax.scatter([0], [0], s=40, marker="+", color="black", zorder=4)
     ax.annotate("wrist = origin", xy=(0, 0), xytext=(-1.45, 0.62), fontsize=7.8, arrowprops=dict(arrowstyle="-", lw=0.7))
@@ -156,11 +156,11 @@ def stages():
     PALM = [0, 5, 9, 13, 17]
 
     def speed(l):
-        px = lf.to_pixel_units(l, 640, 480)
-        s = np.nanmedian(lf.hand_size(l, 640, 480))
+        px = nm.to_pixel_units(l, 640, 480)
+        s = np.nanmedian(nm.hand_size(l, 640, 480))
         c = np.nanmean(px[:, PALM, :2], axis=1)
         return np.linalg.norm(np.diff(c, axis=0), axis=1) / np.diff(t) / s
-    raw = speed(lm); sm = speed(ls.smooth_clip(lm, t, 640, 480))
+    raw = speed(lm); sm = speed(sg.smooth_clip(lm, t, 640, 480))
     ax.plot(t[1:], raw, color="#C0392B", lw=1.1, label=f"raw (95th percentile {np.percentile(raw, 95):.3f})")
     ax.plot(t[1:], sm, color=BLUE, lw=1.4, label=f"smoothed (95th percentile {np.percentile(sm, 95):.3f})")
     ax.set_title("(c) Speed of a still hand before and after the 1 euro filter")

@@ -1,4 +1,4 @@
-"""Temporal smoothing of landmarks with the 1-euro filter (report section 4.4).
+"""Temporal smoothing of landmarks with the 1-euro filter (report section 4.3).
 
 Casiez, Roussel and Vogel, "1 euro filter: a simple speed-based low-pass filter for noisy
 input in interactive systems", CHI 2012.
@@ -21,7 +21,7 @@ then raise beta until the lag in fast movements is acceptable.
 
 The filter is causal (it only uses past frames), so the same code runs on a recorded clip
 and on the live camera stream. It must be applied to the RAW landmarks, before
-normalisation (landmark_features.py). It works in pixel units, because beta depends on the
+normalisation (normalization.py). It works in pixel units, because beta depends on the
 unit of the signal; the result is converted back to the stored units.
 
 A frame without a hand (NaN) resets the filter, so a hand that comes back later is not
@@ -34,7 +34,7 @@ import sys, pathlib  # the code lives in folders (see README): make them importa
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
-import landmark_features as lf
+import normalization as nm
 
 # Provisional values, see the note above. Chosen by evaluate_smoothing.py on the pilot
 # clips of one person: at most 30 ms added delay and at most 3 percent flattening of a
@@ -93,12 +93,12 @@ class LandmarkSmoother:
         self.filter.reset()
 
     def update(self, landmarks, t, width=None, height=None):
-        px = lf.to_pixel_units(landmarks, width, height)
+        px = nm.to_pixel_units(landmarks, width, height)
         if np.isnan(px).any():
             self.filter.reset()
             return np.full(px.shape, np.nan)
         out = self.filter(px, t)
-        w, h = (width, height) if width and height else lf.DEFAULT_SIZE
+        w, h = (width, height) if width and height else nm.DEFAULT_SIZE
         return out / np.array([w, h, w], dtype=np.float64)
 
 

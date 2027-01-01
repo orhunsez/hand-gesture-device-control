@@ -1,4 +1,4 @@
-"""Landmark normalisation (report section 4.3).
+"""Landmark normalisation (report section 4.4).
 
 The same functions must be used when the training data is built and when the live
 system runs, otherwise training and real use would not match.

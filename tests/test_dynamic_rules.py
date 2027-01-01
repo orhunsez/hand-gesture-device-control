@@ -1,21 +1,21 @@
-"""Checks for swipe_segmentation.py on made-up clips (no camera, no recorded data).
+"""Checks for dynamic_rules.py on made-up clips (no camera, no recorded data).
 
-    .venv\\Scripts\\python.exe test_segmentation.py
+    .venv\\Scripts\\python.exe tests/test_dynamic_rules.py
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
 import calibration as cal
-import live_pipeline as lp
-import rule_classifier as rc
-import swipe_segmentation as ss
-import trigger_gate as tg
+import frame_analyzer as fa
+import static_rules as sr
+import dynamic_rules as dr
+import command_filter as cf
 from synthetic_hand import SHAPES, make_clip, make_hand, swipe_path
 
 FPS = 20.0
 PALM = make_hand(**SHAPES["open_palm"])
-analyzer = lp.FrameAnalyzer(rc.RuleClassifier())
+analyzer = fa.FrameAnalyzer(sr.StaticRules())
 
 
 def check(name, ok):
@@ -49,7 +49,7 @@ def clip(x, y=None, missing=(), seed=0):
 
 def segment(x, y=None, missing=(), profile=None):
     r, _, _ = clip(x, y, missing)
-    seg = ss.SwipeSegmenter(profile)
+    seg = dr.DynamicRules(profile)
     return seg.segment_clip(r), seg, r
 
 
@@ -58,11 +58,11 @@ def reasons(seg):
 
 
 # ---------------------------------------------------------------- thresholds come from the profile
-seg = ss.SwipeSegmenter()
+seg = dr.DynamicRules()
 check("no profile: tau_on, tau_off and the minimum amplitude are calibration.DEFAULTS",
       (seg.tau_on, seg.tau_off, seg.min_amplitude) ==
       (cal.DEFAULTS["tau_on"], cal.DEFAULTS["tau_off"], cal.DEFAULTS["swipe_min_amplitude"]))
-seg = ss.SwipeSegmenter(cal.UserProfile(tau_on=1.4, tau_off=0.6, swipe_min_amplitude=0.35))
+seg = dr.DynamicRules(cal.UserProfile(tau_on=1.4, tau_off=0.6, swipe_min_amplitude=0.35))
 check("a profile's own values are used", (seg.tau_on, seg.tau_off, seg.min_amplitude) == (1.4, 0.6, 0.35))
 
 # ---------------------------------------------------------------- clean swipes
@@ -80,9 +80,9 @@ for sign, label in ((+1, "swipe_left"), (-1, "swipe_right")):
           s.times[0] < s.t_start and s.times[-1] == s.t_end and s.landmarks.shape == (len(s.times), 21, 3)
           and s.path.shape == (len(s.times), 2))
     check(f"{label}: path relative to the start (first point {s.path[0, 0]:+.3f}, last {s.path[-1, 0]:+.3f} hand sizes)",
-          abs(s.path[0, 0]) < 0.05 and abs(s.path[-1, 0]) <= ss.RETURN_TOL)
+          abs(s.path[0, 0]) < 0.05 and abs(s.path[-1, 0]) <= dr.RETURN_TOL)
     check(f"{label}: confidence {s.conf} and event() gives (t_end, label, conf)",
-          s.conf == ss.CONFIDENCE and s.event() == (s.t_end, label, s.conf))
+          s.conf == dr.CONFIDENCE and s.event() == (s.t_end, label, s.conf))
 
 # ---------------------------------------------------------------- the pilot finding: a pause at the turning point
 x, _ = path((0.6, 0, 0), (0.35, -1.2, 0), (0.4, -1.2, 0), (0.35, 0, 0), (0.8, 0, 0))
@@ -108,8 +108,8 @@ sw, seg, r = segment(x)
 check(f"one-way movement (1.2 hand sizes out, then still): no swipe ({reasons(seg)})",
       sw == [] and reasons(seg) == ["no return (one-way movement)"])
 after = seg.rejects[0]["t"] - (r["t"][0] + 1.0)
-check(f"one-way movement: rejected {after:.2f} s after the movement stopped (STILL_REJECT_S {ss.STILL_REJECT_S} s "
-      f"plus the smoothing lag)", ss.STILL_REJECT_S <= after < ss.STILL_REJECT_S + 0.3)
+check(f"one-way movement: rejected {after:.2f} s after the movement stopped (STILL_REJECT_S {dr.STILL_REJECT_S} s "
+      f"plus the smoothing lag)", dr.STILL_REJECT_S <= after < dr.STILL_REJECT_S + 0.3)
 sw, seg, _ = segment(swipe_path(n=60, amplitude=0.3, sign=+1))
 check(f"too small (0.3 hand sizes out and back): no swipe ({reasons(seg)})",
       sw == [] and reasons(seg) == ["below minimum amplitude"])
@@ -133,12 +133,12 @@ check("waving: no second cycle starts while the waving goes on after the rejecti
 x, _ = path((0.6, 0, 0), (0.05, 1.2, 0), (0.05, 0, 0), (1.0, 0, 0))
 sw, seg, _ = segment(x)
 measured = sw[0].t_end - sw[0].t_start if sw else float("nan")
-check(f"a 0.1 s jerk measures {measured:.2f} s from onset to end; with MIN_DURATION_S {ss.MIN_DURATION_S} it passes "
+check(f"a 0.1 s jerk measures {measured:.2f} s from onset to end; with MIN_DURATION_S {dr.MIN_DURATION_S} it passes "
       f"(the rule only stops even faster ones; see the module constants)", len(sw) == 1 and 0.2 <= measured < 0.35)
-default_min = ss.MIN_DURATION_S
-ss.MIN_DURATION_S = 0.4
+default_min = dr.MIN_DURATION_S
+dr.MIN_DURATION_S = 0.4
 sw, seg, _ = segment(x)
-ss.MIN_DURATION_S = default_min
+dr.MIN_DURATION_S = default_min
 check(f"minimum duration raised to 0.4 s: the same jerk gives no swipe ({reasons(seg)})",
       sw == [] and len(seg.rejects) == 1 and seg.rejects[0]["reason"].startswith("too short"))
 
@@ -166,9 +166,9 @@ check("hand lost in the still lead-in: the swipe afterwards is found",
 x, _ = path((0.5, 0, 0), (0.35, 1.2, 0), (0.35, 0, 0), (0.5, 0, 0), (0.35, -1.2, 0), (0.35, 0, 0), (0.8, 0, 0))
 missing = (5, 6, 7, 8, 30)
 r, lm, t = clip(x, missing=missing)
-whole = ss.SwipeSegmenter().segment_clip(r)
+whole = dr.DynamicRules().segment_clip(r)
 analyzer.reset()
-seg = ss.SwipeSegmenter()
+seg = dr.DynamicRules()
 frames = [seg.update(analyzer.process(None if i in missing else lm[i], t[i], 640, 480)) for i in range(len(t))]
 one = [s for s in frames if s is not None]
 
@@ -182,14 +182,14 @@ def same_swipe(a, b):
 check(f"segment_clip() == update() frame by frame ({len(whole)} swipes, every field identical)",
       len(whole) == len(one) == 2 and all(same_swipe(a, b) for a, b in zip(whole, one)))
 
-# ---------------------------------------------------------------- end to end with the trigger gate
+# ---------------------------------------------------------------- end to end with the command filter
 x, _ = path((0.5, 0, 0), (0.35, 1.2, 0), (0.35, 0, 0), (0.1, 0, 0), (0.35, -1.2, 0), (0.35, 0, 0), (1.6, 0, 0))
 r, _, _ = clip(x)
-sw = ss.SwipeSegmenter().segment_clip(r)
-ev = tg.TriggerGate().run(r["t"], r["label"], r["conf"], r["calm"], r["moving"], swipes=[s.event() for s in sw])
+sw = dr.DynamicRules().segment_clip(r)
+ev = cf.CommandFilter().run(r["t"], r["label"], r["conf"], r["calm"], r["moving"], swipes=[s.event() for s in sw])
 got = [e for e in ev if e.kind == "swipe"]
 check(f"through the gate: two swipe candidates {[s.label for s in sw]}, the second within the 1 s cooldown, "
       f"so one swipe command", len(sw) == 2 and len(got) == 1 and got[0].gesture == "swipe_left"
-      and sw[1].t_end - sw[0].t_end < tg.SWIPE_COOLDOWN_S)
+      and sw[1].t_end - sw[0].t_end < cf.SWIPE_COOLDOWN_S)
 
 print("\nAll checks passed.")

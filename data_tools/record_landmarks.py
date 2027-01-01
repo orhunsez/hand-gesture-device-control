@@ -162,7 +162,7 @@ def append_clip(path, args, times, frames):
         "clip": clip_id, "background": args.background,
         "lighting": args.lighting, "distance": args.distance,
         "duration": args.duration,
-        # camera picture size, needed to measure x and y distances equally (4.3)
+        # camera picture size, needed to measure x and y distances equally (4.4)
         **({"image_width": args.image_width, "image_height": args.image_height}
            if hasattr(args, "image_width") else {}),
         "frames": [

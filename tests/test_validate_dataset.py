@@ -1,4 +1,4 @@
-"""Checks for validate_dataset.py with made-up data. Run:  .venv\\Scripts\\python.exe test_validate_dataset.py"""
+"""Checks for validate_dataset.py with made-up data. Run:  .venv\\Scripts\\python.exe tests/test_validate_dataset.py"""
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import json

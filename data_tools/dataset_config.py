@@ -17,7 +17,7 @@ GESTURES = {
     "open_palm": "static",
     "thumb_up": "static",
     "thumb_down": "static",
-    "point": "static",          # index finger extended; its command is not decided yet
+    "point": "static",          # index finger extended
     "swipe_left": "dynamic",
     "swipe_right": "dynamic",
     "no_gesture": "both",
@@ -29,11 +29,11 @@ GESTURES = {
 #                   moving the open palm very slowly, stopping the palm after a swipe
 
 # Swipes are performed with the OPEN PALM, the same hand shape as the static gesture
-# open_palm. The two are told apart by motion only (brief A.12, option 1):
-#   1. speed gate: the static branch is suppressed while the wrist speed is above the
+# open_palm. The two are told apart by motion only:
+#   1. speed gate: the static branch is suppressed while the palm speed is above the
 #      segmentation threshold,
 #   2. minimum hold time before the static open_palm counts (about half a second; the
-#      other static gestures start at once, brief D.4 item 12),
+#      other static gestures start at once),
 #   3. cooldown after a swipe, so the palm stopping at the end of a swipe does not
 #      trigger the static open_palm command.
 # Record static open_palm clips with the hand still, swipe clips with the hand moving.
@@ -50,8 +50,7 @@ GESTURES = {
 # Recording a swipe: wait about half a second after the countdown ends, make the
 # out-and-back movement once at a steady speed, then keep the hand still.
 
-# No command mapping for now (report section 4.10). It will be added here once the
-# target device and the commands are decided.
+# The commands are decided (docs/STATUS.md, "Demo commands"), but no code sends them yet.
 
 # Clip length in seconds. In the pilot (palm centre, one person) the active out-and-back
 # movement took 10 to 20 frames (0.5 to 1 s at about 20 frames per second) after a still

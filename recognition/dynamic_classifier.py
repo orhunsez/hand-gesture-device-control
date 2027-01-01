@@ -1,12 +1,12 @@
-"""Swipe classifier (report section 4.6, change 3): name every movement of the hand.
+"""DYNAMIC gestures (swipes), SVM: name every movement of the hand (report section 4.7).
 
     .venv\\Scripts\\python.exe recognition/dynamic_classifier.py
 
 In code:
-    model = SwipeClassifier().fit(dl.load_clips())
+    model = DynamicClassifier().fit(dl.load_clips())
     found = model.detect(result)     # result: FrameAnalyzer.process_clip(); gives [(t_start, t_end, label)]
 
-    live = LiveSwipeDetector(model)                       # live demo, instead of SwipeSegmenter
+    live = LiveDynamicClassifier(model)                       # live demo, instead of DynamicRules
     r = analyzer.process(landmarks, t, width, height)     # one camera frame
     swipe = live.update(r)                                # a LiveSwipe, or None
     if swipe:
@@ -34,7 +34,7 @@ Every training path is also used mirrored (left and right swapped, L12), which g
 the same number of examples. Test clips are never mirrored. This step was added after the first results
 on the current clips had been seen, so new recordings have to confirm it.
 
-The return condition uses the two limits of the fixed swipe finder (swipe_segmentation.py). Like
+The return condition uses the two limits of the fixed swipe finder (dynamic_rules.py). Like
 the mirror, it was added after results on the current clips had been seen.
 
 The constants were set before the first run and are not tuned on any user. People are tested in turn
@@ -52,9 +52,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 import dataset_loader as dl
-import live_pipeline as lp
-import rule_classifier as rc
-import swipe_segmentation as ss
+import frame_analyzer as fa
+import static_rules as sr
+import dynamic_rules as dr
 
 MOVE_SPEED = 0.5      # hand sizes per second (the tau_off of the swipe finder)
 CLOSE_GAP_S = 0.5     # pauses shorter than this are closed; longest pause at a pilot turning point 0.40 s
@@ -70,7 +70,7 @@ TRAIN_ONLY = ("u99", "u01")
 
 def analyze(clip):
     """Smoothed palm motion of a recorded clip (the classifier inside the analyzer is not used here)."""
-    return lp.FrameAnalyzer(rc.RuleClassifier()).process_clip(
+    return fa.FrameAnalyzer(sr.StaticRules()).process_clip(
         clip["landmarks"], clip["times"], clip["width"], clip["height"])
 
 
@@ -112,7 +112,7 @@ def features(r, first, last):
 def returns(path):
     """Has the hand come back? path: features() of a movement; only its x values are used."""
     x = path[:POINTS]
-    return abs(x[-1]) <= ss.RETURN_TOL and abs(x[-1]) <= ss.RETURN_FRACTION * np.abs(x).max()
+    return abs(x[-1]) <= dr.RETURN_TOL and abs(x[-1]) <= dr.RETURN_FRACTION * np.abs(x).max()
 
 
 def true_interval(r):
@@ -155,7 +155,7 @@ def examples(clip, r):
     return rows
 
 
-class SwipeClassifier:
+class DynamicClassifier:
     def fit(self, clips, results=None):
         results = results or [analyze(c) for c in clips]
         rows = [row for c, r in zip(clips, results) for row in examples(c, r)]
@@ -178,18 +178,18 @@ class SwipeClassifier:
 class LiveSwipe(NamedTuple):
     t: float           # when the answer was given
     label: str
-    conf: float        # always ss.CONFIDENCE: the SVM gives no probability
+    conf: float        # always dr.CONFIDENCE: the SVM gives no probability
     t_start: float     # the movement itself
     t_end: float
 
     def event(self):
-        """(t, label, confidence): the arguments of TriggerGate.on_swipe."""
+        """(t, label, confidence): the arguments of CommandFilter.on_swipe."""
         return self.t, self.label, self.conf
 
 
-class LiveSwipeDetector:
-    """SwipeClassifier for the camera stream: one frame at a time, past frames only. It collects the frames of
-    one movement and gives them to SwipeClassifier.detect() once the hand has been slow for gap_frames()."""
+class LiveDynamicClassifier:
+    """DynamicClassifier for the camera stream: one frame at a time, past frames only. It collects the frames of
+    one movement and gives them to DynamicClassifier.detect() once the hand has been slow for gap_frames()."""
 
     def __init__(self, model):
         self.model = model
@@ -221,7 +221,7 @@ class LiveSwipeDetector:
         if not found:
             return None
         t_start, t_end, label = found[-1]
-        return LiveSwipe(t, label, ss.CONFIDENCE, t_start, t_end)
+        return LiveSwipe(t, label, dr.CONFIDENCE, t_start, t_end)
 
 
 def score(clip, r, detections):
@@ -252,13 +252,13 @@ def main():
     ours, finder = {}, {}
     for u in users:
         train = [i for i, c in enumerate(clips) if c["user"] != u]
-        model = SwipeClassifier().fit([clips[i] for i in train], [results[i] for i in train])
+        model = DynamicClassifier().fit([clips[i] for i in train], [results[i] for i in train])
         ours[u], finder[u] = np.zeros(3, int), np.zeros(3, int)
         for c, r in zip(clips, results):
             if c["user"] != u:
                 continue
             ours[u] += score(c, r, model.detect(r))
-            old = ss.SwipeSegmenter().segment_clip(r)
+            old = dr.DynamicRules().segment_clip(r)
             finder[u] += score(c, r, [(s.t_start, s.t_end, s.label) for s in old])
 
     n_swipe = sum(c["gesture"] in SWIPES for c in clips)
@@ -266,7 +266,7 @@ def main():
           f"each of {', '.join(users)} is tested with that person left out; "
           f"{', '.join(TRAIN_ONLY)} are only used for training\n")
     table("SVM on the palm path (16 points)", ours)
-    table("Fixed rules (swipe_segmentation.py), same clips and same matching", finder)
+    table("Fixed rules (dynamic_rules.py), same clips and same matching", finder)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ def run_live(live, r):
     return [s for s in (live.update(f) for f in frames(r)) if s]
 
 
-class SignModel(dc.SwipeClassifier):
+class SignModel(dc.DynamicClassifier):
     """detect() of the real classifier, but the "SVM" only looks at the sign of the path."""
     def __init__(self):
         self.svm = self
@@ -80,7 +80,7 @@ def main():
     check("a swipe comes back to its start", dc.returns(dc.features(r, a, b)))
     check("a one-way movement does not", not dc.returns(dc.features(one_way, a1, b1)))
 
-    live = dc.LiveSwipeDetector(SignModel())
+    live = dc.LiveDynamicClassifier(SignModel())
     rest = np.zeros(20)
     two = path(np.concatenate([swipe, rest, -swipe, rest]))
     got = run_live(live, two)
@@ -89,16 +89,16 @@ def main():
           [(s.t_start, s.t_end, s.label) for s in got] == SignModel().detect(two))
     check(f"live: the answer comes {got[0].t - got[0].t_end:.2f} s after the movement",
           dc.CLOSE_GAP_S <= got[0].t - got[0].t_end <= dc.CLOSE_GAP_S + 0.1)
-    check("live: event() fits TriggerGate.on_swipe", got[0].event() == (got[0].t, "swipe_left", got[0].conf))
+    check("live: event() fits CommandFilter.on_swipe", got[0].event() == (got[0].t, "swipe_left", got[0].conf))
     live.reset()
     check("live: a still hand and a one-way movement give nothing",
           run_live(live, path(np.zeros(60))) == []
-          and run_live(dc.LiveSwipeDetector(SignModel()), path(np.concatenate([np.zeros(10), out, np.ones(30)]))) == [])
+          and run_live(dc.LiveDynamicClassifier(SignModel()), path(np.concatenate([np.zeros(10), out, np.ones(30)]))) == [])
     lost = path(np.concatenate([swipe, rest]))
     for key in ("speed", "size"):
         lost[key][22:] = np.nan
     lost["centre"][22:], lost["present"][22:] = np.nan, False
-    check("live: a hand that disappears in the middle gives nothing", run_live(dc.LiveSwipeDetector(SignModel()), lost) == [])
+    check("live: a hand that disappears in the middle gives nothing", run_live(dc.LiveDynamicClassifier(SignModel()), lost) == [])
     print("All checks passed.")
 
 

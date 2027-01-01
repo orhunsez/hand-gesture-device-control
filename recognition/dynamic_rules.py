@@ -1,18 +1,18 @@
-"""Swipe segmentation (report section 4.5): find the out-and-back cycles in the stream of frames.
+"""DYNAMIC gestures (swipes), RULES: find the out-and-back cycles in the stream of frames (report 4.5).
 
-    analyzer = live_pipeline.FrameAnalyzer(classifier, profile)
-    segmenter = SwipeSegmenter(profile)                   # profile: calibration.UserProfile or None
+    analyzer = frame_analyzer.FrameAnalyzer(classifier, profile)
+    segmenter = DynamicRules(profile)                   # profile: calibration.UserProfile or None
     r = analyzer.process(landmarks, t, width, height)     # one camera frame (live)
     swipe = segmenter.update(r)                           # a Swipe, or None
     if swipe:
-        gate.on_swipe(*swipe.event())                     # trigger_gate.py decides about the command
+        gate.on_swipe(*swipe.event())                     # command_filter.py decides about the command
 
     swipes = segmenter.segment_clip(analyzer.process_clip(lm, times, width, height))   # a recorded clip
 
-Method. A swipe is an out-and-back cycle of the open palm (TEAM_BRIEF A.12): the hand goes to one side
+Method. A swipe is an out-and-back cycle of the open palm: the hand goes to one side
 and comes back, and the direction of the first stroke gives the label. The motion cue is the palm
 centre (mean of landmarks 0, 5, 9, 13, 17) and its speed in hand sizes per second, both computed by
-live_pipeline.FrameAnalyzer from past frames only. The segmenter is causal: it sees one frame at a time
+frame_analyzer.FrameAnalyzer from past frames only. The segmenter is causal: it sees one frame at a time
 and never looks ahead, so it runs on the live camera stream.
 
     IDLE    a ring buffer keeps the last PRE_FRAMES frames. When the speed rises above tau_on, a cycle
@@ -26,18 +26,18 @@ and never looks ahead, so it runs on the live camera stream.
               - slow: the speed is below tau_off.
             That frame is the swipe event.
 
-Why "back at the start" and not "still for a short time" (the first idea in A.8): at the turning point
+Why "back at the start" and not "still for a short time" (the first idea): at the turning point
 of a swipe the palm stops for a moment. On the pilot clips (u99) the speed stayed below tau_off for 0 to
 2 frames there in swipe_left, but for 6 to 8 frames (0.3 to 0.4 s) in 3 of the 5 valid swipe_right
 clips. A rule "end when slow for 0.2 s" cuts those cycles at the turning point, and the return stroke
 then looks like a swipe in the opposite direction. (docs/results/segmentation_pilot_2026-11-24.txt.)
 
-Label (temporary rule, the rule baseline of 4.7): the sign of the first stroke in x, i.e. the sign of
+Label (the rule baseline; dynamic_classifier.py is the learned method): the sign of the first stroke in x, i.e. the sign of
 the horizontal displacement in the first frame in which it reaches swipe_min_amplitude. The stored
 picture is not mirrored, so x increasing first is swipe_left (validate_dataset.SWIPE_FIRST_STROKE).
 An overshoot on the way back cannot change the label. Confidence: CONFIDENCE (1.0) for every cycle that
-passes the checks below; the dynamic classifier (4.7) will replace label and confidence, using the
-window stored in the Swipe.
+passes the checks below. dynamic_classifier.py does not use the window stored in the Swipe; it finds the
+movements itself.
 
 A cycle is REJECTED (no swipe, back to IDLE) when
   - the speed stays below tau_off for STILL_REJECT_S without the end condition: a one-way movement
@@ -48,15 +48,15 @@ A cycle is REJECTED (no swipe, back to IDLE) when
   - the hand is lost for more than MAX_LOST_FRAMES frames in a row.
 After a rejection a new cycle can only start once the speed has stayed below tau_off for REARM_S;
 otherwise waving that goes on past MAX_DURATION_S would start a new cycle at once and could end as a
-false swipe. (After an accepted swipe no wait is needed; the cooldown is the trigger gate's job.)
+false swipe. (After an accepted swipe no wait is needed; the cooldown is the command filter's job.)
 
 RETURN_FRACTION: with the default minimum amplitude (0.5) the turning point is always further than
 RETURN_TOL (0.4) from the start, but calibration may lower the minimum amplitude to 0.25. Requiring the
 hand to be back within half of its largest excursion keeps a pause at the turning point from counting
 as the return in that case.
 
-Boundary with 4.9 (A.8): this module only answers "is this a swipe candidate?". No cooldown, no
-confidence threshold and no command logic here; they are in trigger_gate.py.
+Boundary with the false-trigger prevention (4.9): this module only answers "is this a swipe candidate?". No cooldown, no
+confidence threshold and no command logic here; they are in command_filter.py.
 
 The thresholds tau_on, tau_off and swipe_min_amplitude come from the calibration profile
 (calibration.UserProfile), or from calibration.DEFAULTS without one. The constants below are this
@@ -82,7 +82,7 @@ MAX_DURATION_S = 2.0     # onset to end; about 1.5 x the slowest pilot cycle
 VERTICAL_MAX = 1.0       # vertical / horizontal extent of the path; pilot swipes 0.17 to 0.86
 MAX_LOST_FRAMES = 2      # frames without a hand tolerated inside a cycle (the gate also tolerates 2)
 REARM_S = 0.25           # slow for this long after a rejection before a new onset counts (5 frames)
-CONFIDENCE = 1.0         # every accepted cycle, until the dynamic classifier (4.7) gives a real value
+CONFIDENCE = 1.0         # every accepted cycle; the rules give no real score
 
 LABEL = {sign: g for g, sign in vd.SWIPE_FIRST_STROKE.items()}   # +1 -> swipe_left, -1 -> swipe_right
 EPS = 1e-6
@@ -101,11 +101,11 @@ class Swipe:
     path: np.ndarray         # (N, 2) palm centre minus the start position, in hand sizes (x, y as in the picture)
 
     def event(self):
-        """(t, label, confidence): the arguments of TriggerGate.on_swipe and an item of run(swipes=...)."""
+        """(t, label, confidence): the arguments of CommandFilter.on_swipe and an item of run(swipes=...)."""
         return self.t_end, self.label, self.conf
 
 
-class SwipeSegmenter:
+class DynamicRules:
     def __init__(self, profile=None):
         p = profile or cal.UserProfile()
         self.tau_on = p.tau_on

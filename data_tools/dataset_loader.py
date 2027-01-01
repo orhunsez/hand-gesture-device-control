@@ -1,6 +1,6 @@
 """Turn the recorded clips into the tables a classifier is trained on (static gestures).
 
-    .venv\\Scripts\\python.exe dataset_loader.py        # print what would be loaded
+    .venv\\Scripts\\python.exe data_tools/dataset_loader.py        # print what would be loaded
 
 In code:
     import dataset_loader as dl
@@ -11,15 +11,16 @@ In code:
 What happens to every clip of a static gesture (and of no_gesture, whose stable frames are
 the negative examples of the static classifier):
   1. The clip is skipped if validate_dataset.py finds an ERROR in it.
-  2. The landmarks are smoothed (landmark_smoothing.py, raw landmarks first), then normalised
-     (landmark_features.py). The same two steps are used by the live system.
+  2. The landmarks are smoothed (smoothing.py, raw landmarks first), then normalised
+     (normalization.py). The same two steps are used by the live system.
   3. Only STABLE frames are kept: the hand is present and, in a window of 5 frames around the
      frame, the palm centre barely moves (speed) and the hand shape barely changes (pose change).
      This is a threshold followed by an erosion along time (cv2.erode, 5 frames wide).
      Frames while the hand moves into or out of a pose are dropped.
   4. Every kept frame becomes one row of X (63 numbers: 21 points x, y, z), with its label and
      the user, clip, frame and recording condition it came from.
-Dynamic gestures (swipes) are not handled here; they need the segmentation (4.5).
+load_static() does not handle swipes. load_clips() gives every whole clip, swipes included;
+dynamic_classifier.py builds its training rows from those.
 
 The stability window uses frames after the current one, which is fine for building training data
 from recorded clips. The live system can only use past frames (a hold time, 4.5 and 4.9).
@@ -41,9 +42,9 @@ import cv2
 import numpy as np
 
 import dataset_config as cfg
-import hand_features as hf
-import landmark_features as lf
-import landmark_smoothing as ls
+import static_features as sf
+import normalization as nm
+import smoothing as sg
 import validate_dataset as vd
 
 DATA_DIR = Path("data/landmarks")
@@ -94,10 +95,10 @@ def motion(smoothed, times, width=None, height=None):
     Needs T >= 2 and at least one frame with a hand.
     """
     lm = np.asarray(smoothed, dtype=np.float64)
-    px = lf.to_pixel_units(lm, width, height)
-    size = np.nanmedian(lf.hand_size(lm, width, height))
+    px = nm.to_pixel_units(lm, width, height)
+    size = np.nanmedian(nm.hand_size(lm, width, height))
     centre = np.nanmean(px[:, PALM, :2], axis=1)
-    q = lf.normalize(lm, width, height)
+    q = nm.normalize(lm, width, height)
     dt = np.diff(times)
     with np.errstate(invalid="ignore", divide="ignore"):
         speed = np.linalg.norm(np.diff(centre, axis=0), axis=1) / dt / size
@@ -135,7 +136,7 @@ def load_static(root=DATA_DIR, users=None, smooth=True, keep_z=True, drop_wrist=
     keep_z     : False leaves the depth column out (z is the least reliable).
     drop_wrist : True leaves the wrist out (it is always 0 after normalising).
     features   : "raw63" (default) = the normalised coordinates, shaped by keep_z and drop_wrist;
-                 any other name from hand_features.FEATURE_SETS computes those features instead
+                 any other name from static_features.FEATURE_SETS computes those features instead
                  (keep_z then chooses 3D or picture-plane angles and distances; drop_wrist is ignored).
     validate   : skip clips that validate_dataset.py marks as ERROR.
     stats      : clips used, clips skipped, frames seen and kept per gesture.
@@ -149,13 +150,13 @@ def load_static(root=DATA_DIR, users=None, smooth=True, keep_z=True, drop_wrist=
     stats = {"clips_used": 0, "clips_skipped": [], "frames_total": 0, "frames_kept": 0,
              "per_gesture": {}}
     parts = {name: [] for name in _FIELDS}
-    if features != "raw63" and features not in hf.FEATURE_SETS:
+    if features != "raw63" and features not in sf.FEATURE_SETS:
         raise ValueError(f"unknown feature set {features!r}")
 
     def to_rows(q):
         if features == "raw63":
-            return lf.flatten(q, drop_wrist, keep_z)
-        return hf.compute(q, features, use_z=keep_z)
+            return nm.flatten(q, drop_wrist, keep_z)
+        return sf.compute(q, features, use_z=keep_z)
 
     n_features = to_rows(np.ones((1, 21, 3))).shape[1]
 
@@ -174,7 +175,7 @@ def load_static(root=DATA_DIR, users=None, smooth=True, keep_z=True, drop_wrist=
                 continue
             lm, t = vd.clip_array(clip)
             w, h = clip.get("image_width"), clip.get("image_height")
-            sm = ls.smooth_clip(lm, t, w, h) if smooth else lm
+            sm = sg.smooth_clip(lm, t, w, h) if smooth else lm
             keep = stable_frames(sm, t, w, h, v_max, pose_max)
             g = stats["per_gesture"].setdefault(gesture, [0, 0])
             g[0] += len(t)
@@ -184,7 +185,7 @@ def load_static(root=DATA_DIR, users=None, smooth=True, keep_z=True, drop_wrist=
             stats["clips_used"] += 1
             if not keep.any():
                 continue
-            X = to_rows(lf.normalize(sm[keep], w, h))
+            X = to_rows(nm.normalize(sm[keep], w, h))
             n = len(X)
             parts["X"].append(X)
             parts["y"].append(np.full(n, gesture, dtype=object))

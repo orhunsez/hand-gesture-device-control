@@ -4,10 +4,42 @@ Real-time hand gesture interface: a webcam finds the hand, MediaPipe gives 21 ha
 landmarks, and the gestures (static poses and short swipes) are mapped to device
 commands such as media and slide control. Term project for CENG391, 2026-27 Fall.
 
-**Current state (Dec 26, 2026):** recording, validation, smoothing, normalisation, the static
-classifiers, the swipe finder, calibration and the safety checks run on recorded clips. The
-swipe classifier, the live demo and the final recordings are still missing. The newest state is
-in [`docs/STATUS.md`](docs/STATUS.md).
+**Current state (Jan 1, 2027):** recording, validation, smoothing, normalisation, both static
+classifiers, both swipe finders, calibration and the safety checks run on recorded clips. The
+live demo, the sending of commands and the final recordings are still missing. The newest state
+is in [`docs/STATUS.md`](docs/STATUS.md).
+
+## How it works
+
+```
+record     camera -> record_landmarks -> data/landmarks/*.json -> validate_dataset
+
+recognise  frame -> smoothing -> normalisation -> static gesture (SVM or rules) --+
+                          +-> palm speed --------> swipe (SVM or rules) ---------+-> command_filter -> command
+```
+
+There is no saved model file: every script trains its classifiers from the clips when it starts.
+
+Four files recognise gestures. **Static** means a hand pose that is held still, **dynamic** means
+a swipe. The SVM is the main method; the rules are the simple method it is compared with.
+
+| | SVM (learns from the clips) | Rules (written by hand) |
+|---|---|---|
+| **Static** | `recognition/static_classifier.py` | `recognition/static_rules.py` |
+| **Dynamic** | `recognition/dynamic_classifier.py` | `recognition/dynamic_rules.py` |
+
+| Step | File | What it does |
+|---|---|---|
+| 1 | `data_tools/record_landmarks.py` | Records clips: 21 hand points per frame (`record_menu.py` is the menu for this) |
+| 2 | `data_tools/validate_dataset.py` | Finds bad clips |
+| 3 | `data_tools/dataset_loader.py` | Turns the clips into training data |
+| 4 | `processing/smoothing.py` | Removes shaking |
+| 5 | `processing/normalization.py` | Normalisation: wrist at the origin, hand size 1 |
+| 6 | `processing/static_features.py` | Finger bends, distances and thumb direction for the static gestures |
+| 7 | the four files above | Name the pose or the swipe |
+| 8 | `recognition/calibration.py` | Sets the thresholds for one person |
+| 9 | `runtime/frame_analyzer.py` | For one frame: steps 4 to 6, the static gesture and the palm speed. It does not open the camera |
+| 10 | `runtime/command_filter.py` | Decides which results become commands |
 
 ## Start here (team)
 
@@ -38,7 +70,7 @@ is available, so older MediaPipe tutorials will not run as written.
 ## Record and look at data
 
 ```
-.venv\Scripts\python.exe main.py
+.venv\Scripts\python.exe record_menu.py
 ```
 
 A menu lets you record clips, list recorded clips, replay a clip, or print one frame as a
@@ -75,7 +107,7 @@ hand-gesture-device-control/
 |-- CLAUDE.md               instructions that every Claude Code session reads
 |-- README.md
 |-- TEAM_BRIEF_methodology.md
-|-- main.py                 recording menu
+|-- record_menu.py          recording menu
 |-- requirements.txt
 |-- data_tools/             record, check and load clips
 |-- processing/             smoothing, normalisation, hand features
@@ -99,10 +131,10 @@ hand-gesture-device-control/
 | Folder | What is in it |
 |---|---|
 | `data_tools/` | `dataset_config`, `record_landmarks`, `view_clip`, `validate_dataset`, `dataset_loader` |
-| `processing/` | `landmark_smoothing`, `landmark_features`, `hand_features` |
-| `recognition/` | `rule_classifier`, `train_static`, `swipe_segmentation`, `calibration` |
-| `runtime/` | `live_pipeline`, `trigger_gate` |
-| `evaluation/` | `evaluate_static` (E1), `evaluate_smoothing` (E2), `evaluate_calibration` (E3), `evaluate_triggers` (E4), `evaluate_segmentation` (E5, swipes) |
+| `processing/` | `smoothing`, `normalization`, `static_features` |
+| `recognition/` | `static_rules`, `static_classifier`, `dynamic_rules`, `dynamic_classifier`, `calibration` |
+| `runtime/` | `frame_analyzer`, `command_filter` |
+| `evaluation/` | `evaluate_static` (E1), `evaluate_smoothing` (E2), `evaluate_calibration` (E3), `evaluate_triggers` (E4), `evaluate_dynamic_rules` (E5, swipes) |
 | `tests/` | `test_*.py` checks and `synthetic_hand.py` (made-up hands used only by the checks) |
 | `tools/` | `audit_dataset`, `make_report_figures`, `make_equations`, `make_swipe_figure` |
 
@@ -126,15 +158,15 @@ hand-gesture-device-control/
 
 | Path | What it is |
 |---|---|
-| `main.py` | Menu for recording and viewing |
+| `record_menu.py` | Menu for recording and viewing |
 | `data_tools/dataset_config.py` | Shared label lists (gestures, backgrounds, lightings, distances). The recorder only accepts these values. Gestures: fist, open_palm, thumb_up, thumb_down, point (static); swipe_left, swipe_right (dynamic, done with the open palm); no_gesture |
 | `data_tools/record_landmarks.py` | Webcam to labelled landmark clips |
 | `data_tools/view_clip.py` | List, replay and print recorded clips |
-| `recognition/train_static.py` | Trains and evaluates an SVM for the static gestures (clip-level cross-validation, leave-one-user-out). The pilot numbers only check the chain; see docs/results/ |
+| `recognition/static_classifier.py` | Trains and evaluates an SVM for the static gestures (clip-level cross-validation, leave-one-user-out). The pilot numbers only check the chain; see docs/results/ |
 | `data_tools/dataset_loader.py` | Builds the training table for the static gestures from the clips (validate, smooth, normalise, keep stable frames, 63 numbers per row) and splits it by user. `.venv\Scripts\python.exe data_tools/dataset_loader.py` shows what would be loaded; checks: `tests/test_dataset_loader.py` |
 | `data_tools/validate_dataset.py` | Checks the recorded data before training (labels, numbering, hand found, stillness, swipe direction, duplicates) and prints statistics. Run it after every recording session: `.venv\Scripts\python.exe data_tools/validate_dataset.py` |
-| `processing/landmark_smoothing.py` | 1-euro filter for the landmark stream (live or recorded). `evaluation/evaluate_smoothing.py` measures its effect and tunes it; checks: `.venv\Scripts\python.exe tests/test_landmark_smoothing.py` |
-| `processing/landmark_features.py` | Landmark normalisation (wrist as origin, hand size as unit, aspect-ratio correction). Checks: `.venv\Scripts\python.exe tests/test_landmark_features.py` |
+| `processing/smoothing.py` | 1-euro filter for the landmark stream (live or recorded). `evaluation/evaluate_smoothing.py` measures its effect and tunes it; checks: `.venv\Scripts\python.exe tests/test_smoothing.py` |
+| `processing/normalization.py` | Landmark normalisation (wrist as origin, hand size as unit, aspect-ratio correction). Checks: `.venv\Scripts\python.exe tests/test_normalization.py` |
 | `models/` | MediaPipe hand model (pretrained by Google, not trained by us) |
 | `data/` | Recorded landmark data |
 | `classical_baseline/` | The first version (skin colour + contour mouse control), kept as a possible classical baseline. Has its own README. |

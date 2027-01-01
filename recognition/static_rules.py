@@ -1,4 +1,4 @@
-"""Rule-based static gesture classifier: the baseline of experiment E1 (report sections 4.6, 5.3).
+"""STATIC gestures (hand poses), RULES: the baseline of experiment E1 (report section 4.6).
 
 No machine learning: a gesture is a pattern of fingers that are extended or bent, plus the direction
 of the thumb for thumb up and thumb down.
@@ -11,7 +11,7 @@ of the thumb for thumb up and thumb down.
     point        (any)      ext    bent    bent  bent    -
     anything else -> no_gesture
 
-How "extended" is measured (hand_features.py, normalised landmarks):
+How "extended" is measured (static_features.py, normalised landmarks):
   - index to pinky: the sum of the bend angles at the three joints of the finger (radians). About
     0.3 when straight and about 3 to 4 in a fist on the pilot data, so the rule is not delicate.
   - thumb: the distance from the thumb tip to the base of the index finger (hand sizes). The bend
@@ -36,9 +36,9 @@ import sys, pathlib  # the code lives in folders (see README): make them importa
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
-import hand_features as hf
+import static_features as sf
 
-FINGERS = hf.FINGERS                      # thumb, index, middle, ring, pinky
+FINGERS = sf.FINGERS                      # thumb, index, middle, ring, pinky
 # +1: a larger measure means more extended (thumb distance); -1: larger means more bent (bend angles).
 SIGN = np.array([+1, -1, -1, -1, -1], dtype=np.float64)
 DEFAULT_THR = np.array([0.55, 1.6, 1.6, 1.6, 1.6])       # pilot data, one person
@@ -64,15 +64,15 @@ def _sigmoid(z):
 def finger_measures(Q, use_z=True):
     """(N, 5): bend sums for index..pinky and the thumb tip to index base distance (see module text)."""
     Q = np.asarray(Q, dtype=np.float64)
-    bends = hf.joint_bends(Q, use_z).reshape(*Q.shape[:-2], 5, 3).sum(axis=-1)
-    thumb = hf.distances(Q, use_z)[..., hf.DIST_PAIRS.index((hf.THUMB_TIP, hf.INDEX_MCP))]
+    bends = sf.joint_bends(Q, use_z).reshape(*Q.shape[:-2], 5, 3).sum(axis=-1)
+    thumb = sf.distances(Q, use_z)[..., sf.DIST_PAIRS.index((sf.THUMB_TIP, sf.INDEX_MCP))]
     out = bends.copy()
     out[..., 0] = thumb
     return out
 
 
-class RuleClassifier:
-    """Same interface as train_static.LandmarkSVM: fit(Q, y), predict(Q), predict_with_confidence(Q).
+class StaticRules:
+    """Same interface as static_classifier.StaticClassifier: fit(Q, y), predict(Q), predict_with_confidence(Q).
 
     Q: normalised landmarks (N, 21, 3).
     """
@@ -90,7 +90,7 @@ class RuleClassifier:
         """Set one threshold per finger from labelled frames. Labels without a template are ignored.
 
         A finger keeps its default if the training data lacks either state for it.
-        groups is accepted (and not needed) so that the call matches LandmarkSVM.fit.
+        groups is accepted (and not needed) so that the call matches StaticClassifier.fit.
         """
         M = finger_measures(Q, self.use_z)
         y = np.asarray(y)
@@ -131,7 +131,7 @@ class RuleClassifier:
         """(N, number of templates) scores in 0..1, columns in the order of self.gesture_names."""
         Q = np.asarray(Q, dtype=np.float64)
         E = self.extended_prob(Q)
-        dir_y = hf.thumb_direction(Q)[..., 1]
+        dir_y = sf.thumb_direction(Q)[..., 1]
         up = _sigmoid((-dir_y - THUMB_VERTICAL) / THUMB_VERTICAL_SCALE)
         down = _sigmoid((dir_y - THUMB_VERTICAL) / THUMB_VERTICAL_SCALE)
         cols = []

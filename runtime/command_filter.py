@@ -9,7 +9,7 @@ swipes found by the dynamic branch, and it emits events:
     release the held gesture has ended
     swipe   a swipe gives its command (one per out-and-back cycle)
 
-Decided behaviour (TEAM_BRIEF D.4 items 10 to 13):
+Decided behaviour:
   - No activation gesture: a static gesture starts its command as soon as it is recognised, like a
     phone's volume key. "Recognised" = N_ON consecutive frames (about 0.15 s at 20 frames per second)
     with the same label, enough confidence and a calm hand.
@@ -18,22 +18,22 @@ Decided behaviour (TEAM_BRIEF D.4 items 10 to 13):
     for every gesture; the first repeat also comes 0.2 s after the press. The gesture has to be
     released before the same gesture can press again.
 
-Safeguards, each of which can be switched off for the E4 ablation (GateConfig):
+Safeguards, each of which can be switched off for the E4 ablation (FilterConfig):
   use_confidence    a frame counts only if the classifier confidence reaches conf_on (to start) or
                     conf_hold (to keep holding); no_gesture and frames without a hand never count
   use_confirmation  N_ON consecutive frames before a press, and the open-palm wait (off: 1 frame)
   use_stillness     the hand must be calm to start a gesture (palm speed and pose change below the
                     stability thresholds), and fast movement (palm speed above tau_on, the swipe onset)
-                    ends a hold: the speed gate of A.12 rule 1
+                    ends a hold: the speed gate
   use_hysteresis    holding is easier than starting: confidence conf_hold < conf_on, a moving (but not
                     fast) hand is allowed, and up to DROP_FRAMES frames of another label or of a lost
                     hand are tolerated, so a flickering hold does not turn into two presses
-  use_cooldown      after a swipe, no press and no other swipe for SWIPE_COOLDOWN_S (A.12 rule 3)
+  use_cooldown      after a swipe, no press and no other swipe for SWIPE_COOLDOWN_S
 
 What is a frame result: label (a gesture name, "no_gesture" or None for no hand), confidence in 0..1,
-calm and moving (bool). live_pipeline.FrameAnalyzer computes them; the thresholds come from the user's
-calibration profile when there is one (GateConfig.from_profile).
-The dynamic branch (segmentation 4.5 and classifier 4.7) is not written yet; on_swipe() is its entry.
+calm and moving (bool). frame_analyzer.FrameAnalyzer computes them; the thresholds come from the user's
+calibration profile when there is one (FilterConfig.from_profile).
+The swipes come in through on_swipe(), from dynamic_rules.py (rules) or dynamic_classifier.py (SVM).
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -47,8 +47,8 @@ DYNAMIC = {g for g, kind in cfg.GESTURES.items() if kind == "dynamic"}
 EPS = 1e-6
 
 N_ON = 3                    # frames, about 0.15 s at 20 frames per second
-HOLD_S = {"open_palm": 0.5}  # extra wait before these gestures press (A.12 rule 2, D.4 item 12)
-REPEAT_S = 0.2               # D.4 item 13
+HOLD_S = {"open_palm": 0.5}  # these gestures must be held this long before they press
+REPEAT_S = 0.2               # a held gesture repeats its command this often
 DROP_FRAMES = 2
 SWIPE_COOLDOWN_S = 1.0
 CONF_ON = 0.7
@@ -62,7 +62,7 @@ class Event(NamedTuple):
 
 
 @dataclass
-class GateConfig:
+class FilterConfig:
     conf_on: float = CONF_ON
     conf_hold: float = CONF_HOLD
     conf_swipe: float = CONF_ON
@@ -93,9 +93,9 @@ class GateConfig:
 SAFEGUARDS = ("confidence", "confirmation", "stillness", "hysteresis", "cooldown")
 
 
-class TriggerGate:
+class CommandFilter:
     def __init__(self, config=None):
-        self.cfg = config or GateConfig()
+        self.cfg = config or FilterConfig()
         self.reset()
 
     def reset(self):

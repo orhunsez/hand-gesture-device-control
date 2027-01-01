@@ -19,7 +19,7 @@ One page in simple words. Everyone updates their own lines when a task starts or
 - The code uses the lecture names: the calm training frames are chosen with `cv2.erode`, and the static trainer prints precision next to recall (task 3.5). The same 8096 of 10062 frames are kept as before.
 - The references are complete: every entry was opened, is cited and has a working link (task 4.3).
 - Report Sections 1 and 2 are drafted, and the table "Course methods in our system" is in `docs/report/04_course_methods.md` for Abidin to place in Section 4 (task 4.4).
-- `recognition/train_static.py` compares template matching with the SVM on the same frames and prints the ratio test (task 4.5).
+- `recognition/static_classifier.py` compares template matching with the SVM on the same frames and prints the ratio test (task 4.5).
 - The small-sample run on u11 and u12 is done (task 4.6). Six of nine steps pass. The table in `docs/RUNBOOK.md` names who fixes the rest.
 
 ## In progress

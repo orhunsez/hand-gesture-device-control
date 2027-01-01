@@ -1,4 +1,4 @@
-"""Checks for dataset_loader.py with made-up data. Run:  .venv\\Scripts\\python.exe test_dataset_loader.py"""
+"""Checks for dataset_loader.py with made-up data. Run:  .venv\\Scripts\\python.exe tests/test_dataset_loader.py"""
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import json
@@ -116,13 +116,13 @@ with tempfile.TemporaryDirectory() as tmp:
     check("each test fold holds only its user and the training part never does",
           all(set(te.user.tolist()) == {u} and u not in set(tr.user.tolist()) for u, tr, te in folds))
 
-    # Other feature sets (hand_features.py): same rows, other columns.
-    import hand_features as hf
+    # Other feature sets (static_features.py): same rows, other columns.
+    import static_features as sf
     inv, _ = dl.load_static(tmp, features="invariant+orient")
     check("feature set option keeps the same rows", len(inv) == len(ds) and np.array_equal(inv.frame, ds.frame))
-    check("feature set option gives the hand_features columns",
-          inv.X.shape[1] == len(hf.feature_names("invariant+orient"))
-          and np.allclose(inv.X, hf.compute(hf.unflatten(ds.X), "invariant+orient"), equal_nan=True))
+    check("feature set option gives the static_features columns",
+          inv.X.shape[1] == len(sf.feature_names("invariant+orient"))
+          and np.allclose(inv.X, sf.compute(sf.unflatten(ds.X), "invariant+orient"), equal_nan=True))
     try:
         dl.load_static(tmp, features="pixels")
         bad_name_caught = False

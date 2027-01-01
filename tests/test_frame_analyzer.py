@@ -1,15 +1,15 @@
-"""Checks for live_pipeline.py on made-up clips, also end to end with the trigger gate.
+"""Checks for frame_analyzer.py on made-up clips, also end to end with the command filter.
 
-    .venv\\Scripts\\python.exe test_live_pipeline.py
+    .venv\\Scripts\\python.exe tests/test_frame_analyzer.py
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
 import numpy as np
 
 import calibration as cal
-import live_pipeline as lp
-import rule_classifier as rc
-import trigger_gate as tg
+import frame_analyzer as fa
+import static_rules as sr
+import command_filter as cf
 from synthetic_hand import SHAPES, make_clip, make_hand, swipe_path
 
 
@@ -27,12 +27,12 @@ def same(a, b):
 
 
 def events_of(result, config=None, swipes=()):
-    return tg.TriggerGate(config).run(result["t"], result["label"], result["conf"], result["calm"],
+    return cf.CommandFilter(config).run(result["t"], result["label"], result["conf"], result["calm"],
                                       result["moving"], swipes=swipes)
 
 
-rules = rc.RuleClassifier()
-analyzer = lp.FrameAnalyzer(rules)
+rules = sr.StaticRules()
+analyzer = fa.FrameAnalyzer(rules)
 
 # ---------------------------------------------------------------- frame by frame == whole clip
 lm, t = make_clip(make_hand(**SHAPES["fist"]), n=40, missing=(10, 11, 12), jitter_px=0.5)
@@ -44,7 +44,7 @@ for key in ("label", "conf", "present", "speed", "pose", "calm", "moving", "cent
 check("centre, size and smoothed are NaN in the frames without a hand",
       np.isnan(clip["centre"][10:13]).all() and np.isnan(clip["size"][10:13]).all()
       and np.isnan(clip["smoothed"][10:13]).all() and not np.isnan(clip["centre"][13]).any())
-c0 = lm[0][lp.PALM, :2].mean(axis=0) * [640, 480]
+c0 = lm[0][fa.PALM, :2].mean(axis=0) * [640, 480]
 check(f"centre: the palm centre in pixels (frame 0: {clip['centre'][0].round(1)}, raw {c0.round(1)})",
       np.allclose(clip["centre"][0], c0) and 90 < np.nanmedian(clip["size"]) < 110)
 
@@ -61,7 +61,7 @@ check("still fist: calm and not moving in every frame that has a speed",
 # ---------------------------------------------------------------- motion flags follow the profile
 strict = cal.UserProfile(v_max=1e-6)
 check("a profile with a tiny v_max: the same still hand is never calm",
-      not lp.FrameAnalyzer(rules, strict).process_clip(lm, t, 640, 480)["calm"].any())
+      not fa.FrameAnalyzer(rules, strict).process_clip(lm, t, 640, 480)["calm"].any())
 x = swipe_path(n=60, amplitude=1.2, sign=+1)
 lm_s, t_s = make_clip(make_hand(**SHAPES["open_palm"]), n=60, shift_x=x)
 sw = analyzer.process_clip(lm_s, t_s, 640, 480)
@@ -83,10 +83,10 @@ class Always:
 
 half = np.stack([make_hand(**SHAPES[g]) for g in ("fist", "thumb_up") for _ in range(20)])
 lm_h, t_h = make_clip(half, n=40)
-alone = lp.FrameAnalyzer(Always("fist")).process_clip(lm_h, t_h, 640, 480)
-both = lp.FrameAnalyzer(Always("fist"), agree_with=rules)
+alone = fa.FrameAnalyzer(Always("fist")).process_clip(lm_h, t_h, 640, 480)
+both = fa.FrameAnalyzer(Always("fist"), agree_with=rules)
 r = both.process_clip(lm_h, t_h, 640, 480)
-seen = rules.predict(np.stack([lp.lf.normalize(s, 640, 480) for s in r["smoothed"]]))
+seen = rules.predict(np.stack([fa.nm.normalize(s, 640, 480) for s in r["smoothed"]]))
 same_name = seen == "fist"
 check(f"two classifiers: {np.sum(~same_name)} of 40 frames where the names differ are no_gesture with confidence 0",
       np.sum(~same_name) >= 15 and np.all(r["label"][~same_name] == "no_gesture") and not r["conf"][~same_name].any())
@@ -99,7 +99,7 @@ check("two classifiers: process_clip() == process() frame by frame",
       same(r["label"], [f["label"] for f in one]) and same(r["conf"], [f["conf"] for f in one]))
 lm_u, t_u = make_clip(make_hand(**SHAPES["thumb_up"]), n=40)
 check("a thumb up that the first classifier calls fist presses fist alone, and nothing with the second one",
-      any(e.kind == "press" for e in events_of(lp.FrameAnalyzer(Always("fist")).process_clip(lm_u, t_u, 640, 480)))
+      any(e.kind == "press" for e in events_of(fa.FrameAnalyzer(Always("fist")).process_clip(lm_u, t_u, 640, 480)))
       and not events_of(both.process_clip(lm_u, t_u, 640, 480)))
 
 # ---------------------------------------------------------------- end to end with the gate
@@ -123,13 +123,13 @@ lm_s, t_s = make_clip(make_hand(**SHAPES["open_palm"]), n=60, shift_x=x)
 sw = analyzer.process_clip(lm_s, t_s, 640, 480)
 end = t_s[np.flatnonzero(sw["moving"]).max()] + 0.2
 ev = events_of(sw, swipes=[(end, "swipe_left", 1.0)])
-quiet = end + tg.SWIPE_COOLDOWN_S + tg.HOLD_S["open_palm"]
+quiet = end + cf.SWIPE_COOLDOWN_S + cf.HOLD_S["open_palm"]
 check("swipe with a 0.3 s lead-in and its swipe event: only the swipe until the cooldown and the open-palm "
       "wait are over", [e.kind for e in ev if e.t < quiet] == ["swipe"])
 check(f"a palm kept still and raised for longer than that (here until 3 s) does press open palm "
       f"(at {next(e.t for e in ev if e.kind == 'press'):.2f} s; intended: it is a held open palm)",
       any(e.kind == "press" and e.gesture == "open_palm" and e.t >= quiet - 1e-9 for e in ev))
-ev = events_of(sw, config=tg.GateConfig().without("cooldown"), swipes=[(end, "swipe_left", 1.0)])
+ev = events_of(sw, config=cf.FilterConfig().without("cooldown"), swipes=[(end, "swipe_left", 1.0)])
 check("the same without the cooldown: the palm resting after the swipe presses open palm",
       any(e.kind == "press" and e.gesture == "open_palm" and e.t > end for e in ev))
 

@@ -1,6 +1,6 @@
-"""Train and evaluate a classifier for the static gestures (report section 4.6).
+"""STATIC gestures (hand poses), SVM: train and evaluate the classifier (report section 4.6).
 
-    .venv\\Scripts\\python.exe train_static.py
+    .venv\\Scripts\\python.exe recognition/static_classifier.py
 
 The model is an SVM with an RBF kernel on the 63 normalised landmark numbers, after
 standardising every number (zero mean, unit spread, learned on the training rows only).
@@ -11,10 +11,12 @@ How a result is measured (this matters more than the model):
     the test would only check memory and the accuracy would look far too good.
   - Within one person: StratifiedGroupKFold where all frames of a clip stay together.
   - Across people: train on some users and test on others (leave_one_user_out), which is the
-    question of experiment E5. This needs several users and cannot be run on the pilot data.
+    question of experiment E5.
 
-With the pilot data (one person with four gestures) the numbers only show that the chain from
-recording to prediction works. They say nothing about new users.
+What main() prints: tests 1 and 2 use only the pilot person u99, test 3 labels the frames of the other
+user ids, and test 4 compares the SVM with template matching, also with each person left out. The
+numbers of tests 1 to 3 say nothing about new users. The rules for the same task are in
+static_rules.py.
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -30,7 +32,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 import dataset_loader as dl
-import hand_features as hf
+import static_features as sf
 
 
 def make_model(C=1.0, gamma="scale"):
@@ -58,23 +60,23 @@ def calibration_folds(Q, y, groups, n_splits, seed):
                 cv = list(StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=s).split(Q, y, groups))
             if all(set(y[tr].tolist()) == classes for tr, _ in cv):
                 if (k, s) != (k_max, seed):
-                    print(f"WARNING LandmarkSVM: with seed {seed} and {k_max} calibration parts a training part had "
+                    print(f"WARNING StaticClassifier: with seed {seed} and {k_max} calibration parts a training part had "
                           f"no example of some class; using seed {s} and {k} parts instead", file=sys.stderr)
                 return cv
     few = sorted(g for g in classes if len(set(groups[y == g].tolist())) < 2)
-    raise ValueError(f"LandmarkSVM: no calibration split puts every class in every training part; "
+    raise ValueError(f"StaticClassifier: no calibration split puts every class in every training part; "
                      f"classes with fewer than 2 clips: {few or 'none (try more clips per class)'}")
 
 
-class LandmarkSVM:
+class StaticClassifier:
     """SVM on a chosen feature set of normalised landmarks, with a confidence for every prediction.
 
-    Same interface as rule_classifier.RuleClassifier, so experiment E1 and the live system can use either:
+    Same interface as static_rules.StaticRules, so experiment E1 and the live system can use either:
         fit(Q, y, groups=None), predict(Q), predict_with_confidence(Q)    Q: normalised landmarks (N, 21, 3)
 
-    features : a name from hand_features.FEATURE_SETS ("raw63", "invariant", "invariant+orient").
+    features : a name from static_features.FEATURE_SETS ("raw63", "invariant", "invariant+orient").
     augment  : add `copies` randomly turned versions (up to +-max_deg) of the training frames of the
-               gestures whose meaning does not depend on orientation (hand_features.augment_rotation).
+               gestures whose meaning does not depend on orientation (static_features.augment_rotation).
     Confidence = the largest class probability. The probabilities come from sigmoid (Platt) calibration
     of the SVM scores on held-out parts of the training data (CalibratedClassifierCV, one SVM trained on
     all data, ensemble=False). Pass groups (one clip id per frame) so that the held-out parts are whole
@@ -89,14 +91,14 @@ class LandmarkSVM:
         self.calib_splits, self.seed = calib_splits, seed
 
     def _X(self, Q):
-        return hf.compute(Q, self.features, self.use_z)
+        return sf.compute(Q, self.features, self.use_z)
 
     def fit(self, Q, y, groups=None):
         Q, y = np.asarray(Q, dtype=np.float64), np.asarray(y)
         if groups is not None:
             groups = np.asarray(groups)
         if self.augment:
-            Q, src = hf.augment_rotation(Q, y, self.copies, self.max_deg, seed=self.seed)
+            Q, src = sf.augment_rotation(Q, y, self.copies, self.max_deg, seed=self.seed)
             y = y[src]
             if groups is not None:
                 groups = groups[src]      # a turned copy stays in the clip it came from

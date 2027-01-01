@@ -69,14 +69,14 @@ This area builds the swipe classifier and puts the report together. The live dem
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
 | 1.1 | Project scope and report outline | – | Done | `docs/REPORT_OUTLINE.md` exists (finished Oct 31, 2026). |
-| 1.2 | Recording tool, label lists and data format | – | Done | main.py records labelled clips (finished Nov 21, 2026). |
+| 1.2 | Recording tool, label lists and data format | – | Done | record_menu.py records labelled clips (finished Nov 21, 2026). |
 | 1.3 | Normalisation, smoothing, data validation and data loader | – | Done | Their test files pass (finished Nov 21, 2026). |
 | 1.4 | First static classifier on one hand | – | Done | The pilot result is saved in `docs/results/` (finished Nov 21, 2026). |
 | 1.5 | Decide what the demo controls; ask the lecturer for the page limit, the hand-in time and whether questions count in the 10 minutes | Dec 27, 2026 | Done | `docs/STATUS.md` names one command per gesture or says "display only", and shows the lecturer's answers or "asked, no answer yet". |
 | 1.6 | Write exact library versions into `requirements.txt` | Dec 27, 2026 | Done | After a fresh install on Python 3.13, all ten test files end with "All checks passed." (finished Dec 26, 2026, by Orhun). |
 | 1.7 | Compare our filter with the lecture filters (change 6) | Dec 28, 2026 | Done | `evaluation/evaluate_smoothing.py` prints shaking removed and delay for all six filters, for near and for far clips, and saves the Fourier picture. |
 | 1.8 | Swipe classifier (change 3) | Dec 29, 2026 | Done | `recognition/dynamic_classifier.py` prints found, missed, false, precision and recall for each person, with that person left out of the training. |
-| 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Cut | A new check in `tests/test_landmark_features.py` shows that the matrix gives the same numbers as before on every recorded frame. |
+| 1.9 | One matrix and a mirror step (change 9) | Dec 30, 2026, 18:00 | Cut | A new check in `tests/test_normalization.py` shows that the matrix gives the same numbers as before on every recorded frame. |
 | 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | In progress | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
 | 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
 | 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |
@@ -100,7 +100,7 @@ This area builds the swipe classifier and puts the report together. The live dem
 ### 1.8 Swipe classifier (change 3)
 
 - **File:** New file `recognition/dynamic_classifier.py`, about 80 lines
-- **Input:** Every movement in a clip, as smoothed points from `runtime/live_pipeline.py`. Training examples are swipes, still clips and, from Dec 28, "no gesture" clips.
+- **Input:** Every movement in a clip, as smoothed points from `runtime/frame_analyzer.py`. Training examples are swipes, still clips and, from Dec 28, "no gesture" clips.
 - **Steps:** Take the path of the palm centre. Subtract its start and divide by the hand size. Squeeze it into 16 points with linear interpolation. Train an SVM with the classes left, right and "not a swipe".
 - **Output:** Found, missed, false, precision and recall for each person. A swipe is found if the label is right and the IoU in time is above 0.5.
 - **Compare with:** Today's swipe finder: 23 of 45 swipes and no false one in still clips
@@ -116,7 +116,7 @@ Orhun needs it for the final demo (task 2.9). Hand over the merged file and this
 
 ### 1.9 One matrix and a mirror step (change 9)
 
-- **Files:** `processing/landmark_features.py`, `processing/hand_features.py`, `tests/test_landmark_features.py`
+- **Files:** `processing/normalization.py`, `processing/static_features.py`, `tests/test_normalization.py`
 - **Steps:** Write the two scalings and the shift as one 3×3 matrix. Add a step that flips a mirrored hand.
 - **Limits:** The mirror step changes the inputs of the SVM on the 63 raw numbers. Keep it switchable, so that E1 can compare both.
 
@@ -128,9 +128,9 @@ This area turns points into gesture names, stops false commands and connects eve
 |---|---|---|---|---|
 | 2.1 | First prototype with skin colour and contours | – | Done | `classical_baseline/` runs (finished Oct 28, 2026). |
 | 2.2 | Rotation-independent features, rule baseline and first E1 run | – | Done | The pilot result is saved in `docs/results/` (finished Nov 23, 2026). |
-| 2.3 | Calibration and false-trigger prevention on recorded clips | – | Done | `recognition/calibration.py` and `runtime/trigger_gate.py` run on clips (finished Nov 23, 2026). |
+| 2.3 | Calibration and false-trigger prevention on recorded clips | – | Done | `recognition/calibration.py` and `runtime/command_filter.py` run on clips (finished Nov 23, 2026). |
 | 2.4 | Fix the thumb rule (change 1) | Dec 27, 2026 | Done | In test 1 of `evaluation/evaluate_static.py`, the "rules" row shows no wrong answers for the five hand poses ("no gesture" clips do not count), and `tests/test_static_classifiers.py` passes. |
-| 2.5 | Safety check: two classifiers must agree (change 2) | Dec 27, 2026 | Done | A new check in `tests/test_live_pipeline.py` shows that a frame on which the two disagree gives "no gesture". |
+| 2.5 | Safety check: two classifiers must agree (change 2) | Dec 27, 2026 | Done | A new check in `tests/test_frame_analyzer.py` shows that a frame on which the two disagree gives "no gesture". |
 | 2.6 | Evaluation for several people and for blocks A to D | Dec 28, 2026 | In progress | One command prints the share of clips right for every method, with each person left out in turn, and compares block A with B, C and D. On today's clips the rules get 138 of 138. |
 | 2.7 | Live demo, first version (change 4) | Dec 29, 2026 | Not started | `runtime/live_demo.py` opens the camera and shows the three levels, using today's swipe finder. |
 | 2.8 | Brighten dark pictures (change 5) | Dec 30, 2026, 12:00 | Not started | On a dark video of Orhun's own hand, the script prints in how many frames MediaPipe finds the hand with and without brightening. |
@@ -142,14 +142,14 @@ This area turns points into gesture names, stops false commands and connects eve
 
 ### 2.4 Thumb rule (change 1)
 
-- **File:** `recognition/rule_classifier.py`, line 52
+- **File:** `recognition/static_rules.py`, line 52
 - **Step:** Change the first 1 of the open palm to None. The thumb then does not matter.
 - **Effect:** We tried it on Dec 26. With each of the six people left out in turn, the rules get 138 of 138 clips right instead of 118.
 - **Limits:** We found this on the same clips. Only new recordings can confirm it.
 
 ### 2.5 Two classifiers must agree (change 2)
 
-- **File:** `runtime/live_pipeline.py`, line 103, about 3 lines, and a new check in `tests/test_live_pipeline.py`
+- **File:** `runtime/frame_analyzer.py`, line 103, about 3 lines, and a new check in `tests/test_frame_analyzer.py`
 - **Step:** Ask the SVM and the rules. If the names differ, answer "no gesture" with confidence 0.
 - **Limits:** The confidence values of SVM and rules are not on the same scale. Keep the SVM value.
 
@@ -178,7 +178,7 @@ Planned commands for E1, E5 and E6 to E8. If the options change, Orhun updates t
 - **Input:** The webcam at 640 × 480 and `models/hand_landmarker.task`
 - **Output:** A window with the three levels. Low: picture and brightness. Mid: 21 points, a box and a straightened hand picture. High: gesture, score and last command.
 - **Steps:** Start with today's swipe finder. Put in the swipe classifier on Dec 30. Add a timer around MediaPipe for E9.
-- **Settings:** The values in `runtime/trigger_gate.py`: 3 frames, 0.5 s for the open palm, 0.7 to start, 0.5 to hold, 1 s pause
+- **Settings:** The values in `runtime/command_filter.py`: 3 frames, 0.5 s for the open palm, 0.7 to start, 0.5 to hold, 1 s pause
 - **Limits:** Rules that count frames react slower on a slow camera. Write the frame rate on the screen.
 
 ### Hand-off to Murathan: live demo, Dec 30, 2026, 20:00
@@ -213,10 +213,10 @@ This area brings the data. It is the biggest risk of the project, because E3 to 
 | # | Task | Due | Status | Done when |
 |---|---|---|---|---|
 | 3.1 | Recording protocol with four blocks | – | Done | It is written in Section 3.3 of the progress report (finished Nov 27, 2026). |
-| 3.2 | Swipe segmentation on recorded clips | – | Done | `tests/test_segmentation.py` passes (finished Nov 25, 2026). |
+| 3.2 | Swipe segmentation on recorded clips | – | Done | `tests/test_dynamic_rules.py` passes (finished Nov 25, 2026). |
 | 3.3 | Recording calendar | Dec 27, 2026, 12:00 | In progress | Every participant has a user id, a time slot, a block order and a number of clips per gesture. |
 | 3.4 | First recordings: two people, all four blocks | Dec 28, 2026 | Not started | For both people `data_tools/validate_dataset.py` lists clips of all eight labels and no new ERROR line, and the condition table shows all four blocks. |
-| 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | Done | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/train_static.py` prints precision next to recall. |
+| 3.5 | Use the lecture names in the code (change 8) | Dec 28, 2026 | Done | `data_tools/dataset_loader.py` still keeps 7687 of 9096 frames on today's clips, and `recognition/static_classifier.py` prints precision next to recall. |
 | 3.6 | Let Otsu pick the swipe threshold (change 7) | Dec 29, 2026 | Not started | `evaluation/evaluate_thresholds.py` prints Otsu's threshold and the swipes found with it and with 1.0. |
 | 3.7 | All recordings | Dec 30, 2026, 18:00 | In progress | Every participant has all four blocks with all eight labels, and the validator shows no new ERROR line. (u03 to u06 get no new arm swipes; Berzan decided on Dec 29, 2026.) |
 | 3.8 | Draft report Section 3, Dataset | Dec 31, 2026 | Not started | The clip table in `docs/report/03_dataset.md` matches the output of the validator. |
@@ -254,7 +254,7 @@ Three ERROR lines are known today: u07 swipe left 5 and 6, and u99 swipe right 5
 
 ### 3.5 Lecture names in the code (change 8)
 
-- **Files:** `data_tools/dataset_loader.py`, lines 121 and 122; `recognition/train_static.py`, function `print_confusion`
+- **Files:** `data_tools/dataset_loader.py`, lines 121 and 122; `recognition/static_classifier.py`, function `print_confusion`
 - **Steps:** Use `cv2.erode` for the calm-frame step. Print precision next to recall.
 - **Limits:** The number of frames kept must not change.
 
@@ -276,7 +276,7 @@ This area makes the numbers official and writes report Sections 1, 2, 6 and 7 an
 | 4.2 | Find out the background of u03 to u06 and the hand of u04 | Dec 27, 2026, 12:00 | Done | `docs/STATUS.md` states both answers, and names what must be corrected: the labels in the files or the text of the report. |
 | 4.3 | References complete | Dec 27, 2026 | Done | Every entry in `docs/report/references.md` has been opened, is cited in the text, and has a working link. |
 | 4.4 | Draft report Sections 1 and 2 and the table "Course methods in our system" | Dec 28, 2026 | Done | Both files have no gap left on their list, and each table row names a method, a place in the code and a lecture slide. |
-| 4.5 | Template matching with the ratio test (change 10) | Dec 29, 2026 | Done | `recognition/train_static.py` prints a row for template matching next to the SVM. |
+| 4.5 | Template matching with the ratio test (change 10) | Dec 29, 2026 | Done | `recognition/static_classifier.py` prints a row for template matching next to the SVM. |
 | 4.6 | Small-sample run | Dec 30, 2026, 12:00 | Done | Every command in `docs/RUNBOOK.md` ran on the clips of the first two people, and each check passed or has a named person who fixes it. |
 | 4.7 | Full runs, part 1: E1, E2 and E5 | Dec 31, 2026 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
 | 4.8 | Full runs, part 2: E3, E4, E6, E7, E8 and E9 | Jan 1, 2027, 18:00 | Not started | Each output file is in `docs/results/` and has a row in the run log with commit, command and main numbers. |
@@ -292,7 +292,7 @@ This area makes the numbers official and writes report Sections 1, 2, 6 and 7 an
 
 ### 4.5 Template matching (change 10)
 
-- **File:** `recognition/train_static.py`, about 8 lines
+- **File:** `recognition/static_classifier.py`, about 8 lines
 - **Steps:** Average the features of each gesture. The closest average wins. Print the ratio of the best to the second-best distance.
 - **Limits:** This is the first thing we cut. Finish it before the code freeze.
 

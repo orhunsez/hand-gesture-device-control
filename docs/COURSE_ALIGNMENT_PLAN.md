@@ -85,15 +85,15 @@ These sentences are true today and can go straight into the report.
 
 | Sentence | Lecture | Proof in the code |
 |---|---|---|
-| MediaPipe turns the picture into points (mid level). Our classifiers turn the points into meaning (high level). | L1, slide 30 | `runtime/live_pipeline.py:96-104` |
-| The 1 euro filter is a low-pass filter along time. Its cut-off rises when the hand moves fast. | L6, slides 23–27 | `processing/landmark_smoothing.py:76-77` |
-| A median filter over 10 frames stops one wrong hand size from disturbing the speed. | L5, slide 17 | `runtime/live_pipeline.py:65-67` |
-| Speed is a first derivative. Derivatives make noise worse, so we smooth first. | L5, slides 28 and 47 | `runtime/live_pipeline.py:72`, `:109` |
+| MediaPipe turns the picture into points (mid level). Our classifiers turn the points into meaning (high level). | L1, slide 30 | `runtime/frame_analyzer.py:96-104` |
+| The 1 euro filter is a low-pass filter along time. Its cut-off rises when the hand moves fast. | L6, slides 23–27 | `processing/smoothing.py:76-77` |
+| A median filter over 10 frames stops one wrong hand size from disturbing the speed. | L5, slide 17 | `runtime/frame_analyzer.py:65-67` |
+| Speed is a first derivative. Derivatives make noise worse, so we smooth first. | L5, slides 28 and 47 | `runtime/frame_analyzer.py:72`, `:109` |
 | Training frames are chosen with a threshold and then an erosion over 5 frames. | L3, slide 9; L11, slide 9 | `data_tools/dataset_loader.py:124-126` |
-| Confidence 0.7 starts a gesture and 0.5 keeps it. This is the double-threshold idea from Canny. | L5, slide 63 | `runtime/trigger_gate.py:115`, `:130` |
-| Normalisation is a combination of scaling and translation. | L12, slides 8, 22, 24 | `processing/landmark_features.py:41`, `:59-60` |
-| Each frame becomes a descriptor: 28 numbers that stay the same when the hand moves, gets bigger or turns in the picture, plus the direction of the thumb. | L8, slides 5 and 7 | `processing/hand_features.py:105-115` |
-| MediaPipe is a pretrained CNN. Our own SVM works on features we designed by hand. | L9, slide 20; L8, slide 29 | `data_tools/record_landmarks.py:224-229`, `recognition/train_static.py:36-38` |
+| Confidence 0.7 starts a gesture and 0.5 keeps it. This is the double-threshold idea from Canny. | L5, slide 63 | `runtime/command_filter.py:115`, `:130` |
+| Normalisation is a combination of scaling and translation. | L12, slides 8, 22, 24 | `processing/normalization.py:41`, `:59-60` |
+| Each frame becomes a descriptor: 28 numbers that stay the same when the hand moves, gets bigger or turns in the picture, plus the direction of the thumb. | L8, slides 5 and 7 | `processing/static_features.py:105-115` |
+| MediaPipe is a pretrained CNN. Our own SVM works on features we designed by hand. | L9, slide 20; L8, slide 29 | `data_tools/record_landmarks.py:224-229`, `recognition/static_classifier.py:36-38` |
 
 ## 5. The changes
 
@@ -106,7 +106,7 @@ That gives 138 clips of still gestures from six people, and 45 swipe clips from 
 
 - Our rules want the thumb spread out for an open palm. Four people keep the thumb close to
   the hand, so the rules miss their open palms.
-- In `recognition/rule_classifier.py:52`, change the first `1` to `None` ("the thumb does
+- In `recognition/static_rules.py:52`, change the first `1` to `None` ("the thumb does
   not matter").
 - Result: 118 → **138** of 138 clips right.
 
@@ -117,7 +117,7 @@ That gives 138 clips of still gestures from six people, and 45 swipe clips from 
   (Two of the 138 clips have too few still frames for this test.)
 - If the SVM **and** the rules must give the same answer, that drops to **2** of 136. All 136
   known gestures still work.
-- About 3 lines at `runtime/live_pipeline.py:103`.
+- About 3 lines at `runtime/frame_analyzer.py:103`.
 - Lecture words: false positives and precision (L8, slides 11 and 25).
 
 **3. The swipe classifier** *(Abidin)*
@@ -191,22 +191,22 @@ That gives 138 clips of still gestures from six people, and 45 swipe clips from 
 
 - `data_tools/dataset_loader.py:121-122`: use `cv2.erode`. Same result on all 237 clips, about
   3 lines (L11, slide 9).
-- `recognition/train_static.py`, `print_confusion`: print precision next to recall. About 2
+- `recognition/static_classifier.py`, `print_confusion`: print precision next to recall. About 2
   lines (L8, slide 25).
 
 **9. One matrix and a mirror step** *(Abidin)*
 
 - Our normalisation is two scalings and one shift, so it fits into one 3×3 matrix. Same result
-  on all 12,200 frames. About 8 lines in `processing/landmark_features.py`, plus a test
+  on all 12,200 frames. About 8 lines in `processing/normalization.py`, plus a test
   (L12, slides 8, 22 and 24).
 - The mirror step flips a hand when it is the "wrong way round", so all hands look alike. About
-  4 lines in `processing/hand_features.py` (L12, slide 16). For the SVM on the plain 63 numbers
+  4 lines in `processing/static_features.py` (L12, slide 16). For the SVM on the plain 63 numbers
   this gives 122 → **138** of 138.
 
 **10. More classifiers to compare** *(Murathan)*
 
 - Comparing methods is a goal of the course (L1, slide 8). Add these to
-  `recognition/train_static.py`:
+  `recognition/static_classifier.py`:
 - **Template matching:** keep one average hand per gesture and pick the closest one (L7, slide
   38). About 8 lines, 136 of 138. The ratio test (L8, slide 14) shows when it is unsure: a ratio
   near 1 means two gestures fit equally well.
