@@ -34,7 +34,6 @@ One page in simple words. Everyone updates their own lines when a task starts or
 | Experiments E3 to E8 | New recordings | Berzan | Dec 30, 2026, 18:00 |
 | Experiments E1, E5, E6, E7 and E8 | The evaluation for several people | Orhun | Dec 28, 2026 |
 | Experiment E9 | The live demo | Orhun | Dec 30, 2026, 20:00 |
-| Experiment E2 (official step 5) | `evaluate_smoothing.py` crashes on the new clips (small-sample run) | Abidin | Before the code freeze |
 | Experiment E4 (official steps 7 and 8) | `evaluate_triggers.py` crashes on the "no gesture" clips of u99 (small-sample run) | Orhun | Before the code freeze |
 | Experiments E6 to E8 | u11 and u12 are not recorded in blocks A to D (small-sample run) | Berzan | Before the official runs |
 
