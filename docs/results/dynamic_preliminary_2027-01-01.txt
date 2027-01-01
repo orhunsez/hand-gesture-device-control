@@ -1,0 +1,33 @@
+Preliminary run, not an official one (no run log row). Commit c205d9e, committed data only.
+Command: .venv\Scripts\python.exe recognition/dynamic_classifier.py
+
+Clips: 375 without a validator ERROR (96 swipe); each of u03, u04, u05, u06, u07, u08, u09, u11, u12, u13 is tested with that person left out; u99, u01 are only used for training
+
+SVM on the palm path (16 points)
+person   swipes  found missed  false  precision  recall
+u03           5      3      2      0       1.00    0.60
+u04           6      6      0      0       1.00    1.00
+u05           4      1      3      0       1.00    0.25
+u06           6      1      5      0       1.00    0.17
+u07           5      3      2      1       0.75    0.60
+u08           6      2      4      1       0.67    0.33
+u09          25     19      6      5       0.79    0.76
+u11           8      6      2      1       0.86    0.75
+u12           8      2      6      0       1.00    0.25
+u13          10      4      6      1       0.80    0.40
+all          83     47     36      9       0.84    0.57
+
+Fixed rules (dynamic_rules.py), same clips and same matching
+person   swipes  found missed  false  precision  recall
+u03           5      0      5      0          -    0.00
+u04           6      3      3      0       1.00    0.50
+u05           4      0      4      1       0.00    0.00
+u06           6      0      6      0          -    0.00
+u07           5      4      1      0       1.00    0.80
+u08           6      5      1      0       1.00    0.83
+u09          25      8     17      2       0.80    0.32
+u11           8      3      5      1       0.75    0.38
+u12           8      1      7      0       1.00    0.12
+u13          10      1      9      0       1.00    0.10
+all          83     25     58      4       0.86    0.30
+
