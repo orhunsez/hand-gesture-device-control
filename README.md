@@ -76,7 +76,6 @@ hand-gesture-device-control/
 |-- README.md
 |-- TEAM_BRIEF_methodology.md
 |-- main.py                 recording menu
-|-- record_landmarks.py     old copy; use data_tools/record_landmarks.py
 |-- requirements.txt
 |-- data_tools/             record, check and load clips
 |-- processing/             smoothing, normalisation, hand features

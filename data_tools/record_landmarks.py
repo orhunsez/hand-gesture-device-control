@@ -5,7 +5,7 @@ condition metadata needed for the cross-user / background / lighting / distance
 experiments.
 
 Example:
-    .venv\\Scripts\\python.exe record_landmarks.py ^
+    .venv\\Scripts\\python.exe data_tools/record_landmarks.py ^
         --user u01 --gesture open_palm --background plain ^
         --lighting bright --distance near
 
