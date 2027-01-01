@@ -8,9 +8,9 @@ The system recognises gestures in a chain of stages (Figure 1). MediaPipe first 
 
 The chain has the three levels of image processing (L1). The low level is the camera picture. The mid level turns the picture into 21 points, which are then smoothed and normalised. The high level names the gesture and decides whether it becomes a command. MediaPipe is pretrained and is not our contribution; everything after it is our own code.
 
-After smoothing and normalisation the chain splits into two branches. The static branch names a hand pose in a single frame. The swipe branch finds a movement in the stream of frames (Section 4.5) and names it (Section 4.7). Both branches end in the false-trigger prevention (Section 4.9). Calibration runs once at the start and sets thresholds (Section 4.8).
+After smoothing and normalisation the chain splits into two branches. The static branch names a hand pose in a single frame. The dynamic branch finds a movement in the stream of frames (Section 4.5) and names it (Section 4.7). Both branches end in the false-trigger prevention (Section 4.9). Calibration runs once at the start and sets thresholds (Section 4.8).
 
-Figure 1 (drawn in `report/sections/04_methodology.tex`): camera picture (low level) → 21 points, smoothing, normalisation (mid level) → static branch and swipe branch, false-trigger prevention, command (high level).
+Figure 1 (drawn in `report/sections/04_methodology.tex`): camera picture (low level) → 21 points, smoothing, normalisation (mid level) → static branch and dynamic branch, false-trigger prevention, command (high level).
 
 ## 4.2 Finding the hand points
 
@@ -42,7 +42,7 @@ Static gestures and swipes need different segmentation in time.
 
 For a static gesture the hand has to be still. A frame is calm when the speed of the palm centre is at most 0.3 hand sizes per second and the mean change of the normalised points since the previous frame is at most 0.02 hand sizes. The palm centre is the mean of points 0, 5, 9, 13 and 17, and the hand size used for the speed is its median over the last 10 frames. For the training data, only frames inside a calm stretch are kept: the calm flags are eroded with a window of 5 frames (`cv2.erode`). This window also looks at later frames, so it is used only on recorded clips.
 
-A swipe is an out-and-back movement of the open palm made with the forearm. Older clips of users u03 to u06 were made by turning the wrist and were not recorded again. We use two methods to find a swipe. The fixed rules are the baseline. A cycle starts when the speed rises above 1.0 hand sizes per second. It ends when the hand has gone at least 0.5 hand sizes sideways, is back within 0.4 hand sizes of the start and within half of its largest excursion, and the speed is below 0.5. The direction of the first stroke gives the label. A cycle is rejected when the hand does not come back, when it lasts less than 0.25 s or more than 2 s, when the path is mostly vertical, or when the hand is lost for more than 2 frames. The cycle must not end at the turning point, where the hand stops for a moment. The second method is the segmentation of the swipe classifier in Section 4.7.
+A swipe is an out-and-back movement of the open palm made with the forearm. Older clips of users u03 to u06 were made by turning the wrist and were not recorded again. We use two methods to find a swipe. The fixed rules are the baseline. A cycle starts when the speed rises above 1.0 hand sizes per second. It ends when the hand has gone at least 0.5 hand sizes sideways, is back within 0.4 hand sizes of the start and within half of its largest excursion, and the speed is below 0.5. The direction of the first stroke gives the label. A cycle is rejected when the hand does not come back, when it lasts less than 0.25 s or more than 2 s, when the path is mostly vertical, or when the hand is lost for more than 2 frames. The cycle must not end at the turning point, where the hand stops for a moment. The second method is the segmentation of the dynamic classifier in Section 4.7.
 
 [TBD: Otsu check of the speed threshold, task 3.6]
 
@@ -56,9 +56,9 @@ The rule-based classifier uses no learning. A finger other than the thumb is ext
 
 As a third, simpler method we use template matching (L7): one average hand per gesture, and the closest average wins. The ratio of the best to the second best distance (L8) shows when two gestures fit about equally well. We do not reject frames with this ratio.
 
-The two main classifiers can also be required to agree; if they give different names, the answer is "no gesture". This check is optional, and no experiment script uses it yet.
+The two main classifiers can also be required to agree; if they give different names, the answer is "no gesture". This check is optional; `evaluation/evaluate_agreement.py` measures it.
 
-## 4.7 Swipe classification
+## 4.7 Dynamic classification
 
 A frame counts as moving when the speed of the palm centre is above 0.5 hand sizes per second. A swipe stops for a moment at its turning point, so morphological closing (L11) of this one-dimensional binary signal fills pauses shorter than 0.5 s and keeps both strokes in one movement. Movements shorter than 0.25 s are ignored.
 
@@ -80,7 +80,7 @@ There is no activation gesture. A static gesture gives its command after 3 calm 
 
 ## 4.10 Live system
 
-The stages above work frame by frame and use only past frames, except where Section 4.5 says otherwise. The planned commands are:
+The stages above work frame by frame and use only past frames, except where Section 4.5 says otherwise. The demo commands are:
 
 | Gesture | Command |
 |---|---|
@@ -92,7 +92,7 @@ The stages above work frame by frame and use only past frames, except where Sect
 | Point | Scroll down |
 | Open palm | No command, display only |
 
-[TBD: camera loop, window and command sending, tasks 2.7 and 2.9]
+A try-out tool (`tools/try_live.py`) runs the whole chain on a webcam. It trains the models from the recorded clips when it starts, asks the camera for 640 × 480 pictures and runs MediaPipe in video mode on every frame. A static pose is named only if the static SVM and the static rules agree, a swipe comes from the dynamic classifier of Section 4.7, and both go through the false-trigger prevention with its default values, without calibration. The preview window shows the mirrored picture with the 21 points, the current pose and its confidence, the frame rate and the last event. By default no command is sent. With the option `--send` the tool presses the keys of the commands above: the arrow keys for the slides, the volume keys, Esc, and one step of the mouse wheel for scrolling. Thumb up, thumb down and point repeat while they are held; fist and the swipes act once. Moving the mouse into a screen corner stops the sending. No picture and no points are saved. It is a test tool and not a finished demo: it does not show the three processing levels side by side and does not measure the time of each stage.
 
 [TBD: brightening of dark pictures, task 2.8]
 
@@ -121,7 +121,7 @@ Listing image processing methods and their properties is a learning outcome of t
 | Support vector machine | L8, slide 29 | `make_model` in `recognition/static_classifier.py` (poses); `DynamicClassifier` in `recognition/dynamic_classifier.py` (swipes) | Learns the gestures from our own small dataset | It knows only the gestures it was trained on and calls almost any still hand one of them. |
 | Template matching | L7, slide 38 | `TemplateMatcher` in `recognition/static_classifier.py` | One average hand per gesture; the closest average wins. A simple method to compare the SVM with | One average cannot hold a gesture that looks different from person to person. Numbers: `[TBD: official run of static_classifier.py, Section 5]`. |
 | Ratio test | L8, slide 14 | `TemplateMatcher.predict_with_ratio` in `recognition/static_classifier.py` | Distance to the best template divided by distance to the second best; near 1 means two gestures fit about equally well | The test only shows that an answer is unsure. We use no ratio threshold to reject a frame. |
-| False positives | L8, slide 11 | `FrameAnalyzer` with `agree_with` in `runtime/frame_analyzer.py` | The SVM and the rules must agree, otherwise the frame is "no gesture" | No script uses this check yet (`docs/STATUS.md`, Dec 27, 2026). |
+| False positives | L8, slide 11 | `FrameAnalyzer` with `agree_with` in `runtime/frame_analyzer.py` | The SVM and the rules must agree, otherwise the frame is "no gesture" | `tools/try_live.py` uses it live; preliminary measurement in Section 5. |
 | Intersection over union | L8, slide 24 | `iou` and `score` in `recognition/dynamic_classifier.py` | A swipe counts as found only if its label is right and its time overlaps the true one by more than 0.5 | The true start and end are found automatically from the same points, not marked by hand. |
 | Precision and recall | L8, slide 25 | `table` in `recognition/dynamic_classifier.py` (swipes); `print_confusion` in `recognition/static_classifier.py` (poses) | Counts found, missed and false swipes for each person, and gives recall and precision for every pose | – |
 
@@ -134,12 +134,12 @@ The code is written in Python 3.13 with MediaPipe 1.5.0, OpenCV 5.1.0.95, NumPy 
 - [x] Write low, mid and high level next to the boxes of Figure 1 (in `report/sections/04_methodology.tex`).
 - [x] Call 4.5 "temporal segmentation", not "image segmentation".
 - [x] Add the table "Course methods in our system" (Murathan, task 4.4).
-- [ ] Describe changes 1, 2, 3 and 5, and the others that were not cut. Missing: change 4 (live demo), 5 (brightening) and 7 (Otsu).
+- [ ] Describe changes 1, 2, 3 and 5, and the others that were not cut. Missing: change 5 (brightening, not written) and 7 (Otsu, task 3.6).
 - [x] Thumb rule: the code measures the distance from the thumb tip to the base of the index finger, not the bend of the thumb.
 - [x] End of a hold: fast movement ends it on the third bad frame in a row, not at once.
 - [x] The pause after a swipe also blocks a second swipe.
 - [x] Open palm: it waits 0.5 seconds in total, not 0.5 seconds extra.
 - [x] "All gestures are made with the right hand" may be wrong for u04 (task 4.2). The sentence was removed.
 - [x] Say "the same idea as in Canny" and "as in SIFT". Do not say that we use them.
-- [ ] 4.10: describe the live system when `runtime/live_demo.py` exists.
+- [x] 4.10: describe the live system. `runtime/live_demo.py` does not exist, so `tools/try_live.py` is described.
 - [ ] Compile the LaTeX report on Overleaf and check Figure 1 and the method table.

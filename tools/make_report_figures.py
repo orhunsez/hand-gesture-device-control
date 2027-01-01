@@ -5,13 +5,13 @@
 Writes two PNG files to docs/figures/, both 6.5 inches wide so that they fill the text width of the report
 without being scaled down (all text is 7.5 pt or larger at that size):
   fig_pipeline.png  the processing pipeline as a vertical flow, with the data shape and one measured number per
-                    stage, and the status of every stage (implemented, pilot, planned)
+                    stage, and the status of every stage (tested, or tried on preliminary data only)
   fig_stages.png    real data from the recorded clips: (a) raw landmarks of the same gesture at the smallest and
                     the largest hand size, (b) the same two hands after normalisation, (c) the speed noise of a
                     still hand before and after the 1-euro filter
 
-The numbers in fig_pipeline.png are measured on the pilot clips (one hand, 41 clips, 1653 frames) and are
-provisional; update them here when the data changes.
+The numbers in fig_pipeline.png are the ones of the report text (detection: 237 clips; the times are pilot
+measurements) and are provisional; update them here when the data changes.
 """
 import sys, pathlib  # the code lives in folders (see README): make them importable
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ('data_tools', 'processing', 'recognition', 'runtime', 'evaluation', 'tests', 'tools')]
@@ -70,40 +70,39 @@ def pipeline():
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 6.5); ax.set_ylim(-0.55, 6.8); ax.axis("off")
     cx, W = 2.4, 4.2
-    ax.text(0.1, 6.65, "One pass per camera frame (51 ms). Time after MediaPipe: 0.20 ms in total.",
+    ax.text(0.1, 6.65, "One pass per camera frame (33 to 67 ms). After MediaPipe: about 1.9 ms (single measurement).",
             fontsize=NOTE_PT, style="italic", ha="left", va="center")
     rows = [
-        (6.15, 0.66, "Camera frame", ["640 x 480 RGB, 19.5 frames per second (51 ms)"], "done"),
-        (5.28, 0.66, "MediaPipe landmarks", ["21 points x (x, y, z); hand found in 1653 of 1653 frames"], "done"),
+        (6.15, 0.66, "Camera frame", ["640 x 480 RGB, 15 to 30 frames per second"], "done"),
+        (5.28, 0.66, "MediaPipe landmarks", ["21 points x (x, y, z); hand found in 12,080 of 12,080 frames"], "done"),
         (4.41, 0.66, "Smoothing (1 euro filter)", ["jitter 84 % lower, delay 27 ms, 16 µs per frame"], "done"),
-        (3.54, 0.66, "Normalisation", ["63 features; hand size 69 to 150 px becomes 1; 13 µs"], "done"),
+        (3.54, 0.66, "Normalisation", ["63 features; open palm size 41 to 150 px becomes 1; 17 µs"], "done"),
     ]
     for yc, h, t, notes, st in rows:
         box(ax, cx, yc, W, h, t, notes, st)
     for (y1, h1, *_), (y2, h2, *_) in zip(rows[:-1], rows[1:]):
         arrow(ax, (cx, y1 - h1 / 2 - 0.01), (cx, y2 + h2 / 2 + 0.01))
     # calibration, a start-up step beside the normalisation
-    box(ax, 5.65, 3.54, 1.5, 0.9, "Calibration", ["once at start-up:", "hand scale and", "thresholds"], "plan")
+    box(ax, 5.65, 3.54, 1.5, 0.9, "Calibration", ["once at start-up:", "thresholds", "per user"], "pilot")
     arrow(ax, (4.9, 3.54), (4.5 + 0.01, 3.54), dashed=True)
     # fork
     fy, fh, fw = 2.38, 1.12, 2.05
     sx, dx = cx - fw / 2 - 0.05, cx + fw / 2 + 0.05
-    box(ax, sx, fy, fw, fh, "Static branch", ["SVM on 63 features,", "hold time; first pilot", "on one hand; 169 µs"], "pilot")
-    box(ax, dx, fy, fw, fh, "Dynamic branch", ["palm-centre speed,", "window of 10 to 20", "frames, window class"], "plan")
+    box(ax, sx, fy, fw, fh, "Static branch", ["static SVM on 29", "numbers, checked by", "static rules;", "hold time"], "pilot")
+    box(ax, dx, fy, fw, fh, "Dynamic branch", ["palm path of a", "movement, 32 numbers;", "dynamic SVM; hand", "must come back"], "pilot")
     arrow(ax, (cx - 0.3, 3.54 - 0.33 - 0.01), (sx, fy + fh / 2 + 0.01))
     arrow(ax, (cx + 0.3, 3.54 - 0.33 - 0.01), (dx, fy + fh / 2 + 0.01))
     # decision, command
     ty, th = 1.1, 0.82
-    box(ax, cx, ty, W, th, "False-trigger prevention", ["confidence threshold, hold time,", "cooldown, no-gesture class"], "plan")
+    box(ax, cx, ty, W, th, "False-trigger prevention", ["confidence threshold, hold time,", "cooldown, no-gesture class"], "pilot")
     arrow(ax, (sx, fy - fh / 2 - 0.01), (cx - 0.4, ty + th / 2 + 0.01))
     arrow(ax, (dx, fy - fh / 2 - 0.01), (cx + 0.4, ty + th / 2 + 0.01))
     cy, chh = 0.3, 0.66
-    box(ax, cx, cy, W, chh, "Command mapping", ["postponed: target device not decided yet"], "plan")
+    box(ax, cx, cy, W, chh, "Command mapping", ["slides, volume, scroll and Esc, sent as key presses"], "pilot")
     arrow(ax, (cx, ty - th / 2 - 0.01), (cx, cy + chh / 2 + 0.01))
     ax.legend(handles=[Patch(fc=BLUE_FILL, ec=BLUE, label="implemented and tested"),
-                       Patch(fc=ORANGE_FILL, ec=ORANGE, label="first pilot (one hand)"),
-                       Patch(fc="white", ec=GRAY, ls="--", label="planned")],
-              loc="lower center", bbox_to_anchor=(0.5, -0.005), ncol=3, frameon=False, fontsize=8.2,
+                       Patch(fc=ORANGE_FILL, ec=ORANGE, label="implemented, preliminary data only")],
+              loc="lower center", bbox_to_anchor=(0.5, -0.005), ncol=2, frameon=False, fontsize=8.2,
               handlelength=1.6, columnspacing=1.3)
     fig.savefig(OUT / "fig_pipeline_page.png", dpi=DPI)
     plt.close(fig)
