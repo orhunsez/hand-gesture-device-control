@@ -1,0 +1,30 @@
+Preliminary run, not an official one (no run log row). Commit bbd79d2 plus the new script.
+Command: .venv\Scripts\python.exe evaluation/evaluate_agreement.py --leave-out u10 --figure
+
+Agreement check: 11497 stable frames; tested one at a time: u03, u04, u05, u06, u07, u08, u11, u12, u13; only trained on: u99, u01; not used: u10
+
+--- every answer counted
+method            false names (no_gesture clips)    right (gesture clips)
+SVM only             3 of 11    27.3%                193 of 196   98.5%
+Rules only           0 of 11     0.0%                196 of 196  100.0%
+Both must agree      0 of 11     0.0%                193 of 196   98.5%
+
+--- only answers with confidence >= 0.7 (what can become a command)
+method            false names (no_gesture clips)    right (gesture clips)
+SVM only             3 of 11    27.3%                193 of 196   98.5%
+Rules only           0 of 11     0.0%                195 of 196   99.5%
+Both must agree      0 of 11     0.0%                193 of 196   98.5%
+
+Per person, confidence >= 0.7: false names / right
+person  SVM only                      Rules only                    Both must agree               
+u03     0/0 false, 23/24 right        0/0 false, 24/24 right        0/0 false, 23/24 right        
+u04     0/0 false, 23/25 right        0/0 false, 25/25 right        0/0 false, 23/25 right        
+u05     0/0 false, 23/23 right        0/0 false, 23/23 right        0/0 false, 23/23 right        
+u06     0/0 false, 25/25 right        0/0 false, 25/25 right        0/0 false, 25/25 right        
+u07     0/0 false, 18/18 right        0/0 false, 18/18 right        0/0 false, 18/18 right        
+u08     0/0 false, 23/23 right        0/0 false, 23/23 right        0/0 false, 23/23 right        
+u11     0/4 false, 20/20 right        0/4 false, 20/20 right        0/4 false, 20/20 right        
+u12     0/4 false, 19/19 right        0/4 false, 19/19 right        0/4 false, 19/19 right        
+u13     3/3 false, 19/19 right        0/3 false, 18/19 right        0/3 false, 19/19 right        
+
+Figure: docs/figures/fig_agreement.png
