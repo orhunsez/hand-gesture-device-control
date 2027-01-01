@@ -80,7 +80,7 @@ This area builds the swipe classifier and puts the report together. The live dem
 | 1.11 | Draft report Section 4, Methodology | Jan 1, 2027 | In progress | `docs/report/04_methodology.md` has every subsection written and every gap on its list closed. |
 | 1.12 | Assemble the report and do the final check | Jan 3, 2027 | Not started | One PDF holds all sections, no `[TBD` is left in it, and each reader has confirmed their sections. |
 | 1.13 | Hand in the report | Jan 4, 2027 | Not started | The hand-in confirmation is posted in the group chat. |
-| 1.14 | Slides 2 and 3 with speaker notes | Jan 6, 2027, 14:00 | Not started | Both slides are in the deck and the notes read aloud in 2.25 minutes. |
+| 1.14 | Slides 2 and 3 with speaker notes | Jan 6, 2027, 14:00 | In progress | Both slides are in the deck and the notes read aloud in 2.25 minutes. |
 
 ### 1.6 Exact library versions
 
